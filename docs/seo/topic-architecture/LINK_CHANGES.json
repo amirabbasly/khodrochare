@@ -1,0 +1,395 @@
+{
+  "scope": "12 service pages and 7 guides; rendered main link elements, not backlink counts",
+  "beforeElements": 565,
+  "afterElements": 586,
+  "added": [
+    {
+      "source": "/services/mobile-carwash",
+      "href": "/guides/roadside-service-building-access",
+      "anchor": "امداد خودرو در پارکینگ مجتمع؛ هماهنگی ورودی، رمپ و محل کار ←"
+    },
+    {
+      "source": "/services/mobile-carwash",
+      "href": "/guides/company-car-roadside-coordination",
+      "anchor": "امداد خودروی شرکتی؛ هماهنگی راننده، مسئول خودرو و تعمیرگاه ←"
+    },
+    {
+      "source": "/services/roadside-assistance",
+      "href": "/guides/verify-roadside-provider",
+      "anchor": "چطور هویت امدادگر و مشخصات خدمت را بررسی کنیم؟ ←"
+    },
+    {
+      "source": "/services/roadside-assistance",
+      "href": "/guides/night-roadside-access-planning",
+      "anchor": "امداد خودرو شبانه‌روزی؛ هماهنگی حرفه‌ای خدمات در شب ←"
+    },
+    {
+      "source": "/services/roadside-assistance",
+      "href": "/guides/company-car-roadside-coordination",
+      "anchor": "امداد خودروی شرکتی؛ هماهنگی راننده، مسئول خودرو و تعمیرگاه ←"
+    },
+    {
+      "source": "/services/flatbed-carrier",
+      "href": "/guides/online-towing-destination-coordination",
+      "anchor": "یدک‌کش آنلاین؛ هماهنگی دقیق مقصد و تحویل حرفه‌ای خودرو ←"
+    },
+    {
+      "source": "/services/flatbed-carrier",
+      "href": "/blog/roadside-service-invoice-handover",
+      "anchor": "فاکتور امداد خودرو و صورت‌جلسه تحویل خودروبر چه مواردی دارد؟ ←"
+    },
+    {
+      "source": "/services/flatbed-carrier",
+      "href": "/guides/roadside-service-building-access",
+      "anchor": "امداد خودرو در پارکینگ مجتمع؛ هماهنگی ورودی، رمپ و محل کار ←"
+    },
+    {
+      "source": "/services/tow-truck",
+      "href": "/guides/online-towing-destination-coordination",
+      "anchor": "یدک‌کش آنلاین؛ هماهنگی دقیق مقصد و تحویل حرفه‌ای خودرو ←"
+    },
+    {
+      "source": "/services/tow-truck",
+      "href": "/blog/roadside-service-invoice-handover",
+      "anchor": "فاکتور امداد خودرو و صورت‌جلسه تحویل خودروبر چه مواردی دارد؟ ←"
+    },
+    {
+      "source": "/services/tow-truck",
+      "href": "/guides/roadside-service-building-access",
+      "anchor": "امداد خودرو در پارکینگ مجتمع؛ هماهنگی ورودی، رمپ و محل کار ←"
+    },
+    {
+      "source": "/services/jump-start",
+      "href": "/guides/night-roadside-access-planning",
+      "anchor": "امداد خودرو شبانه‌روزی؛ هماهنگی حرفه‌ای خدمات در شب ←"
+    },
+    {
+      "source": "/services/jump-start",
+      "href": "/guides/roadside-service-building-access",
+      "anchor": "امداد خودرو در پارکینگ مجتمع؛ هماهنگی ورودی، رمپ و محل کار ←"
+    },
+    {
+      "source": "/services/mobile-mechanic",
+      "href": "/guides/mobile-mechanic-visit-preparation",
+      "anchor": "مکانیک سیار در محل؛ از هماهنگی هوشمند تا گزارش خدمت ←"
+    },
+    {
+      "source": "/services/mobile-mechanic",
+      "href": "/guides/roadside-service-building-access",
+      "anchor": "امداد خودرو در پارکینگ مجتمع؛ هماهنگی ورودی، رمپ و محل کار ←"
+    },
+    {
+      "source": "/services/mobile-mechanic",
+      "href": "/guides/company-car-roadside-coordination",
+      "anchor": "امداد خودروی شرکتی؛ هماهنگی راننده، مسئول خودرو و تعمیرگاه ←"
+    },
+    {
+      "source": "/services/battery-replacement",
+      "href": "/guides/night-roadside-access-planning",
+      "anchor": "امداد خودرو شبانه‌روزی؛ هماهنگی حرفه‌ای خدمات در شب ←"
+    },
+    {
+      "source": "/services/battery-replacement",
+      "href": "/guides/roadside-service-building-access",
+      "anchor": "امداد خودرو در پارکینگ مجتمع؛ هماهنگی ورودی، رمپ و محل کار ←"
+    },
+    {
+      "source": "/services/battery-replacement",
+      "href": "/blog/roadside-service-invoice-handover",
+      "anchor": "فاکتور امداد خودرو و صورت‌جلسه تحویل خودروبر چه مواردی دارد؟ ←"
+    },
+    {
+      "source": "/services/flat-tire",
+      "href": "/guides/roadside-service-building-access",
+      "anchor": "امداد خودرو در پارکینگ مجتمع؛ هماهنگی ورودی، رمپ و محل کار ←"
+    },
+    {
+      "source": "/services/flat-tire",
+      "href": "/guides/night-roadside-access-planning",
+      "anchor": "امداد خودرو شبانه‌روزی؛ هماهنگی حرفه‌ای خدمات در شب ←"
+    },
+    {
+      "source": "/services/fuel-delivery",
+      "href": "/guides/verify-roadside-provider",
+      "anchor": "چطور هویت امدادگر و مشخصات خدمت را بررسی کنیم؟ ←"
+    },
+    {
+      "source": "/services/fuel-delivery",
+      "href": "/guides/night-roadside-access-planning",
+      "anchor": "امداد خودرو شبانه‌روزی؛ هماهنگی حرفه‌ای خدمات در شب ←"
+    },
+    {
+      "source": "/services/vehicle-access",
+      "href": "/guides/verify-roadside-provider",
+      "anchor": "چطور هویت امدادگر و مشخصات خدمت را بررسی کنیم؟ ←"
+    },
+    {
+      "source": "/services/vehicle-access",
+      "href": "/guides/roadside-service-building-access",
+      "anchor": "امداد خودرو در پارکینگ مجتمع؛ هماهنگی ورودی، رمپ و محل کار ←"
+    },
+    {
+      "source": "/services/mobile-diagnostics",
+      "href": "/guides/mobile-mechanic-visit-preparation",
+      "anchor": "مکانیک سیار در محل؛ از هماهنگی هوشمند تا گزارش خدمت ←"
+    },
+    {
+      "source": "/services/mobile-diagnostics",
+      "href": "/guides/company-car-roadside-coordination",
+      "anchor": "امداد خودروی شرکتی؛ هماهنگی راننده، مسئول خودرو و تعمیرگاه ←"
+    },
+    {
+      "source": "/services/pre-trip-check",
+      "href": "/guides/mobile-mechanic-visit-preparation",
+      "anchor": "مکانیک سیار در محل؛ از هماهنگی هوشمند تا گزارش خدمت ←"
+    },
+    {
+      "source": "/services/pre-trip-check",
+      "href": "/guides/company-car-roadside-coordination",
+      "anchor": "امداد خودروی شرکتی؛ هماهنگی راننده، مسئول خودرو و تعمیرگاه ←"
+    },
+    {
+      "source": "/guides/verify-roadside-provider",
+      "href": "/services/roadside-assistance",
+      "anchor": "امداد خودرو در محل ←"
+    },
+    {
+      "source": "/guides/verify-roadside-provider",
+      "href": "/services/vehicle-access",
+      "anchor": "بازیابی دسترسی خودرو ←"
+    },
+    {
+      "source": "/blog/roadside-service-invoice-handover",
+      "href": "/resources/roadside-handover-checklist.csv",
+      "anchor": "دریافت چک‌لیست فاکتور و تحویل خودرو"
+    },
+    {
+      "source": "/blog/roadside-service-invoice-handover",
+      "href": "/services/tow-truck",
+      "anchor": "یدک‌کش حمل خودرو ←"
+    },
+    {
+      "source": "/blog/roadside-service-invoice-handover",
+      "href": "/services/battery-replacement",
+      "anchor": "تست و تعویض باتری خودرو ←"
+    },
+    {
+      "source": "/guides/night-roadside-access-planning",
+      "href": "/services/roadside-assistance",
+      "anchor": "امداد خودرو در محل ←"
+    },
+    {
+      "source": "/guides/night-roadside-access-planning",
+      "href": "/services/jump-start",
+      "anchor": "باتری به باتری در محل ←"
+    },
+    {
+      "source": "/guides/mobile-mechanic-visit-preparation",
+      "href": "/blog/roadside-service-invoice-handover",
+      "anchor": "فاکتور امداد خودرو و صورت‌جلسه تحویل خودروبر چه مواردی دارد؟ ←"
+    },
+    {
+      "source": "/guides/mobile-mechanic-visit-preparation",
+      "href": "/services/mobile-mechanic",
+      "anchor": "مکانیک سیار ←"
+    },
+    {
+      "source": "/guides/mobile-mechanic-visit-preparation",
+      "href": "/services/mobile-diagnostics",
+      "anchor": "دیاگ و عیب‌یابی سیار خودرو ←"
+    },
+    {
+      "source": "/guides/online-towing-destination-coordination",
+      "href": "/blog/roadside-service-invoice-handover",
+      "anchor": "فاکتور امداد خودرو و صورت‌جلسه تحویل خودروبر چه مواردی دارد؟ ←"
+    },
+    {
+      "source": "/guides/online-towing-destination-coordination",
+      "href": "/services/tow-truck",
+      "anchor": "یدک‌کش حمل خودرو ←"
+    },
+    {
+      "source": "/guides/online-towing-destination-coordination",
+      "href": "/services/flatbed-carrier",
+      "anchor": "کفی و خودروبر ←"
+    },
+    {
+      "source": "/guides/company-car-roadside-coordination",
+      "href": "/blog/roadside-service-invoice-handover",
+      "anchor": "فاکتور امداد خودرو و صورت‌جلسه تحویل خودروبر چه مواردی دارد؟ ←"
+    },
+    {
+      "source": "/guides/company-car-roadside-coordination",
+      "href": "/services/roadside-assistance",
+      "anchor": "امداد خودرو در محل ←"
+    },
+    {
+      "source": "/guides/company-car-roadside-coordination",
+      "href": "/services/mobile-mechanic",
+      "anchor": "مکانیک سیار ←"
+    },
+    {
+      "source": "/guides/roadside-service-building-access",
+      "href": "/services/roadside-assistance",
+      "anchor": "امداد خودرو در محل ←"
+    },
+    {
+      "source": "/guides/roadside-service-building-access",
+      "href": "/services/flatbed-carrier",
+      "anchor": "کفی و خودروبر ←"
+    }
+  ],
+  "removed": [
+    {
+      "source": "/guides/verify-roadside-provider",
+      "href": "/guides/mobile-mechanic-visit-preparation",
+      "anchor": "مکانیک سیار در محل؛ از هماهنگی هوشمند تا گزارش خدمت ←"
+    },
+    {
+      "source": "/guides/verify-roadside-provider",
+      "href": "/guides/online-towing-destination-coordination",
+      "anchor": "یدک‌کش آنلاین؛ هماهنگی دقیق مقصد و تحویل حرفه‌ای خودرو ←"
+    },
+    {
+      "source": "/guides/verify-roadside-provider",
+      "href": "/guides/roadside-service-building-access",
+      "anchor": "امداد خودرو در پارکینگ مجتمع؛ هماهنگی ورودی، رمپ و محل کار ←"
+    },
+    {
+      "source": "/guides/verify-roadside-provider",
+      "href": "/services/tow-truck",
+      "anchor": "یدک‌کش و حمل خودرو ←"
+    },
+    {
+      "source": "/blog/roadside-service-invoice-handover",
+      "href": "/guides/night-roadside-access-planning",
+      "anchor": "امداد خودرو شبانه‌روزی؛ هماهنگی حرفه‌ای خدمات در شب ←"
+    },
+    {
+      "source": "/blog/roadside-service-invoice-handover",
+      "href": "/guides/mobile-mechanic-visit-preparation",
+      "anchor": "مکانیک سیار در محل؛ از هماهنگی هوشمند تا گزارش خدمت ←"
+    },
+    {
+      "source": "/blog/roadside-service-invoice-handover",
+      "href": "/guides/roadside-service-building-access",
+      "anchor": "امداد خودرو در پارکینگ مجتمع؛ هماهنگی ورودی، رمپ و محل کار ←"
+    },
+    {
+      "source": "/blog/roadside-service-invoice-handover",
+      "href": "/services/tow-truck",
+      "anchor": "یدک‌کش و حمل خودرو ←"
+    },
+    {
+      "source": "/guides/night-roadside-access-planning",
+      "href": "/guides/mobile-mechanic-visit-preparation",
+      "anchor": "مکانیک سیار در محل؛ از هماهنگی هوشمند تا گزارش خدمت ←"
+    },
+    {
+      "source": "/guides/night-roadside-access-planning",
+      "href": "/guides/company-car-roadside-coordination",
+      "anchor": "امداد خودروی شرکتی؛ هماهنگی راننده، مسئول خودرو و تعمیرگاه ←"
+    },
+    {
+      "source": "/guides/night-roadside-access-planning",
+      "href": "/services/tow-truck",
+      "anchor": "یدک‌کش و حمل خودرو ←"
+    },
+    {
+      "source": "/guides/mobile-mechanic-visit-preparation",
+      "href": "/guides/night-roadside-access-planning",
+      "anchor": "امداد خودرو شبانه‌روزی؛ هماهنگی حرفه‌ای خدمات در شب ←"
+    },
+    {
+      "source": "/guides/mobile-mechanic-visit-preparation",
+      "href": "/guides/online-towing-destination-coordination",
+      "anchor": "یدک‌کش آنلاین؛ هماهنگی دقیق مقصد و تحویل حرفه‌ای خودرو ←"
+    },
+    {
+      "source": "/guides/mobile-mechanic-visit-preparation",
+      "href": "/services/tow-truck",
+      "anchor": "یدک‌کش و حمل خودرو ←"
+    },
+    {
+      "source": "/guides/mobile-mechanic-visit-preparation",
+      "href": "/guides/verify-roadside-provider",
+      "anchor": "چطور هویت امدادگر و مشخصات خدمت را بررسی کنیم؟ ←"
+    },
+    {
+      "source": "/guides/online-towing-destination-coordination",
+      "href": "/guides/mobile-mechanic-visit-preparation",
+      "anchor": "مکانیک سیار در محل؛ از هماهنگی هوشمند تا گزارش خدمت ←"
+    },
+    {
+      "source": "/guides/online-towing-destination-coordination",
+      "href": "/guides/company-car-roadside-coordination",
+      "anchor": "امداد خودروی شرکتی؛ هماهنگی راننده، مسئول خودرو و تعمیرگاه ←"
+    },
+    {
+      "source": "/guides/online-towing-destination-coordination",
+      "href": "/services/tow-truck",
+      "anchor": "یدک‌کش و حمل خودرو ←"
+    },
+    {
+      "source": "/guides/online-towing-destination-coordination",
+      "href": "/guides/verify-roadside-provider",
+      "anchor": "چطور هویت امدادگر و مشخصات خدمت را بررسی کنیم؟ ←"
+    },
+    {
+      "source": "/guides/company-car-roadside-coordination",
+      "href": "/guides/night-roadside-access-planning",
+      "anchor": "امداد خودرو شبانه‌روزی؛ هماهنگی حرفه‌ای خدمات در شب ←"
+    },
+    {
+      "source": "/guides/company-car-roadside-coordination",
+      "href": "/guides/online-towing-destination-coordination",
+      "anchor": "یدک‌کش آنلاین؛ هماهنگی دقیق مقصد و تحویل حرفه‌ای خودرو ←"
+    },
+    {
+      "source": "/guides/company-car-roadside-coordination",
+      "href": "/guides/roadside-service-building-access",
+      "anchor": "امداد خودرو در پارکینگ مجتمع؛ هماهنگی ورودی، رمپ و محل کار ←"
+    },
+    {
+      "source": "/guides/company-car-roadside-coordination",
+      "href": "/services/tow-truck",
+      "anchor": "یدک‌کش و حمل خودرو ←"
+    },
+    {
+      "source": "/guides/roadside-service-building-access",
+      "href": "/guides/company-car-roadside-coordination",
+      "anchor": "امداد خودروی شرکتی؛ هماهنگی راننده، مسئول خودرو و تعمیرگاه ←"
+    },
+    {
+      "source": "/guides/roadside-service-building-access",
+      "href": "/services/tow-truck",
+      "anchor": "یدک‌کش و حمل خودرو ←"
+    },
+    {
+      "source": "/guides/roadside-service-building-access",
+      "href": "/guides/verify-roadside-provider",
+      "anchor": "چطور هویت امدادگر و مشخصات خدمت را بررسی کنیم؟ ←"
+    }
+  ],
+  "modifiedSources": [
+    "/services/mobile-carwash",
+    "/services/roadside-assistance",
+    "/services/flatbed-carrier",
+    "/services/tow-truck",
+    "/services/jump-start",
+    "/services/mobile-mechanic",
+    "/services/battery-replacement",
+    "/services/flat-tire",
+    "/services/fuel-delivery",
+    "/services/vehicle-access",
+    "/services/mobile-diagnostics",
+    "/services/pre-trip-check",
+    "/guides/verify-roadside-provider",
+    "/blog/roadside-service-invoice-handover",
+    "/guides/night-roadside-access-planning",
+    "/guides/mobile-mechanic-visit-preparation",
+    "/guides/online-towing-destination-coordination",
+    "/guides/company-car-roadside-coordination",
+    "/guides/roadside-service-building-access"
+  ]
+}

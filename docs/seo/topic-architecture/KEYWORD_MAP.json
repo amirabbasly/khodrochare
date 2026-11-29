@@ -1,0 +1,380 @@
+[
+  {
+    "keyword": "امداد خودرو آنلاین",
+    "path": "/امداد-خودرو-آنلاین",
+    "intent": "انتخاب و شروع خدمت؛ مالک پیشنهادی تا تحلیل GSC",
+    "secondary": [
+      "خدمات امداد خودرو آنلاین",
+      "اعزام آنلاین امدادگر"
+    ],
+    "question": "چطور خدمت مناسب را آنلاین انتخاب کنم؟",
+    "status": "provisional; validate Query/Page in GSC",
+    "synonyms": [
+      "خدمات امداد خودرو آنلاین",
+      "اعزام آنلاین امدادگر"
+    ],
+    "longTail": "امداد خودرو آنلاین برای هماهنگی خدمت خودرو",
+    "volume": null,
+    "currentRank": null
+  },
+  {
+    "keyword": "درخواست آنلاین امداد خودرو",
+    "path": "/امداد-خودرو-آنلاین",
+    "intent": "تراکنشی",
+    "secondary": [
+      "ثبت درخواست امداد",
+      "درخواست امداد خودرو آنلاین"
+    ],
+    "question": "برای شروع خدمت از کدام مسیر وارد شوم؟",
+    "status": "provisional; validate Query/Page in GSC",
+    "synonyms": [
+      "ثبت درخواست امداد",
+      "درخواست امداد خودرو آنلاین"
+    ],
+    "longTail": "درخواست آنلاین امداد خودرو برای هماهنگی خدمت خودرو",
+    "volume": null,
+    "currentRank": null
+  },
+  {
+    "keyword": "اپلیکیشن امداد خودرو",
+    "path": "/app",
+    "intent": "نصب و ورود",
+    "secondary": [
+      "دانلود اپ امداد خودرو",
+      "نسخه آیفون امداد خودرو"
+    ],
+    "question": "نسخه اندروید و وب را از کجا دریافت کنم؟",
+    "status": "provisional; validate Query/Page in GSC",
+    "synonyms": [
+      "دانلود اپ امداد خودرو",
+      "نسخه آیفون امداد خودرو"
+    ],
+    "longTail": "اپلیکیشن امداد خودرو برای هماهنگی خدمت خودرو",
+    "volume": null,
+    "currentRank": null
+  },
+  {
+    "keyword": "امداد خودرو شبانه‌روزی",
+    "path": "/guides/night-roadside-access-planning",
+    "intent": "هماهنگی شبانه",
+    "secondary": [
+      "امداد در شب",
+      "تحویل خودرو شبانه"
+    ],
+    "question": "در شب چه اطلاعاتی برای دسترسی و مقصد آماده کنم؟",
+    "status": "provisional; validate Query/Page in GSC",
+    "synonyms": [
+      "امداد در شب",
+      "تحویل خودرو شبانه"
+    ],
+    "longTail": "امداد خودرو شبانه‌روزی برای هماهنگی خدمت خودرو",
+    "volume": null,
+    "currentRank": null
+  },
+  {
+    "keyword": "امداد خودرو در محل",
+    "path": "/services/roadside-assistance",
+    "intent": "انتخاب خدمت",
+    "secondary": [
+      "خدمات فوری خودرو",
+      "خدمات خودرو در محل"
+    ],
+    "question": "کدام خدمت در محل مناسب است؟",
+    "status": "provisional; validate Query/Page in GSC",
+    "synonyms": [
+      "خدمات فوری خودرو",
+      "خدمات خودرو در محل"
+    ],
+    "longTail": "امداد خودرو در محل برای هماهنگی خدمت خودرو",
+    "volume": null,
+    "currentRank": null
+  },
+  {
+    "keyword": "یدک‌کش آنلاین",
+    "path": "/services/tow-truck",
+    "intent": "حمل",
+    "secondary": [
+      "اعزام یدک کش",
+      "درخواست یدک کش آنلاین"
+    ],
+    "question": "چه اطلاعاتی برای انتخاب یدک کش لازم است؟",
+    "status": "provisional; validate Query/Page in GSC",
+    "synonyms": [
+      "اعزام یدک کش",
+      "درخواست یدک کش آنلاین"
+    ],
+    "longTail": "یدک‌کش آنلاین برای هماهنگی خدمت خودرو",
+    "volume": null,
+    "currentRank": null
+  },
+  {
+    "keyword": "خودروبر آنلاین",
+    "path": "/services/flatbed-carrier",
+    "intent": "حمل با کفی",
+    "secondary": [
+      "حمل خودرو با خودروبر",
+      "خودروبر کفی"
+    ],
+    "question": "چه زمانی حمل با کفی مناسب است؟",
+    "status": "provisional; validate Query/Page in GSC",
+    "synonyms": [
+      "حمل خودرو با خودروبر",
+      "خودروبر کفی"
+    ],
+    "longTail": "خودروبر آنلاین برای هماهنگی خدمت خودرو",
+    "volume": null,
+    "currentRank": null
+  },
+  {
+    "keyword": "مکانیک سیار",
+    "path": "/services/mobile-mechanic",
+    "intent": "عیب‌یابی و تعمیر",
+    "secondary": [
+      "تعمیر خودرو در محل",
+      "مکانیک در محل"
+    ],
+    "question": "دامنه تعمیرات سیار چیست؟",
+    "status": "provisional; validate Query/Page in GSC",
+    "synonyms": [
+      "تعمیر خودرو در محل",
+      "مکانیک در محل"
+    ],
+    "longTail": "مکانیک سیار برای هماهنگی خدمت خودرو",
+    "volume": null,
+    "currentRank": null
+  },
+  {
+    "keyword": "باتری به باتری خودرو",
+    "path": "/services/jump-start",
+    "intent": "خدمت باتری",
+    "secondary": [
+      "جامپ استارت",
+      "استارت ضعیف"
+    ],
+    "question": "چه زمانی باتری به باتری انتخاب می‌شود؟",
+    "status": "provisional; validate Query/Page in GSC",
+    "synonyms": [
+      "جامپ استارت",
+      "استارت ضعیف"
+    ],
+    "longTail": "باتری به باتری خودرو برای هماهنگی خدمت خودرو",
+    "volume": null,
+    "currentRank": null
+  },
+  {
+    "keyword": "تعویض باتری در محل",
+    "path": "/services/battery-replacement",
+    "intent": "خدمت تعویض",
+    "secondary": [
+      "نصب باتری خودرو",
+      "باتری سیار"
+    ],
+    "question": "پیش از تعویض باتری چه مواردی بررسی می‌شود؟",
+    "status": "provisional; validate Query/Page in GSC",
+    "synonyms": [
+      "نصب باتری خودرو",
+      "باتری سیار"
+    ],
+    "longTail": "تعویض باتری در محل برای هماهنگی خدمت خودرو",
+    "volume": null,
+    "currentRank": null
+  },
+  {
+    "keyword": "برق و باتری خودرو",
+    "path": "/battery",
+    "intent": "هاب تخصصی",
+    "secondary": [
+      "مشکل شارژ باتری",
+      "انتخاب خدمت برق خودرو"
+    ],
+    "question": "مشکل باتری یا مدار شارژ را چگونه بررسی کنیم؟",
+    "status": "provisional; validate Query/Page in GSC",
+    "synonyms": [
+      "مشکل شارژ باتری",
+      "انتخاب خدمت برق خودرو"
+    ],
+    "longTail": "برق و باتری خودرو برای هماهنگی خدمت خودرو",
+    "volume": null,
+    "currentRank": null
+  },
+  {
+    "keyword": "پنچرگیری سیار",
+    "path": "/services/flat-tire",
+    "intent": "خدمت چرخ",
+    "secondary": [
+      "تعویض لاستیک در محل",
+      "امداد پنچری"
+    ],
+    "question": "برای خدمت چرخ چه اطلاعاتی اعلام کنم؟",
+    "status": "provisional; validate Query/Page in GSC",
+    "synonyms": [
+      "تعویض لاستیک در محل",
+      "امداد پنچری"
+    ],
+    "longTail": "پنچرگیری سیار برای هماهنگی خدمت خودرو",
+    "volume": null,
+    "currentRank": null
+  },
+  {
+    "keyword": "دیاگ سیار",
+    "path": "/services/mobile-diagnostics",
+    "intent": "عیب‌یابی تخصصی",
+    "secondary": [
+      "دیاگ در محل",
+      "خواندن خطای خودرو"
+    ],
+    "question": "برای انتخاب دستگاه چه مشخصاتی لازم است؟",
+    "status": "provisional; validate Query/Page in GSC",
+    "synonyms": [
+      "دیاگ در محل",
+      "خواندن خطای خودرو"
+    ],
+    "longTail": "دیاگ سیار برای هماهنگی خدمت خودرو",
+    "volume": null,
+    "currentRank": null
+  },
+  {
+    "keyword": "هزینه امداد خودرو",
+    "path": "/pricing",
+    "intent": "برآورد هزینه",
+    "secondary": [
+      "قیمت یدک کش",
+      "هزینه حمل خودرو"
+    ],
+    "question": "اجزای هزینه خدمت چگونه تفکیک می‌شوند؟",
+    "status": "provisional; validate Query/Page in GSC",
+    "synonyms": [
+      "قیمت یدک کش",
+      "هزینه حمل خودرو"
+    ],
+    "longTail": "هزینه امداد خودرو برای هماهنگی خدمت خودرو",
+    "volume": null,
+    "currentRank": null
+  },
+  {
+    "keyword": "امداد خودرو تهران",
+    "path": "/تهران",
+    "intent": "محلی",
+    "secondary": [
+      "امداد آنلاین تهران",
+      "خدمات خودرو تهران"
+    ],
+    "question": "اطلاعات دسترسی در تهران چیست؟",
+    "status": "provisional; validate Query/Page in GSC",
+    "synonyms": [
+      "امداد آنلاین تهران",
+      "خدمات خودرو تهران"
+    ],
+    "longTail": "امداد خودرو تهران برای هماهنگی خدمت خودرو",
+    "volume": null,
+    "currentRank": null
+  },
+  {
+    "keyword": "امداد خودرو کرج",
+    "path": "/کرج",
+    "intent": "محلی",
+    "secondary": [
+      "امداد آنلاین کرج",
+      "خدمات سیار کرج"
+    ],
+    "question": "محل و جهت مسیر در کرج را چگونه اعلام کنم؟",
+    "status": "provisional; validate Query/Page in GSC",
+    "synonyms": [
+      "امداد آنلاین کرج",
+      "خدمات سیار کرج"
+    ],
+    "longTail": "امداد خودرو کرج برای هماهنگی خدمت خودرو",
+    "volume": null,
+    "currentRank": null
+  },
+  {
+    "keyword": "امداد خودرو شمال",
+    "path": "/شمال",
+    "intent": "منطقه‌ای",
+    "secondary": [
+      "امداد گیلان و مازندران",
+      "امداد گلستان"
+    ],
+    "question": "کدام شهر و مسیر را برای پوشش بررسی کنم؟",
+    "status": "provisional; validate Query/Page in GSC",
+    "synonyms": [
+      "امداد گیلان و مازندران",
+      "امداد گلستان"
+    ],
+    "longTail": "امداد خودرو شمال برای هماهنگی خدمت خودرو",
+    "volume": null,
+    "currentRank": null
+  },
+  {
+    "keyword": "انتخاب امدادگر معتبر",
+    "path": "/guides/verify-roadside-provider",
+    "intent": "ارزیابی ارائه‌دهنده",
+    "secondary": [
+      "هویت امدادگر",
+      "مجوز امداد خودرو"
+    ],
+    "question": "مشخصات فرد و خدمت را چگونه تطبیق دهم؟",
+    "status": "provisional; validate Query/Page in GSC",
+    "synonyms": [
+      "هویت امدادگر",
+      "مجوز امداد خودرو"
+    ],
+    "longTail": "انتخاب امدادگر معتبر برای هماهنگی خدمت خودرو",
+    "volume": null,
+    "currentRank": null
+  },
+  {
+    "keyword": "فاکتور امداد خودرو",
+    "path": "/blog/roadside-service-invoice-handover",
+    "intent": "سند قابل پیگیری",
+    "secondary": [
+      "صورت جلسه تحویل خودروبر",
+      "رسید خدمات خودرو"
+    ],
+    "question": "در فاکتور و تحویل چه اطلاعاتی ثبت کنم؟",
+    "status": "provisional; validate Query/Page in GSC",
+    "synonyms": [
+      "صورت جلسه تحویل خودروبر",
+      "رسید خدمات خودرو"
+    ],
+    "longTail": "فاکتور امداد خودرو برای هماهنگی خدمت خودرو",
+    "volume": null,
+    "currentRank": null
+  },
+  {
+    "keyword": "امداد خودروی شرکتی",
+    "path": "/guides/company-car-roadside-coordination",
+    "intent": "هماهنگی چندنقشی",
+    "secondary": [
+      "امداد خودروی کاری",
+      "راننده و مسئول خودرو"
+    ],
+    "question": "مسئول هماهنگی و تأیید هزینه چه کسی باشد؟",
+    "status": "provisional; validate Query/Page in GSC",
+    "synonyms": [
+      "امداد خودروی کاری",
+      "راننده و مسئول خودرو"
+    ],
+    "longTail": "امداد خودروی شرکتی برای هماهنگی خدمت خودرو",
+    "volume": null,
+    "currentRank": null
+  },
+  {
+    "keyword": "امداد خودرو در پارکینگ",
+    "path": "/guides/roadside-service-building-access",
+    "intent": "دسترسی محل",
+    "secondary": [
+      "امداد در مجتمع",
+      "رمپ و ورودی پارکینگ"
+    ],
+    "question": "چه اطلاعاتی برای دسترسی متخصص لازم است؟",
+    "status": "provisional; validate Query/Page in GSC",
+    "synonyms": [
+      "امداد در مجتمع",
+      "رمپ و ورودی پارکینگ"
+    ],
+    "longTail": "امداد خودرو در پارکینگ برای هماهنگی خدمت خودرو",
+    "volume": null,
+    "currentRank": null
+  }
+]
