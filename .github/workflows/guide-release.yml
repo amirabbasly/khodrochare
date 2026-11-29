@@ -1,0 +1,37 @@
+name: Guide production route guard
+on:
+  push:
+    branches: ['arena/**', main]
+    paths:
+      - 'src/**'
+      - 'scripts/check-guide-release.ts'
+      - 'next.config.ts'
+      - 'package*.json'
+      - '.github/workflows/guide-release.yml'
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'scripts/check-guide-release.ts'
+      - 'next.config.ts'
+      - 'package*.json'
+      - '.github/workflows/guide-release.yml'
+permissions:
+  contents: read
+jobs:
+  routes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx tsx scripts/check-guide-release.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: guide-release-evidence
+          path: coverage/seo/guide-release.json
