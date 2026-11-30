@@ -1,0 +1,235 @@
+{
+  "scope": "10 existing pages; local production; exact link element changes by href+anchor; repeated elements can be counted more than once",
+  "changes": [
+    {
+      "path": "/امداد-خودرو-آنلاین",
+      "url": "https://khodrochare.ir/%D8%A7%D9%85%D8%AF%D8%A7%D8%AF-%D8%AE%D9%88%D8%AF%D8%B1%D9%88-%D8%A2%D9%86%D9%84%D8%A7%DB%8C%D9%86",
+      "beforeWords": 4717,
+      "afterWords": 4833,
+      "titleUnchanged": true,
+      "descriptionUnchanged": true,
+      "canonicalUnchanged": true,
+      "addedLinks": [
+        {
+          "href": "/guides/jump-start-or-battery-replacement",
+          "anchor": "انتخاب خدمت باتری"
+        },
+        {
+          "href": "/guides/mobile-mechanic-visit-preparation",
+          "anchor": "آماده‌سازی برای مکانیک"
+        },
+        {
+          "href": "/guides/online-towing-destination-coordination",
+          "anchor": "هماهنگی مقصد حمل"
+        },
+        {
+          "href": "/guides/roadside-service-building-access",
+          "anchor": "اطلاعات دسترسی ساختمان"
+        }
+      ],
+      "removedLinks": [],
+      "h1": 1,
+      "h2": 30,
+      "h3": 5
+    },
+    {
+      "path": "/guides/verify-roadside-provider",
+      "url": "https://khodrochare.ir/guides/verify-roadside-provider",
+      "beforeWords": 621,
+      "afterWords": 1155,
+      "titleUnchanged": true,
+      "descriptionUnchanged": true,
+      "canonicalUnchanged": true,
+      "addedLinks": [
+        {
+          "href": "/licenses",
+          "anchor": "اطلاعات هویت مجموعه و مسیرهای استعلام"
+        },
+        {
+          "href": "/امداد-خودرو-آنلاین#reference-provider",
+          "anchor": "معیارهای انتخاب خدمت در راهنمای مرجع"
+        }
+      ],
+      "removedLinks": [],
+      "h1": 1,
+      "h2": 11,
+      "h3": 3
+    },
+    {
+      "path": "/blog/roadside-service-invoice-handover",
+      "url": "https://khodrochare.ir/blog/roadside-service-invoice-handover",
+      "beforeWords": 652,
+      "afterWords": 1206,
+      "titleUnchanged": true,
+      "descriptionUnchanged": true,
+      "canonicalUnchanged": true,
+      "addedLinks": [
+        {
+          "href": "/guides/online-towing-destination-coordination",
+          "anchor": "هماهنگی مقصد پیش از تحویل خودرو به وسیله حمل"
+        },
+        {
+          "href": "/pricing",
+          "anchor": "شناخت اجزای هزینه پیش از دریافت خدمت"
+        }
+      ],
+      "removedLinks": [],
+      "h1": 1,
+      "h2": 12,
+      "h3": 3
+    },
+    {
+      "path": "/guides/night-roadside-access-planning",
+      "url": "https://khodrochare.ir/guides/night-roadside-access-planning",
+      "beforeWords": 791,
+      "afterWords": 1152,
+      "titleUnchanged": true,
+      "descriptionUnchanged": true,
+      "canonicalUnchanged": true,
+      "addedLinks": [
+        {
+          "href": "/guides/online-towing-destination-coordination",
+          "anchor": "جزئیات انتخاب پذیرنده و مقصد حمل"
+        },
+        {
+          "href": "/امداد-خودرو-آنلاین#reference-night",
+          "anchor": "جایگاه خدمات شبانه در انتخاب خدمت آنلاین"
+        }
+      ],
+      "removedLinks": [],
+      "h1": 1,
+      "h2": 11,
+      "h3": 4
+    },
+    {
+      "path": "/guides/mobile-mechanic-visit-preparation",
+      "url": "https://khodrochare.ir/guides/mobile-mechanic-visit-preparation",
+      "beforeWords": 748,
+      "afterWords": 1192,
+      "titleUnchanged": true,
+      "descriptionUnchanged": true,
+      "canonicalUnchanged": true,
+      "addedLinks": [
+        {
+          "href": "/services/mobile-mechanic",
+          "anchor": "کاربرد و دامنه مکانیک سیار"
+        },
+        {
+          "href": "/blog/roadside-service-invoice-handover",
+          "anchor": "ثبت شرح کار و اسناد بازدید فنی"
+        }
+      ],
+      "removedLinks": [],
+      "h1": 1,
+      "h2": 11,
+      "h3": 5
+    },
+    {
+      "path": "/guides/online-towing-destination-coordination",
+      "url": "https://khodrochare.ir/guides/online-towing-destination-coordination",
+      "beforeWords": 728,
+      "afterWords": 1101,
+      "titleUnchanged": true,
+      "descriptionUnchanged": true,
+      "canonicalUnchanged": true,
+      "addedLinks": [
+        {
+          "href": "/services/flatbed-carrier",
+          "anchor": "اطلاعات لازم برای هماهنگی حمل روی کفی"
+        },
+        {
+          "href": "/blog/roadside-service-invoice-handover",
+          "anchor": "الگوی ثبت فاکتور و صورت‌جلسه تحویل"
+        }
+      ],
+      "removedLinks": [],
+      "h1": 1,
+      "h2": 11,
+      "h3": 4
+    },
+    {
+      "path": "/guides/company-car-roadside-coordination",
+      "url": "https://khodrochare.ir/guides/company-car-roadside-coordination",
+      "beforeWords": 907,
+      "afterWords": 1260,
+      "titleUnchanged": true,
+      "descriptionUnchanged": true,
+      "canonicalUnchanged": true,
+      "addedLinks": [
+        {
+          "href": "/blog/roadside-service-invoice-handover",
+          "anchor": "اطلاعات فاکتور موردنیاز پرونده خودروی کاری"
+        }
+      ],
+      "removedLinks": [],
+      "h1": 1,
+      "h2": 11,
+      "h3": 3
+    },
+    {
+      "path": "/guides/roadside-service-building-access",
+      "url": "https://khodrochare.ir/guides/roadside-service-building-access",
+      "beforeWords": 891,
+      "afterWords": 1232,
+      "titleUnchanged": true,
+      "descriptionUnchanged": true,
+      "canonicalUnchanged": true,
+      "addedLinks": [
+        {
+          "href": "/services/tow-truck",
+          "anchor": "شرایط مبدأ در هماهنگی حمل خودرو"
+        }
+      ],
+      "removedLinks": [],
+      "h1": 1,
+      "h2": 11,
+      "h3": 3
+    },
+    {
+      "path": "/guides/online-roadside-request-information",
+      "url": "https://khodrochare.ir/guides/online-roadside-request-information",
+      "beforeWords": 826,
+      "afterWords": 1186,
+      "titleUnchanged": true,
+      "descriptionUnchanged": true,
+      "canonicalUnchanged": true,
+      "addedLinks": [
+        {
+          "href": "/blog/online-roadside-assistance-request-guide",
+          "anchor": "ادامه هماهنگی و پیگیری درخواست"
+        },
+        {
+          "href": "/امداد-خودرو-آنلاین#reference-start",
+          "anchor": "مرور مراحل شروع خدمت در راهنمای مرجع"
+        }
+      ],
+      "removedLinks": [],
+      "h1": 1,
+      "h2": 11,
+      "h3": 2
+    },
+    {
+      "path": "/guides/jump-start-or-battery-replacement",
+      "url": "https://khodrochare.ir/guides/jump-start-or-battery-replacement",
+      "beforeWords": 826,
+      "afterWords": 1176,
+      "titleUnchanged": true,
+      "descriptionUnchanged": true,
+      "canonicalUnchanged": true,
+      "addedLinks": [
+        {
+          "href": "/services/battery-replacement",
+          "anchor": "جزئیات هماهنگی تعویض باتری در محل"
+        },
+        {
+          "href": "/services/jump-start",
+          "anchor": "شناخت خدمت باتری‌به‌باتری خودرو"
+        }
+      ],
+      "removedLinks": [],
+      "h1": 1,
+      "h2": 11,
+      "h3": 2
+    }
+  ]
+}

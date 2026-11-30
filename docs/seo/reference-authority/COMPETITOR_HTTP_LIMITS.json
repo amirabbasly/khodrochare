@@ -1,0 +1,17 @@
+{
+  "source": "direct public HTTP; not GSC, rank, backlinks or field CWV",
+  "rows": [
+    {
+      "url": "https://emdadto.com/",
+      "status": "unverified",
+      "error": "TypeError: fetch failed",
+      "note": "Network failure is not evidence of a competitor defect."
+    },
+    {
+      "url": "https://emdadto.com/emdad-khodro-services/yadak-kesh/",
+      "status": "unverified",
+      "error": "TypeError: fetch failed",
+      "note": "Network failure is not evidence of a competitor defect."
+    }
+  ]
+}

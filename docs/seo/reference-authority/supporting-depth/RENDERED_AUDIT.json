@@ -1,0 +1,2849 @@
+{
+  "scope": "local production HTML; not Google index or visual-browser audit",
+  "wordMethod": "Whitespace tokens from main excluding scripts/styles/nav/header/footer and explicit hidden/aria-hidden nodes; block separators inserted; ZWNJ stays within word; includes user-expandable FAQ text",
+  "rows": [
+    {
+      "path": "/امداد-خودرو-آنلاین",
+      "url": "https://khodrochare.ir/%D8%A7%D9%85%D8%AF%D8%A7%D8%AF-%D8%AE%D9%88%D8%AF%D8%B1%D9%88-%D8%A2%D9%86%D9%84%D8%A7%DB%8C%D9%86",
+      "status": 200,
+      "title": "درخواست امداد خودرو آنلاین | یدک‌کش، مکانیک و باتری | خودرو چاره",
+      "description": "درخواست امداد خودرو آنلاین در تهران، کرج و شمال؛ انتخاب یدک‌کش، مکانیک سیار و خدمات باتری، آشنایی با هزینه و پوشش و ادامه دریافت خدمت در اپلیکیشن خودرو چاره.",
+      "canonical": "https://khodrochare.ir/%D8%A7%D9%85%D8%AF%D8%A7%D8%AF-%D8%AE%D9%88%D8%AF%D8%B1%D9%88-%D8%A2%D9%86%D9%84%D8%A7%DB%8C%D9%86",
+      "robots": "index, follow;index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+      "mainWords": 4833,
+      "referenceArticleWords": 2976,
+      "headings": [
+        {
+          "level": "h2",
+          "text": "سوپر اپلیکیشن خودرو چاره"
+        },
+        {
+          "level": "h1",
+          "text": "درخواست امداد خودرو آنلاین؛ یدک‌کش، مکانیک و باتری"
+        },
+        {
+          "level": "h2",
+          "text": "دسترسی به خدمات امداد خودرو آنلاین از اپلیکیشن"
+        },
+        {
+          "level": "h2",
+          "text": "خدمات امداد خودرو آنلاین در اپلیکیشن خودرو چاره"
+        },
+        {
+          "level": "h2",
+          "text": "در این راهنمای جامع بخوانید"
+        },
+        {
+          "level": "h2",
+          "text": "امداد خودرو آنلاین چیست و چه مسئله‌ای را حل می‌کند؟"
+        },
+        {
+          "level": "h2",
+          "text": "چرا دسترسی آنلاین به خدمات خودرو اهمیت دارد؟"
+        },
+        {
+          "level": "h2",
+          "text": "نحوه ثبت درخواست؛ از ورود مشتری تا هماهنگی خدمت"
+        },
+        {
+          "level": "h3",
+          "text": "چه اطلاعاتی را همراه داشته باشیم؟"
+        },
+        {
+          "level": "h2",
+          "text": "مراحل دریافت خدمت و نقش کاربر در هر مرحله"
+        },
+        {
+          "level": "h2",
+          "text": "تفاوت درخواست آنلاین و تماس تلفنی؛ انتخاب مسیر مناسب"
+        },
+        {
+          "level": "h2",
+          "text": "خدمات خودرو در محل؛ مرز بررسی سیار و کارگاه"
+        },
+        {
+          "level": "h2",
+          "text": "درخواست یدک‌کش آنلاین؛ اطلاعات لازم برای انتخاب روش حمل"
+        },
+        {
+          "level": "h2",
+          "text": "خودروبر کفی؛ تفاوت کاربرد با سایر روش‌های جابه‌جایی"
+        },
+        {
+          "level": "h2",
+          "text": "باتری‌به‌باتری و تعویض باتری؛ دو انتخاب با هدف متفاوت"
+        },
+        {
+          "level": "h2",
+          "text": "مکانیک سیار و دیاگ؛ از مشاهده نشانه تا بررسی تخصصی"
+        },
+        {
+          "level": "h2",
+          "text": "پنچرگیری و تعویض لاستیک؛ اطلاعاتی که انتخاب خدمت را روشن می‌کند"
+        },
+        {
+          "level": "h2",
+          "text": "خدمات شبانه‌روزی؛ هماهنگی محل و مقصد در ساعت مراجعه"
+        },
+        {
+          "level": "h2",
+          "text": "پیگیری درخواست و نگهداری یک سابقه قابل مراجعه"
+        },
+        {
+          "level": "h2",
+          "text": "معیارهای انتخاب امدادگر معتبر و هماهنگی حرفه‌ای"
+        },
+        {
+          "level": "h2",
+          "text": "نکات ایمنی هنگام خرابی؛ اولویت با افراد و شرایط مسیر"
+        },
+        {
+          "level": "h2",
+          "text": "جمع‌بندی؛ مسیر مناسب را با اطلاعات روشن انتخاب کنید"
+        },
+        {
+          "level": "h2",
+          "text": "برای وضعیت فعلی خودرو از کدام مسیر شروع کنیم؟"
+        },
+        {
+          "level": "h2",
+          "text": "اعزام آنلاین امدادگر؛ هماهنگی متناسب با خودرو و محل"
+        },
+        {
+          "level": "h3",
+          "text": "یک شرح روشن، انتخاب خدمت دقیق‌تر"
+        },
+        {
+          "level": "h3",
+          "text": "راننده، مالک و محل دسترسی را هماهنگ کنید"
+        },
+        {
+          "level": "h2",
+          "text": "هزینه امداد خودرو آنلاین چگونه محاسبه می‌شود؟"
+        },
+        {
+          "level": "h2",
+          "text": "امداد آنلاین در تهران، کرج و شمال"
+        },
+        {
+          "level": "h2",
+          "text": "هویت مجموعه و مسیر پیگیری"
+        },
+        {
+          "level": "h2",
+          "text": "راهنماهای تکمیلی امداد خودرو آنلاین"
+        },
+        {
+          "level": "h2",
+          "text": "پرسش‌های امداد خودرو آنلاین و اپلیکیشن"
+        },
+        {
+          "level": "h2",
+          "text": "قابلیت‌های معرفی‌شده خودرو چاره و منابع مطالعه"
+        },
+        {
+          "level": "h3",
+          "text": "مسیر مشتری و شبکه همکاران"
+        },
+        {
+          "level": "h3",
+          "text": "مرجع فنی و آمادگی عمومی"
+        },
+        {
+          "level": "h2",
+          "text": "همراهی حرفه‌ای؛ ایمنی شما در اولویت است"
+        },
+        {
+          "level": "h2",
+          "text": "برای شروع درخواست آماده‌اید؟"
+        }
+      ],
+      "links": [
+        {
+          "href": "https://myket.ir/app/com.khodrochare.app",
+          "anchor": "دریافت از مایکتاپلیکیشن اندروید مشتریان"
+        },
+        {
+          "href": "https://cafebazaar.ir/app/com.khodrochare.app",
+          "anchor": "دریافت از کافه بازاراپلیکیشن اندروید مشتریان"
+        },
+        {
+          "href": "https://app.khodrochare.ir/",
+          "anchor": "وب‌اپلیکیشن PWAنسخه مناسب آیفون"
+        },
+        {
+          "href": "/app",
+          "anchor": "راهنمای نصب در آیفون و امکانات اپ ←"
+        },
+        {
+          "href": "/",
+          "anchor": "صفحه اصلی"
+        },
+        {
+          "href": "/app",
+          "anchor": "نصب اپلیکیشن امداد خودرو"
+        },
+        {
+          "href": "/app",
+          "anchor": "درخواست آنلاین در اپلیکیشن"
+        },
+        {
+          "href": "/app",
+          "anchor": "دانلود اپلیکیشن امداد خودرو و راهنمای نسخه وب"
+        },
+        {
+          "href": "/tools/breakdown-guide",
+          "anchor": "نمی‌دانم کدام خدمت لازم است ←رفتار خودرو و هشدارها را بگویید تا مسیر بررسی مشخص شود؛ لازم نیست قطعه خراب را تشخیص دهید."
+        },
+        {
+          "href": "/services/tow-truck",
+          "anchor": "یدک‌کش و حمل خودرو ←برای خودروی فاقد حرکت ایمن؛ روش حمل با مدل، محور محرک، گیربکس و آزادی چرخ‌ها بررسی می‌شود."
+        },
+        {
+          "href": "/services/flatbed-carrier",
+          "anchor": "خودروبر کفی ←برای بررسی حمل کامل روی کفی؛ وزن، ارتفاع، آسیب خودرو و فضای بارگیری، تجهیزات لازم را تعیین می‌کنند."
+        },
+        {
+          "href": "/services/mobile-mechanic",
+          "anchor": "مکانیک و عیب‌یابی سیار ←برای عیب‌یابی در محل امن؛ مدل، نشانه و ابزار لازم بررسی می‌شوند تا امکان تعمیر سیار یا نیاز به کارگاه روشن شود."
+        },
+        {
+          "href": "/battery",
+          "anchor": "برق و باتری ←برای استارت ضعیف، تخلیه باتری یا هشدار شارژ؛ باتری، اتصالات و مدار شارژ پیش از تصمیم تعویض بررسی می‌شوند."
+        },
+        {
+          "href": "/services/flat-tire",
+          "anchor": "پنچرگیری و تعویض چرخ ←وجود زاپاس، کلید قفل رینگ و آسیب تایر را اعلام کنید؛ نوع آسیب و ایمنی زمین، امکان تعویض یا تعمیر را مشخص می‌کنند."
+        },
+        {
+          "href": "#reference-meaning",
+          "anchor": "امداد خودرو آنلاین چیست و چه مسئله‌ای را حل می‌کند؟"
+        },
+        {
+          "href": "#reference-benefits",
+          "anchor": "چرا دسترسی آنلاین به خدمات خودرو اهمیت دارد؟"
+        },
+        {
+          "href": "#reference-start",
+          "anchor": "نحوه ثبت درخواست؛ از ورود مشتری تا هماهنگی خدمت"
+        },
+        {
+          "href": "#reference-process",
+          "anchor": "مراحل دریافت خدمت و نقش کاربر در هر مرحله"
+        },
+        {
+          "href": "#reference-phone",
+          "anchor": "تفاوت درخواست آنلاین و تماس تلفنی؛ انتخاب مسیر مناسب"
+        },
+        {
+          "href": "#reference-onsite",
+          "anchor": "خدمات خودرو در محل؛ مرز بررسی سیار و کارگاه"
+        },
+        {
+          "href": "#reference-towing",
+          "anchor": "درخواست یدک‌کش آنلاین؛ اطلاعات لازم برای انتخاب روش حمل"
+        },
+        {
+          "href": "#reference-carrier",
+          "anchor": "خودروبر کفی؛ تفاوت کاربرد با سایر روش‌های جابه‌جایی"
+        },
+        {
+          "href": "#reference-battery-choice",
+          "anchor": "باتری‌به‌باتری و تعویض باتری؛ دو انتخاب با هدف متفاوت"
+        },
+        {
+          "href": "#reference-diagnosis",
+          "anchor": "مکانیک سیار و دیاگ؛ از مشاهده نشانه تا بررسی تخصصی"
+        },
+        {
+          "href": "#reference-wheel",
+          "anchor": "پنچرگیری و تعویض لاستیک؛ اطلاعاتی که انتخاب خدمت را روشن می‌کند"
+        },
+        {
+          "href": "#reference-night",
+          "anchor": "خدمات شبانه‌روزی؛ هماهنگی محل و مقصد در ساعت مراجعه"
+        },
+        {
+          "href": "#reference-tracking",
+          "anchor": "پیگیری درخواست و نگهداری یک سابقه قابل مراجعه"
+        },
+        {
+          "href": "#reference-provider",
+          "anchor": "معیارهای انتخاب امدادگر معتبر و هماهنگی حرفه‌ای"
+        },
+        {
+          "href": "#reference-safety",
+          "anchor": "نکات ایمنی هنگام خرابی؛ اولویت با افراد و شرایط مسیر"
+        },
+        {
+          "href": "#reference-summary",
+          "anchor": "جمع‌بندی؛ مسیر مناسب را با اطلاعات روشن انتخاب کنید"
+        },
+        {
+          "href": "/tools/breakdown-guide",
+          "anchor": "راهنمای شناخت اولیه نیاز خودرو"
+        },
+        {
+          "href": "/app",
+          "anchor": "نسخه‌های رسمی اپ مشتریان خودرو چاره"
+        },
+        {
+          "href": "/guides/online-roadside-request-information",
+          "anchor": "جزئیات آماده‌سازی اطلاعات درخواست"
+        },
+        {
+          "href": "/blog/roadside-service-invoice-handover",
+          "anchor": "ثبت نتیجه خدمت، فاکتور و تحویل خودرو"
+        },
+        {
+          "href": "/blog/roadside-help-without-internet",
+          "anchor": "هماهنگی کمک در زمان نبود اینترنت"
+        },
+        {
+          "href": "/services/roadside-assistance",
+          "anchor": "دامنه خدمات امداد خودرو در محل"
+        },
+        {
+          "href": "/services/tow-truck",
+          "anchor": "شرایط هماهنگی یدک‌کش و حمل خودرو"
+        },
+        {
+          "href": "/services/flatbed-carrier",
+          "anchor": "انتخاب و هماهنگی خودروبر کفی"
+        },
+        {
+          "href": "/guides/jump-start-or-battery-replacement",
+          "anchor": "راهنمای انتخاب بین باتری‌به‌باتری و تعویض باتری"
+        },
+        {
+          "href": "/services/mobile-diagnostics",
+          "anchor": "دامنه و سازگاری خدمات دیاگ در محل"
+        },
+        {
+          "href": "/services/flat-tire",
+          "anchor": "شرایط پنچرگیری سیار و تعویض چرخ"
+        },
+        {
+          "href": "/guides/night-roadside-access-planning",
+          "anchor": "برنامه‌ریزی دسترسی و پذیرش در شب"
+        },
+        {
+          "href": "/blog/online-roadside-assistance-request-guide",
+          "anchor": "راهنمای پیگیری خدمت در مسیر آنلاین"
+        },
+        {
+          "href": "/guides/verify-roadside-provider",
+          "anchor": "راهنمای بررسی هویت و مشخصات ارائه‌دهنده خدمت"
+        },
+        {
+          "href": "/rules",
+          "anchor": "شرایط خدمت و مسئولیت‌های هماهنگی"
+        },
+        {
+          "href": "/app",
+          "anchor": "دریافت اپ و ادامه در حساب مشتریان"
+        },
+        {
+          "href": "/guides/jump-start-or-battery-replacement",
+          "anchor": "انتخاب خدمت باتری"
+        },
+        {
+          "href": "/guides/mobile-mechanic-visit-preparation",
+          "anchor": "آماده‌سازی برای مکانیک"
+        },
+        {
+          "href": "/guides/online-towing-destination-coordination",
+          "anchor": "هماهنگی مقصد حمل"
+        },
+        {
+          "href": "/guides/roadside-service-building-access",
+          "anchor": "اطلاعات دسترسی ساختمان"
+        },
+        {
+          "href": "/pricing",
+          "anchor": "جدول نرخ‌نامه ۱۴۰۵ و محاسبه حمل ←مبنای جدول تهران و البرز است؛ شرایط مسیرهای دیگر جدا بررسی می‌شود."
+        },
+        {
+          "href": "/rules",
+          "anchor": "حقوق مشتری و شرایط خدمت ←"
+        },
+        {
+          "href": "/تهران",
+          "anchor": "تهران ←محله، جهت بزرگراه و ورودی قابل دسترسی."
+        },
+        {
+          "href": "/کرج",
+          "anchor": "کرج ←توقف شهری را از آزادراه یا ابتدای جاده چالوس جدا اعلام کنید."
+        },
+        {
+          "href": "/شمال",
+          "anchor": "شمال؛ گیلان، مازندران و گلستان ←نام شهر یا محور و ورودی ویلا یا اقامتگاه."
+        },
+        {
+          "href": "/roads/tehran-north",
+          "anchor": "آزادراه تهران–شمال ←نام تونل یا خروجی و جهت؛ این مسیر با جاده چالوس متفاوت است."
+        },
+        {
+          "href": "/licenses",
+          "anchor": "هویت ثبتی و جواز فعالیت ←"
+        },
+        {
+          "href": "/contact",
+          "anchor": "تماس، نشانی و پیگیری خدمت ←"
+        },
+        {
+          "href": "/about",
+          "anchor": "تیم و معرفی مجموعه ←"
+        },
+        {
+          "href": "/guides/online-roadside-request-information",
+          "anchor": "برای درخواست آنلاین امداد خودرو چه اطلاعاتی آماده کنیم؟ ←"
+        },
+        {
+          "href": "/guides/jump-start-or-battery-replacement",
+          "anchor": "باتری‌به‌باتری یا تعویض باتری در محل؛ انتخاب خدمت مناسب ←"
+        },
+        {
+          "href": "/guides/company-car-roadside-coordination",
+          "anchor": "امداد خودروی شرکتی؛ هماهنگی راننده، مسئول خودرو و تعمیرگاه ←"
+        },
+        {
+          "href": "/guides/roadside-service-building-access",
+          "anchor": "امداد خودرو در پارکینگ مجتمع؛ هماهنگی ورودی، رمپ و محل کار ←"
+        },
+        {
+          "href": "/guides/night-roadside-access-planning",
+          "anchor": "امداد خودرو شبانه‌روزی؛ هماهنگی حرفه‌ای خدمات در شب ←"
+        },
+        {
+          "href": "/guides/mobile-mechanic-visit-preparation",
+          "anchor": "مکانیک سیار در محل؛ از هماهنگی هوشمند تا گزارش خدمت ←"
+        },
+        {
+          "href": "/guides/online-towing-destination-coordination",
+          "anchor": "یدک‌کش آنلاین؛ هماهنگی دقیق مقصد و تحویل حرفه‌ای خودرو ←"
+        },
+        {
+          "href": "/guides/verify-roadside-provider",
+          "anchor": "بررسی هویت امدادگر و مشخصات خدمت ←"
+        },
+        {
+          "href": "/blog/roadside-service-invoice-handover",
+          "anchor": "فاکتور و تحویل خودرو به خودروبر ←"
+        },
+        {
+          "href": "/امداد-خودرو",
+          "anchor": "راهنمای امداد خودرو در محل و جاده ←"
+        },
+        {
+          "href": "/app",
+          "anchor": "نصب اپلیکیشن امداد خودرو ←"
+        },
+        {
+          "href": "/blog/online-roadside-assistance-request-guide",
+          "anchor": "راهنمای استفاده و پیگیری خدمات آنلاین ←"
+        },
+        {
+          "href": "/blog/online-roadside-assistance-tehran-karaj-complete-guide",
+          "anchor": "آمادگی پیش از دریافت امداد ←"
+        },
+        {
+          "href": "/blog/roadside-help-without-internet",
+          "anchor": "دریافت کمک بدون اینترنت ←"
+        },
+        {
+          "href": "/assistant",
+          "anchor": "دستیار هوشمند و شرایط خدمات دیاگ"
+        },
+        {
+          "href": "/safir",
+          "anchor": "معرفی مسیر همکاری سفیران"
+        },
+        {
+          "href": "https://www.ready.gov/car",
+          "anchor": "راهنمای Car Safety در Ready.gov"
+        },
+        {
+          "href": "https://141.ir/",
+          "anchor": "سامانه رسمی ۱۴۱ سازمان راهداری"
+        },
+        {
+          "href": "tel:02182801043",
+          "anchor": "02182801043"
+        },
+        {
+          "href": "/app",
+          "anchor": "ثبت درخواست در اپلیکیشن"
+        },
+        {
+          "href": "https://ble.ir/khodrochare",
+          "anchor": "کانال رسمی بله"
+        }
+      ],
+      "images": [
+        {
+          "src": "/images/social/myket.svg",
+          "alt": "",
+          "loading": "lazy"
+        },
+        {
+          "src": "/images/social/cafebazaar.svg",
+          "alt": "",
+          "loading": "lazy"
+        },
+        {
+          "src": "/images/social/android.svg",
+          "alt": "",
+          "loading": "lazy"
+        },
+        {
+          "src": "/images/social/ios.svg",
+          "alt": "",
+          "loading": "lazy"
+        },
+        {
+          "src": "/_next/image?url=%2Fimages%2Fapp-screens%2Fcustomer-services-20261121.webp&w=1920&q=75",
+          "alt": "تصویر ارسالی فهرست خدمات اپلیکیشن خودرو چاره",
+          "loading": "lazy"
+        },
+        {
+          "src": "/_next/image?url=%2Fimages%2Fapp-screens%2Fcustomer-home-20261121.webp&w=1920&q=75",
+          "alt": "تصویر ارسالی صفحه اصلی اپلیکیشن خودرو چاره",
+          "loading": "lazy"
+        },
+        {
+          "src": "/_next/image?url=%2Fimages%2Fsupport-technician-night.webp&w=1920&q=75",
+          "alt": "تصویر معرفی درخواست امداد خودرو آنلاین؛ یدک‌کش، مکانیک و باتری"
+        }
+      ],
+      "schemaTypes": [
+        "LocalBusiness",
+        "AutoRepair",
+        "Brand",
+        "Person",
+        "ImageObject",
+        "PostalAddress",
+        "City",
+        "AdministrativeArea",
+        "Language",
+        "OfferCatalog",
+        "Offer",
+        "Service",
+        "OpeningHoursSpecification",
+        "ContactPoint",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "WebPage",
+        "Place",
+        "ServiceChannel",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ]
+    },
+    {
+      "path": "/guides/verify-roadside-provider",
+      "url": "https://khodrochare.ir/guides/verify-roadside-provider",
+      "status": 200,
+      "title": "چطور هویت امدادگر و مشخصات خدمت را بررسی کنیم؟ | خودرو چاره",
+      "description": "راهنمای بررسی هویت امدادگر، تطبیق مشخصات خودروبر و هماهنگی خدمت؛ از تماس پشتیبانی تا شروع کار و نگهداری اطلاعات پیگیری امداد خودرو آنلاین.",
+      "canonical": "https://khodrochare.ir/guides/verify-roadside-provider",
+      "robots": "index, follow;index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+      "mainWords": 1155,
+      "referenceArticleWords": 0,
+      "headings": [
+        {
+          "level": "h1",
+          "text": "چطور هویت امدادگر و مشخصات خدمت را بررسی کنیم؟"
+        },
+        {
+          "level": "h2",
+          "text": "قبل از رسیدن؛ یک مسیر ارتباطی مشخص داشته باشید"
+        },
+        {
+          "level": "h2",
+          "text": "هنگام رسیدن؛ فرد، وسیله و نوع خدمت را تطبیق دهید"
+        },
+        {
+          "level": "h2",
+          "text": "نشان اعتماد را از لینک استعلام بررسی کنید"
+        },
+        {
+          "level": "h2",
+          "text": "اطلاعات لازم را بدهید؛ کد ورود را برای خودتان نگه دارید"
+        },
+        {
+          "level": "h2",
+          "text": "خودروی شرکتی یا امانی؛ مسئول هماهنگی را مشخص کنید"
+        },
+        {
+          "level": "h2",
+          "text": "پس از خدمت؛ یک پرونده کوچک و قابل پیگیری بسازید"
+        },
+        {
+          "level": "h2",
+          "text": "سه مرحله برای ارزیابی هویت، دامنه خدمت و سند پیگیری"
+        },
+        {
+          "level": "h3",
+          "text": "چگونه نتیجه استعلام را بخوانیم؟"
+        },
+        {
+          "level": "h2",
+          "text": "نمونه آموزشی؛ تغییر فرد یا وسیله در هماهنگی حمل"
+        },
+        {
+          "level": "h3",
+          "text": "چه اطلاعاتی برای تطبیق کافی است؟"
+        },
+        {
+          "level": "h2",
+          "text": "جمع‌بندی انتخاب؛ اعتماد همراه با اطلاعات قابل مراجعه"
+        },
+        {
+          "level": "h3",
+          "text": "چک نهایی پیش از شروع کار"
+        },
+        {
+          "level": "h2",
+          "text": "پرسش‌های متداول"
+        },
+        {
+          "level": "h2",
+          "text": "خدمات و راهنماهای مرتبط"
+        }
+      ],
+      "links": [
+        {
+          "href": "/",
+          "anchor": "صفحه اصلی"
+        },
+        {
+          "href": "/blog",
+          "anchor": "مجله"
+        },
+        {
+          "href": "/امداد-خودرو-آنلاین",
+          "anchor": "امداد خودرو آنلاین"
+        },
+        {
+          "href": "/app",
+          "anchor": "درخواست آنلاین در اپلیکیشن"
+        },
+        {
+          "href": "/licenses",
+          "anchor": "اطلاعات هویت مجموعه و مسیرهای استعلام"
+        },
+        {
+          "href": "/امداد-خودرو-آنلاین#reference-provider",
+          "anchor": "معیارهای انتخاب خدمت در راهنمای مرجع"
+        },
+        {
+          "href": "/guides/online-roadside-request-information",
+          "anchor": "برای درخواست آنلاین امداد خودرو چه اطلاعاتی آماده کنیم؟ ←"
+        },
+        {
+          "href": "/blog/roadside-service-invoice-handover",
+          "anchor": "فاکتور امداد خودرو و صورت‌جلسه تحویل خودروبر چه مواردی دارد؟ ←"
+        },
+        {
+          "href": "/guides/night-roadside-access-planning",
+          "anchor": "امداد خودرو شبانه‌روزی؛ هماهنگی حرفه‌ای خدمات در شب ←"
+        },
+        {
+          "href": "/امداد-خودرو-آنلاین",
+          "anchor": "انتخاب خدمت و امداد خودرو آنلاین ←"
+        },
+        {
+          "href": "/app",
+          "anchor": "نصب اپلیکیشن امداد خودرو ←"
+        },
+        {
+          "href": "/pricing",
+          "anchor": "هزینه خدمات و نرخ‌نامه حمل ←"
+        },
+        {
+          "href": "/services/roadside-assistance",
+          "anchor": "امداد خودرو در محل ←"
+        },
+        {
+          "href": "/services/vehicle-access",
+          "anchor": "بازیابی دسترسی خودرو ←"
+        },
+        {
+          "href": "/licenses",
+          "anchor": "هویت مجموعه و مجوزها ←"
+        },
+        {
+          "href": "/contact",
+          "anchor": "با پشتیبانی خودرو چاره در ارتباط باشید"
+        }
+      ],
+      "images": [
+        {
+          "src": "/_next/image?url=%2Fimages%2Fsupport-technician-night.webp&w=1920&q=75",
+          "alt": "تصویر معرفی چطور هویت امدادگر و مشخصات خدمت را بررسی کنیم؟"
+        }
+      ],
+      "schemaTypes": [
+        "LocalBusiness",
+        "AutoRepair",
+        "Brand",
+        "Person",
+        "ImageObject",
+        "PostalAddress",
+        "City",
+        "AdministrativeArea",
+        "Language",
+        "OfferCatalog",
+        "Offer",
+        "Service",
+        "OpeningHoursSpecification",
+        "ContactPoint",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "WebPage",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ]
+    },
+    {
+      "path": "/blog/roadside-service-invoice-handover",
+      "url": "https://khodrochare.ir/blog/roadside-service-invoice-handover",
+      "status": 200,
+      "title": "فاکتور امداد خودرو و صورت‌جلسه تحویل خودروبر چه مواردی دارد؟ | خودرو چاره",
+      "description": "راهنمای خواندن فاکتور خدمات امدادی، تفکیک اجرت و قطعه و ثبت تحویل خودرو به خودروبر؛ چک‌لیست کاربردی هزینه، مقصد، وضعیت بدنه و رسید پرداخت.",
+      "canonical": "https://khodrochare.ir/blog/roadside-service-invoice-handover",
+      "robots": "index, follow;index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+      "mainWords": 1206,
+      "referenceArticleWords": 0,
+      "headings": [
+        {
+          "level": "h1",
+          "text": "فاکتور امداد خودرو و صورت‌جلسه تحویل خودروبر چه مواردی دارد؟"
+        },
+        {
+          "level": "h2",
+          "text": "برآورد، فاکتور و رسید پرداخت سه سند متفاوت‌اند"
+        },
+        {
+          "level": "h2",
+          "text": "فاکتور خدمات در محل را چگونه بخوانیم؟"
+        },
+        {
+          "level": "h2",
+          "text": "در حمل خودرو، مبدأ و مقصد را دقیق ثبت کنید"
+        },
+        {
+          "level": "h2",
+          "text": "پیش از بارگیری، وضعیت خودرو و وسایل را ثبت کنید"
+        },
+        {
+          "level": "h2",
+          "text": "اگر مبلغ فاکتور با برآورد تفاوت داشت"
+        },
+        {
+          "level": "h2",
+          "text": "پرونده پیگیری را کوتاه و دقیق آماده کنید"
+        },
+        {
+          "level": "h2",
+          "text": "چک‌لیست قابل دریافت برای ثبت و تحویل خدمت"
+        },
+        {
+          "level": "h2",
+          "text": "نمونه آموزشی خواندن یک فاکتور چندبخشی"
+        },
+        {
+          "level": "h3",
+          "text": "پرسش مناسب درباره یک قلم فاکتور"
+        },
+        {
+          "level": "h2",
+          "text": "صورت‌جلسه تحویل در مبدأ و مقصد چه تفاوتی دارد؟"
+        },
+        {
+          "level": "h3",
+          "text": "وقتی پذیرنده شخص دیگری است"
+        },
+        {
+          "level": "h2",
+          "text": "جمع‌بندی پرونده خدمت؛ نسخه‌ای برای مراجعه بعدی"
+        },
+        {
+          "level": "h3",
+          "text": "مسیر پرسش درباره سند"
+        },
+        {
+          "level": "h2",
+          "text": "پرسش‌های متداول"
+        },
+        {
+          "level": "h2",
+          "text": "خدمات و راهنماهای مرتبط"
+        }
+      ],
+      "links": [
+        {
+          "href": "/",
+          "anchor": "صفحه اصلی"
+        },
+        {
+          "href": "/blog",
+          "anchor": "مجله"
+        },
+        {
+          "href": "/امداد-خودرو-آنلاین",
+          "anchor": "امداد خودرو آنلاین"
+        },
+        {
+          "href": "/app",
+          "anchor": "درخواست آنلاین در اپلیکیشن"
+        },
+        {
+          "href": "/resources/roadside-handover-checklist.csv",
+          "anchor": "دریافت چک‌لیست فاکتور و تحویل خودرو"
+        },
+        {
+          "href": "/guides/online-towing-destination-coordination",
+          "anchor": "هماهنگی مقصد پیش از تحویل خودرو به وسیله حمل"
+        },
+        {
+          "href": "/pricing",
+          "anchor": "شناخت اجزای هزینه پیش از دریافت خدمت"
+        },
+        {
+          "href": "/guides/online-towing-destination-coordination",
+          "anchor": "یدک‌کش آنلاین؛ هماهنگی دقیق مقصد و تحویل حرفه‌ای خودرو ←"
+        },
+        {
+          "href": "/guides/verify-roadside-provider",
+          "anchor": "چطور هویت امدادگر و مشخصات خدمت را بررسی کنیم؟ ←"
+        },
+        {
+          "href": "/guides/company-car-roadside-coordination",
+          "anchor": "امداد خودروی شرکتی؛ هماهنگی راننده، مسئول خودرو و تعمیرگاه ←"
+        },
+        {
+          "href": "/امداد-خودرو-آنلاین",
+          "anchor": "انتخاب خدمت و امداد خودرو آنلاین ←"
+        },
+        {
+          "href": "/app",
+          "anchor": "نصب اپلیکیشن امداد خودرو ←"
+        },
+        {
+          "href": "/pricing",
+          "anchor": "هزینه خدمات و نرخ‌نامه حمل ←"
+        },
+        {
+          "href": "/services/tow-truck",
+          "anchor": "یدک‌کش حمل خودرو ←"
+        },
+        {
+          "href": "/services/battery-replacement",
+          "anchor": "تست و تعویض باتری خودرو ←"
+        },
+        {
+          "href": "/licenses",
+          "anchor": "هویت مجموعه و مجوزها ←"
+        },
+        {
+          "href": "/contact",
+          "anchor": "با پشتیبانی خودرو چاره در ارتباط باشید"
+        }
+      ],
+      "images": [
+        {
+          "src": "/_next/image?url=%2Fimages%2Fsupport-technician-night.webp&w=1920&q=75",
+          "alt": "تصویر معرفی فاکتور امداد خودرو و صورت‌جلسه تحویل خودروبر چه مواردی دارد؟"
+        }
+      ],
+      "schemaTypes": [
+        "LocalBusiness",
+        "AutoRepair",
+        "Brand",
+        "Person",
+        "ImageObject",
+        "PostalAddress",
+        "City",
+        "AdministrativeArea",
+        "Language",
+        "OfferCatalog",
+        "Offer",
+        "Service",
+        "OpeningHoursSpecification",
+        "ContactPoint",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "WebPage",
+        "Article",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ]
+    },
+    {
+      "path": "/guides/night-roadside-access-planning",
+      "url": "https://khodrochare.ir/guides/night-roadside-access-planning",
+      "status": 200,
+      "title": "امداد خودرو شبانه‌روزی؛ هماهنگی حرفه‌ای خدمات در شب | خودرو چاره",
+      "description": "امداد خودرو شبانه‌روزی با خودرو چاره؛ دسترسی یکپارچه به یدک‌کش، مکانیک سیار و باتری در اپلیکیشن. راهنمای هماهنگی مسیر، حضور متخصص و تحویل خودرو در شب.",
+      "canonical": "https://khodrochare.ir/guides/night-roadside-access-planning",
+      "robots": "index, follow;index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+      "mainWords": 1152,
+      "referenceArticleWords": 0,
+      "headings": [
+        {
+          "level": "h1",
+          "text": "امداد خودرو شبانه‌روزی؛ هماهنگی حرفه‌ای خدمات در شب"
+        },
+        {
+          "level": "h2",
+          "text": "خودرو چاره؛ همراه شبانه‌روزی خدمات خودروی شما"
+        },
+        {
+          "level": "h3",
+          "text": "از اپلیکیشن شروع کنید، هماهنگی را یکپارچه پیش ببرید"
+        },
+        {
+          "level": "h2",
+          "text": "امداد شبانه را از محل توقف برنامه‌ریزی کنید"
+        },
+        {
+          "level": "h3",
+          "text": "سه اطلاعات کاربردی برای تماس شبانه"
+        },
+        {
+          "level": "h2",
+          "text": "برای باتری یا مکانیک، شرایط محیط را توضیح دهید"
+        },
+        {
+          "level": "h2",
+          "text": "ورودی پارکینگ و مجموعه را با مسئول محل هماهنگ کنید"
+        },
+        {
+          "level": "h2",
+          "text": "مقصد حمل شبانه را پیش از بارگیری مشخص کنید"
+        },
+        {
+          "level": "h3",
+          "text": "چک‌لیست مقصد در شب"
+        },
+        {
+          "level": "h2",
+          "text": "هزینه و ادامه پیگیری را در یک مسیر نگه دارید"
+        },
+        {
+          "level": "h2",
+          "text": "نمونه آموزشی؛ خودرو در پارکینگ محل اقامت"
+        },
+        {
+          "level": "h3",
+          "text": "روشنایی و فضای بررسی"
+        },
+        {
+          "level": "h2",
+          "text": "پذیرش شبانه در مقصد را جداگانه تأیید کنید"
+        },
+        {
+          "level": "h2",
+          "text": "جمع‌بندی هماهنگی در شب؛ اطلاعات کوتاه و کاربردی"
+        },
+        {
+          "level": "h2",
+          "text": "پرسش‌های متداول"
+        },
+        {
+          "level": "h2",
+          "text": "خدمات و راهنماهای مرتبط"
+        }
+      ],
+      "links": [
+        {
+          "href": "/",
+          "anchor": "صفحه اصلی"
+        },
+        {
+          "href": "/blog",
+          "anchor": "مجله"
+        },
+        {
+          "href": "/امداد-خودرو-آنلاین",
+          "anchor": "امداد خودرو آنلاین"
+        },
+        {
+          "href": "/app",
+          "anchor": "درخواست آنلاین در اپلیکیشن"
+        },
+        {
+          "href": "/guides/online-towing-destination-coordination",
+          "anchor": "جزئیات انتخاب پذیرنده و مقصد حمل"
+        },
+        {
+          "href": "/امداد-خودرو-آنلاین#reference-night",
+          "anchor": "جایگاه خدمات شبانه در انتخاب خدمت آنلاین"
+        },
+        {
+          "href": "/guides/online-towing-destination-coordination",
+          "anchor": "یدک‌کش آنلاین؛ هماهنگی دقیق مقصد و تحویل حرفه‌ای خودرو ←"
+        },
+        {
+          "href": "/guides/jump-start-or-battery-replacement",
+          "anchor": "باتری‌به‌باتری یا تعویض باتری در محل؛ انتخاب خدمت مناسب ←"
+        },
+        {
+          "href": "/guides/verify-roadside-provider",
+          "anchor": "چطور هویت امدادگر و مشخصات خدمت را بررسی کنیم؟ ←"
+        },
+        {
+          "href": "/امداد-خودرو-آنلاین",
+          "anchor": "انتخاب خدمت و امداد خودرو آنلاین ←"
+        },
+        {
+          "href": "/app",
+          "anchor": "نصب اپلیکیشن امداد خودرو ←"
+        },
+        {
+          "href": "/pricing",
+          "anchor": "هزینه خدمات و نرخ‌نامه حمل ←"
+        },
+        {
+          "href": "/services/roadside-assistance",
+          "anchor": "امداد خودرو در محل ←"
+        },
+        {
+          "href": "/services/jump-start",
+          "anchor": "باتری به باتری در محل ←"
+        },
+        {
+          "href": "/licenses",
+          "anchor": "هویت مجموعه و مجوزها ←"
+        },
+        {
+          "href": "/contact",
+          "anchor": "با پشتیبانی خودرو چاره در ارتباط باشید"
+        }
+      ],
+      "images": [
+        {
+          "src": "/_next/image?url=%2Fimages%2Fsupport-technician-night.webp&w=1920&q=75",
+          "alt": "تصویر معرفی امداد خودرو شبانه‌روزی؛ هماهنگی حرفه‌ای خدمات در شب"
+        }
+      ],
+      "schemaTypes": [
+        "LocalBusiness",
+        "AutoRepair",
+        "Brand",
+        "Person",
+        "ImageObject",
+        "PostalAddress",
+        "City",
+        "AdministrativeArea",
+        "Language",
+        "OfferCatalog",
+        "Offer",
+        "Service",
+        "OpeningHoursSpecification",
+        "ContactPoint",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "WebPage",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ]
+    },
+    {
+      "path": "/guides/mobile-mechanic-visit-preparation",
+      "url": "https://khodrochare.ir/guides/mobile-mechanic-visit-preparation",
+      "status": 200,
+      "title": "مکانیک سیار در محل؛ از هماهنگی هوشمند تا گزارش خدمت | خودرو چاره",
+      "description": "با خودرو چاره برای حضور مکانیک سیار آماده شوید؛ راهنمای تخصصی شرح نشانه‌ها، سوابق خودرو، هماهنگی عیب‌یابی و گزارش خدمت در تجربه یکپارچه اپلیکیشن امداد خودرو.",
+      "canonical": "https://khodrochare.ir/guides/mobile-mechanic-visit-preparation",
+      "robots": "index, follow;index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+      "mainWords": 1192,
+      "referenceArticleWords": 0,
+      "headings": [
+        {
+          "level": "h1",
+          "text": "مکانیک سیار در محل؛ از هماهنگی هوشمند تا گزارش خدمت"
+        },
+        {
+          "level": "h2",
+          "text": "خدمات خودرو در محل با تجربه یکپارچه خودرو چاره"
+        },
+        {
+          "level": "h3",
+          "text": "مکانیک سیار را متناسب با نیاز خودرو انتخاب کنید"
+        },
+        {
+          "level": "h2",
+          "text": "شرح نشانه را به ترتیب زمانی آماده کنید"
+        },
+        {
+          "level": "h3",
+          "text": "نمونه یک شرح کاربردی"
+        },
+        {
+          "level": "h2",
+          "text": "سوابق مرتبط را کنار هم قرار دهید"
+        },
+        {
+          "level": "h2",
+          "text": "فضای حضور متخصص را مشخص کنید"
+        },
+        {
+          "level": "h2",
+          "text": "دامنه عیب‌یابی و قطعه را جداگانه هماهنگ کنید"
+        },
+        {
+          "level": "h2",
+          "text": "گزارش پایان کار را برای سرویس بعد نگه دارید"
+        },
+        {
+          "level": "h3",
+          "text": "اطلاعات قابل نگهداری"
+        },
+        {
+          "level": "h2",
+          "text": "یک خط زمانی برای توضیح نشانه به مکانیک بسازید"
+        },
+        {
+          "level": "h3",
+          "text": "چه زمانی تصویر یا کد خطا مفید است؟"
+        },
+        {
+          "level": "h2",
+          "text": "درباره دامنه بازدید و مرحله بعد توافق روشن داشته باشید"
+        },
+        {
+          "level": "h3",
+          "text": "تصمیم تعمیر در محل یا مراجعه به کارگاه"
+        },
+        {
+          "level": "h2",
+          "text": "جمع‌بندی بازدید؛ نتیجه قابل فهم برای مالک خودرو"
+        },
+        {
+          "level": "h2",
+          "text": "پرسش‌های متداول"
+        },
+        {
+          "level": "h2",
+          "text": "خدمات و راهنماهای مرتبط"
+        }
+      ],
+      "links": [
+        {
+          "href": "/",
+          "anchor": "صفحه اصلی"
+        },
+        {
+          "href": "/blog",
+          "anchor": "مجله"
+        },
+        {
+          "href": "/امداد-خودرو-آنلاین",
+          "anchor": "امداد خودرو آنلاین"
+        },
+        {
+          "href": "/app",
+          "anchor": "درخواست آنلاین در اپلیکیشن"
+        },
+        {
+          "href": "/services/mobile-mechanic",
+          "anchor": "کاربرد و دامنه مکانیک سیار"
+        },
+        {
+          "href": "/blog/roadside-service-invoice-handover",
+          "anchor": "ثبت شرح کار و اسناد بازدید فنی"
+        },
+        {
+          "href": "/guides/roadside-service-building-access",
+          "anchor": "امداد خودرو در پارکینگ مجتمع؛ هماهنگی ورودی، رمپ و محل کار ←"
+        },
+        {
+          "href": "/guides/company-car-roadside-coordination",
+          "anchor": "امداد خودروی شرکتی؛ هماهنگی راننده، مسئول خودرو و تعمیرگاه ←"
+        },
+        {
+          "href": "/blog/roadside-service-invoice-handover",
+          "anchor": "فاکتور امداد خودرو و صورت‌جلسه تحویل خودروبر چه مواردی دارد؟ ←"
+        },
+        {
+          "href": "/امداد-خودرو-آنلاین",
+          "anchor": "انتخاب خدمت و امداد خودرو آنلاین ←"
+        },
+        {
+          "href": "/app",
+          "anchor": "نصب اپلیکیشن امداد خودرو ←"
+        },
+        {
+          "href": "/pricing",
+          "anchor": "هزینه خدمات و نرخ‌نامه حمل ←"
+        },
+        {
+          "href": "/services/mobile-mechanic",
+          "anchor": "مکانیک سیار ←"
+        },
+        {
+          "href": "/services/mobile-diagnostics",
+          "anchor": "دیاگ و عیب‌یابی سیار خودرو ←"
+        },
+        {
+          "href": "/licenses",
+          "anchor": "هویت مجموعه و مجوزها ←"
+        },
+        {
+          "href": "/contact",
+          "anchor": "با پشتیبانی خودرو چاره در ارتباط باشید"
+        }
+      ],
+      "images": [
+        {
+          "src": "/_next/image?url=%2Fimages%2Fsupport-technician-night.webp&w=1920&q=75",
+          "alt": "تصویر معرفی مکانیک سیار در محل؛ از هماهنگی هوشمند تا گزارش خدمت"
+        }
+      ],
+      "schemaTypes": [
+        "LocalBusiness",
+        "AutoRepair",
+        "Brand",
+        "Person",
+        "ImageObject",
+        "PostalAddress",
+        "City",
+        "AdministrativeArea",
+        "Language",
+        "OfferCatalog",
+        "Offer",
+        "Service",
+        "OpeningHoursSpecification",
+        "ContactPoint",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "WebPage",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ]
+    },
+    {
+      "path": "/guides/online-towing-destination-coordination",
+      "url": "https://khodrochare.ir/guides/online-towing-destination-coordination",
+      "status": 200,
+      "title": "یدک‌کش آنلاین؛ هماهنگی دقیق مقصد و تحویل حرفه‌ای خودرو | خودرو چاره",
+      "description": "یدک‌کش آنلاین خودرو چاره؛ راهنمای تخصصی انتخاب مقصد، هماهنگی پذیرش، هزینه مسیر و تحویل خودرو. مسیر حمل را با اپلیکیشن امداد خودرو منظم و حرفه‌ای پیش ببرید.",
+      "canonical": "https://khodrochare.ir/guides/online-towing-destination-coordination",
+      "robots": "index, follow;index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+      "mainWords": 1101,
+      "referenceArticleWords": 0,
+      "headings": [
+        {
+          "level": "h1",
+          "text": "یدک‌کش آنلاین؛ هماهنگی دقیق مقصد و تحویل حرفه‌ای خودرو"
+        },
+        {
+          "level": "h2",
+          "text": "حمل خودرو با برنامه روشن از ابتدا تا مقصد"
+        },
+        {
+          "level": "h3",
+          "text": "همین حالا مسیر حمل را آماده کنید"
+        },
+        {
+          "level": "h2",
+          "text": "مقصد را با نیاز خودرو انتخاب کنید"
+        },
+        {
+          "level": "h2",
+          "text": "ورودی تخلیه به اندازه نشانی اهمیت دارد"
+        },
+        {
+          "level": "h3",
+          "text": "پرسش‌های کاربردی از پذیرش"
+        },
+        {
+          "level": "h2",
+          "text": "شرح خودرو، روش حمل را روشن می‌کند"
+        },
+        {
+          "level": "h2",
+          "text": "هزینه مسیر و تحویل را پیش از حرکت هماهنگ کنید"
+        },
+        {
+          "level": "h2",
+          "text": "تغییر مقصد را به یک توافق تازه تبدیل کنید"
+        },
+        {
+          "level": "h3",
+          "text": "تحویل به شخص دیگر"
+        },
+        {
+          "level": "h2",
+          "text": "مقصد را بر اساس پذیرش و نیاز فنی انتخاب کنید"
+        },
+        {
+          "level": "h3",
+          "text": "تفاوت مقصد پیشنهادی و مقصد تأییدشده"
+        },
+        {
+          "level": "h2",
+          "text": "بارگیری و تخلیه را دو موقعیت جدا بررسی کنید"
+        },
+        {
+          "level": "h2",
+          "text": "جمع‌بندی تحویل؛ مسئولیت هر نقش را روشن کنید"
+        },
+        {
+          "level": "h2",
+          "text": "پرسش‌های متداول"
+        },
+        {
+          "level": "h2",
+          "text": "خدمات و راهنماهای مرتبط"
+        }
+      ],
+      "links": [
+        {
+          "href": "/",
+          "anchor": "صفحه اصلی"
+        },
+        {
+          "href": "/blog",
+          "anchor": "مجله"
+        },
+        {
+          "href": "/امداد-خودرو-آنلاین",
+          "anchor": "امداد خودرو آنلاین"
+        },
+        {
+          "href": "/app",
+          "anchor": "درخواست آنلاین در اپلیکیشن"
+        },
+        {
+          "href": "/services/flatbed-carrier",
+          "anchor": "اطلاعات لازم برای هماهنگی حمل روی کفی"
+        },
+        {
+          "href": "/blog/roadside-service-invoice-handover",
+          "anchor": "الگوی ثبت فاکتور و صورت‌جلسه تحویل"
+        },
+        {
+          "href": "/blog/roadside-service-invoice-handover",
+          "anchor": "فاکتور امداد خودرو و صورت‌جلسه تحویل خودروبر چه مواردی دارد؟ ←"
+        },
+        {
+          "href": "/guides/roadside-service-building-access",
+          "anchor": "امداد خودرو در پارکینگ مجتمع؛ هماهنگی ورودی، رمپ و محل کار ←"
+        },
+        {
+          "href": "/guides/night-roadside-access-planning",
+          "anchor": "امداد خودرو شبانه‌روزی؛ هماهنگی حرفه‌ای خدمات در شب ←"
+        },
+        {
+          "href": "/امداد-خودرو-آنلاین",
+          "anchor": "انتخاب خدمت و امداد خودرو آنلاین ←"
+        },
+        {
+          "href": "/app",
+          "anchor": "نصب اپلیکیشن امداد خودرو ←"
+        },
+        {
+          "href": "/pricing",
+          "anchor": "هزینه خدمات و نرخ‌نامه حمل ←"
+        },
+        {
+          "href": "/services/tow-truck",
+          "anchor": "یدک‌کش حمل خودرو ←"
+        },
+        {
+          "href": "/services/flatbed-carrier",
+          "anchor": "کفی و خودروبر ←"
+        },
+        {
+          "href": "/licenses",
+          "anchor": "هویت مجموعه و مجوزها ←"
+        },
+        {
+          "href": "/contact",
+          "anchor": "با پشتیبانی خودرو چاره در ارتباط باشید"
+        }
+      ],
+      "images": [
+        {
+          "src": "/_next/image?url=%2Fimages%2Fsupport-technician-night.webp&w=1920&q=75",
+          "alt": "تصویر معرفی یدک‌کش آنلاین؛ هماهنگی دقیق مقصد و تحویل حرفه‌ای خودرو"
+        }
+      ],
+      "schemaTypes": [
+        "LocalBusiness",
+        "AutoRepair",
+        "Brand",
+        "Person",
+        "ImageObject",
+        "PostalAddress",
+        "City",
+        "AdministrativeArea",
+        "Language",
+        "OfferCatalog",
+        "Offer",
+        "Service",
+        "OpeningHoursSpecification",
+        "ContactPoint",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "WebPage",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ]
+    },
+    {
+      "path": "/guides/company-car-roadside-coordination",
+      "url": "https://khodrochare.ir/guides/company-car-roadside-coordination",
+      "status": 200,
+      "title": "امداد خودروی شرکتی؛ هماهنگی راننده، مسئول خودرو و تعمیرگاه | خودرو چاره",
+      "description": "راهنمای امداد خودرو آنلاین برای خودروی شرکتی و کاری؛ تعیین مسئول هماهنگی، تأیید هزینه، انتخاب مقصد، ثبت فاکتور و تحویل خودرو به راننده بعدی.",
+      "canonical": "https://khodrochare.ir/guides/company-car-roadside-coordination",
+      "robots": "index, follow;index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+      "mainWords": 1260,
+      "referenceArticleWords": 0,
+      "headings": [
+        {
+          "level": "h1",
+          "text": "امداد خودروی شرکتی؛ هماهنگی راننده، مسئول خودرو و تعمیرگاه"
+        },
+        {
+          "level": "h2",
+          "text": "امداد خودرو آنلاین با یک مسئول هماهنگی روشن"
+        },
+        {
+          "level": "h3",
+          "text": "نقش راننده و مسئول خودرو را تفکیک کنید"
+        },
+        {
+          "level": "h2",
+          "text": "اطلاعات فنی را از مشاهده و سابقه کنار هم بگذارید"
+        },
+        {
+          "level": "h2",
+          "text": "اختیار هزینه را پیش از شروع کار هماهنگ کنید"
+        },
+        {
+          "level": "h3",
+          "text": "یک الگوی ساده برای تأیید مرحله بعد"
+        },
+        {
+          "level": "h2",
+          "text": "تعمیر در محل و حمل را با هدف عملیاتی انتخاب کنید"
+        },
+        {
+          "level": "h2",
+          "text": "رسید خدمت را به سابقه نگهداری خودرو متصل کنید"
+        },
+        {
+          "level": "h2",
+          "text": "تحویل خودرو به راننده بعدی را کامل کنید"
+        },
+        {
+          "level": "h2",
+          "text": "نمونه آموزشی؛ خودروی مشترک بین دو شیفت"
+        },
+        {
+          "level": "h3",
+          "text": "فرم داخلی ساده، مستقل از امکانات اپ"
+        },
+        {
+          "level": "h2",
+          "text": "هماهنگی امور مالی را از تصمیم فنی جدا کنید"
+        },
+        {
+          "level": "h2",
+          "text": "جمع‌بندی برای تحویل شیفت بعدی"
+        },
+        {
+          "level": "h2",
+          "text": "پرسش‌های متداول"
+        },
+        {
+          "level": "h2",
+          "text": "خدمات و راهنماهای مرتبط"
+        }
+      ],
+      "links": [
+        {
+          "href": "/",
+          "anchor": "صفحه اصلی"
+        },
+        {
+          "href": "/blog",
+          "anchor": "مجله"
+        },
+        {
+          "href": "/امداد-خودرو-آنلاین",
+          "anchor": "امداد خودرو آنلاین"
+        },
+        {
+          "href": "/app",
+          "anchor": "درخواست آنلاین در اپلیکیشن"
+        },
+        {
+          "href": "/blog/roadside-service-invoice-handover",
+          "anchor": "اطلاعات فاکتور موردنیاز پرونده خودروی کاری"
+        },
+        {
+          "href": "/blog/roadside-service-invoice-handover",
+          "anchor": "فاکتور امداد خودرو و صورت‌جلسه تحویل خودروبر چه مواردی دارد؟ ←"
+        },
+        {
+          "href": "/guides/mobile-mechanic-visit-preparation",
+          "anchor": "مکانیک سیار در محل؛ از هماهنگی هوشمند تا گزارش خدمت ←"
+        },
+        {
+          "href": "/guides/verify-roadside-provider",
+          "anchor": "چطور هویت امدادگر و مشخصات خدمت را بررسی کنیم؟ ←"
+        },
+        {
+          "href": "/امداد-خودرو-آنلاین",
+          "anchor": "انتخاب خدمت و امداد خودرو آنلاین ←"
+        },
+        {
+          "href": "/app",
+          "anchor": "نصب اپلیکیشن امداد خودرو ←"
+        },
+        {
+          "href": "/pricing",
+          "anchor": "هزینه خدمات و نرخ‌نامه حمل ←"
+        },
+        {
+          "href": "/services/roadside-assistance",
+          "anchor": "امداد خودرو در محل ←"
+        },
+        {
+          "href": "/services/mobile-mechanic",
+          "anchor": "مکانیک سیار ←"
+        },
+        {
+          "href": "/licenses",
+          "anchor": "هویت مجموعه و مجوزها ←"
+        },
+        {
+          "href": "/contact",
+          "anchor": "با پشتیبانی خودرو چاره در ارتباط باشید"
+        }
+      ],
+      "images": [
+        {
+          "src": "/_next/image?url=%2Fimages%2Fsupport-technician-night.webp&w=1920&q=75",
+          "alt": "تصویر معرفی امداد خودروی شرکتی؛ هماهنگی راننده، مسئول خودرو و تعمیرگاه"
+        }
+      ],
+      "schemaTypes": [
+        "LocalBusiness",
+        "AutoRepair",
+        "Brand",
+        "Person",
+        "ImageObject",
+        "PostalAddress",
+        "City",
+        "AdministrativeArea",
+        "Language",
+        "OfferCatalog",
+        "Offer",
+        "Service",
+        "OpeningHoursSpecification",
+        "ContactPoint",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "WebPage",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ]
+    },
+    {
+      "path": "/guides/roadside-service-building-access",
+      "url": "https://khodrochare.ir/guides/roadside-service-building-access",
+      "status": 200,
+      "title": "امداد خودرو در پارکینگ مجتمع؛ هماهنگی ورودی، رمپ و محل کار | خودرو چاره",
+      "description": "راهنمای خدمات امداد خودرو در پارکینگ مسکونی، اداری و مراکز خرید؛ ثبت نشانی ورودی، طبقه، ارتفاع و رمپ و هماهنگی حضور مکانیک یا خروج خودرو برای حمل.",
+      "canonical": "https://khodrochare.ir/guides/roadside-service-building-access",
+      "robots": "index, follow;index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+      "mainWords": 1232,
+      "referenceArticleWords": 0,
+      "headings": [
+        {
+          "level": "h1",
+          "text": "امداد خودرو در پارکینگ مجتمع؛ هماهنگی ورودی، رمپ و محل کار"
+        },
+        {
+          "level": "h2",
+          "text": "از نشانی ساختمان به نشانی قابل استفاده برسید"
+        },
+        {
+          "level": "h3",
+          "text": "نشانی را به ترتیب مسیر ورود بنویسید"
+        },
+        {
+          "level": "h2",
+          "text": "ورود فرد خدماتی را با مسئول مجموعه هماهنگ کنید"
+        },
+        {
+          "level": "h2",
+          "text": "وضعیت خودرو و فضای اطراف را توصیف کنید"
+        },
+        {
+          "level": "h2",
+          "text": "برای خروج خودرو، مسیر را از ابتدا تا خیابان بررسی کنید"
+        },
+        {
+          "level": "h3",
+          "text": "اطلاعات رمپ را از مسئول محل بگیرید"
+        },
+        {
+          "level": "h2",
+          "text": "دامنه خدمت و هزینه را با شرایط محل هماهنگ کنید"
+        },
+        {
+          "level": "h2",
+          "text": "پایان خدمت و تحویل محل را منظم انجام دهید"
+        },
+        {
+          "level": "h2",
+          "text": "نمونه آموزشی؛ چند ورودی برای یک مجتمع"
+        },
+        {
+          "level": "h3",
+          "text": "چگونه نشانی داخلی را منتقل کنیم؟"
+        },
+        {
+          "level": "h2",
+          "text": "دسترسی به خودرو و دسترسی وسیله حمل یکسان نیست"
+        },
+        {
+          "level": "h2",
+          "text": "جمع‌بندی تحویل محل پس از خدمت"
+        },
+        {
+          "level": "h2",
+          "text": "پرسش‌های متداول"
+        },
+        {
+          "level": "h2",
+          "text": "خدمات و راهنماهای مرتبط"
+        }
+      ],
+      "links": [
+        {
+          "href": "/",
+          "anchor": "صفحه اصلی"
+        },
+        {
+          "href": "/blog",
+          "anchor": "مجله"
+        },
+        {
+          "href": "/امداد-خودرو-آنلاین",
+          "anchor": "امداد خودرو آنلاین"
+        },
+        {
+          "href": "/app",
+          "anchor": "درخواست آنلاین در اپلیکیشن"
+        },
+        {
+          "href": "/services/tow-truck",
+          "anchor": "شرایط مبدأ در هماهنگی حمل خودرو"
+        },
+        {
+          "href": "/guides/mobile-mechanic-visit-preparation",
+          "anchor": "مکانیک سیار در محل؛ از هماهنگی هوشمند تا گزارش خدمت ←"
+        },
+        {
+          "href": "/guides/online-towing-destination-coordination",
+          "anchor": "یدک‌کش آنلاین؛ هماهنگی دقیق مقصد و تحویل حرفه‌ای خودرو ←"
+        },
+        {
+          "href": "/guides/night-roadside-access-planning",
+          "anchor": "امداد خودرو شبانه‌روزی؛ هماهنگی حرفه‌ای خدمات در شب ←"
+        },
+        {
+          "href": "/امداد-خودرو-آنلاین",
+          "anchor": "انتخاب خدمت و امداد خودرو آنلاین ←"
+        },
+        {
+          "href": "/app",
+          "anchor": "نصب اپلیکیشن امداد خودرو ←"
+        },
+        {
+          "href": "/pricing",
+          "anchor": "هزینه خدمات و نرخ‌نامه حمل ←"
+        },
+        {
+          "href": "/services/roadside-assistance",
+          "anchor": "امداد خودرو در محل ←"
+        },
+        {
+          "href": "/services/flatbed-carrier",
+          "anchor": "کفی و خودروبر ←"
+        },
+        {
+          "href": "/licenses",
+          "anchor": "هویت مجموعه و مجوزها ←"
+        },
+        {
+          "href": "/contact",
+          "anchor": "با پشتیبانی خودرو چاره در ارتباط باشید"
+        }
+      ],
+      "images": [
+        {
+          "src": "/_next/image?url=%2Fimages%2Fsupport-technician-night.webp&w=1920&q=75",
+          "alt": "تصویر معرفی امداد خودرو در پارکینگ مجتمع؛ هماهنگی ورودی، رمپ و محل کار"
+        }
+      ],
+      "schemaTypes": [
+        "LocalBusiness",
+        "AutoRepair",
+        "Brand",
+        "Person",
+        "ImageObject",
+        "PostalAddress",
+        "City",
+        "AdministrativeArea",
+        "Language",
+        "OfferCatalog",
+        "Offer",
+        "Service",
+        "OpeningHoursSpecification",
+        "ContactPoint",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "WebPage",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ]
+    },
+    {
+      "path": "/guides/online-roadside-request-information",
+      "url": "https://khodrochare.ir/guides/online-roadside-request-information",
+      "status": 200,
+      "title": "برای درخواست آنلاین امداد خودرو چه اطلاعاتی آماده کنیم؟ | خودرو چاره",
+      "description": "راهنمای آماده‌سازی اطلاعات برای انتخاب خدمت امداد خودرو آنلاین؛ مشخصات خودرو، شرح نشانه، موقعیت قابل دسترسی، هماهنگی هزینه و پیگیری خدمت.",
+      "canonical": "https://khodrochare.ir/guides/online-roadside-request-information",
+      "robots": "index, follow;index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+      "mainWords": 1186,
+      "referenceArticleWords": 0,
+      "headings": [
+        {
+          "level": "h1",
+          "text": "برای درخواست آنلاین امداد خودرو چه اطلاعاتی آماده کنیم؟"
+        },
+        {
+          "level": "h2",
+          "text": "از انتخاب خدمت به یک شرح روشن برسید"
+        },
+        {
+          "level": "h3",
+          "text": "یک جمله برای شروع هماهنگی"
+        },
+        {
+          "level": "h2",
+          "text": "مشخصات خودرو را از یک مرجع روشن بردارید"
+        },
+        {
+          "level": "h2",
+          "text": "نشانه را به ترتیب زمانی توصیف کنید"
+        },
+        {
+          "level": "h2",
+          "text": "موقعیت را به نشانی قابل دسترسی تبدیل کنید"
+        },
+        {
+          "level": "h2",
+          "text": "دامنه کار و اجزای مبلغ را هماهنگ کنید"
+        },
+        {
+          "level": "h2",
+          "text": "از دریافت اپ تا نگهداری نتیجه خدمت"
+        },
+        {
+          "level": "h2",
+          "text": "نمونه آموزشی تبدیل یک شرح کلی به اطلاعات کاربردی"
+        },
+        {
+          "level": "h3",
+          "text": "داده قطعی را از برداشت شخصی جدا کنید"
+        },
+        {
+          "level": "h2",
+          "text": "پیش از اقدام دوباره، نتیجه اقدام قبلی را بررسی کنید"
+        },
+        {
+          "level": "h2",
+          "text": "جمع‌بندی آماده‌سازی؛ کوتاه، روشن و به‌اندازه نیاز"
+        },
+        {
+          "level": "h2",
+          "text": "پرسش‌های متداول"
+        },
+        {
+          "level": "h2",
+          "text": "خدمات و راهنماهای مرتبط"
+        }
+      ],
+      "links": [
+        {
+          "href": "/",
+          "anchor": "صفحه اصلی"
+        },
+        {
+          "href": "/blog",
+          "anchor": "مجله"
+        },
+        {
+          "href": "/امداد-خودرو-آنلاین",
+          "anchor": "امداد خودرو آنلاین"
+        },
+        {
+          "href": "/app",
+          "anchor": "درخواست آنلاین در اپلیکیشن"
+        },
+        {
+          "href": "/blog/online-roadside-assistance-request-guide",
+          "anchor": "ادامه هماهنگی و پیگیری درخواست"
+        },
+        {
+          "href": "/امداد-خودرو-آنلاین#reference-start",
+          "anchor": "مرور مراحل شروع خدمت در راهنمای مرجع"
+        },
+        {
+          "href": "/guides/verify-roadside-provider",
+          "anchor": "چطور هویت امدادگر و مشخصات خدمت را بررسی کنیم؟ ←"
+        },
+        {
+          "href": "/guides/jump-start-or-battery-replacement",
+          "anchor": "باتری‌به‌باتری یا تعویض باتری در محل؛ انتخاب خدمت مناسب ←"
+        },
+        {
+          "href": "/guides/roadside-service-building-access",
+          "anchor": "امداد خودرو در پارکینگ مجتمع؛ هماهنگی ورودی، رمپ و محل کار ←"
+        },
+        {
+          "href": "/امداد-خودرو-آنلاین",
+          "anchor": "انتخاب خدمت و امداد خودرو آنلاین ←"
+        },
+        {
+          "href": "/app",
+          "anchor": "نصب اپلیکیشن امداد خودرو ←"
+        },
+        {
+          "href": "/pricing",
+          "anchor": "هزینه خدمات و نرخ‌نامه حمل ←"
+        },
+        {
+          "href": "/services/roadside-assistance",
+          "anchor": "امداد خودرو در محل ←"
+        },
+        {
+          "href": "/services/mobile-mechanic",
+          "anchor": "مکانیک سیار ←"
+        },
+        {
+          "href": "/licenses",
+          "anchor": "هویت مجموعه و مجوزها ←"
+        },
+        {
+          "href": "/contact",
+          "anchor": "با پشتیبانی خودرو چاره در ارتباط باشید"
+        }
+      ],
+      "images": [
+        {
+          "src": "/_next/image?url=%2Fimages%2Fsupport-technician-night.webp&w=1920&q=75",
+          "alt": "تصویر معرفی برای درخواست آنلاین امداد خودرو چه اطلاعاتی آماده کنیم؟"
+        }
+      ],
+      "schemaTypes": [
+        "LocalBusiness",
+        "AutoRepair",
+        "Brand",
+        "Person",
+        "ImageObject",
+        "PostalAddress",
+        "City",
+        "AdministrativeArea",
+        "Language",
+        "OfferCatalog",
+        "Offer",
+        "Service",
+        "OpeningHoursSpecification",
+        "ContactPoint",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "WebPage",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ]
+    },
+    {
+      "path": "/guides/jump-start-or-battery-replacement",
+      "url": "https://khodrochare.ir/guides/jump-start-or-battery-replacement",
+      "status": 200,
+      "title": "باتری‌به‌باتری یا تعویض باتری در محل؛ انتخاب خدمت مناسب | خودرو چاره",
+      "description": "راهنمای انتخاب خدمت باتری خودرو؛ تفاوت باتری‌به‌باتری و تعویض باتری، اطلاعات لازم برای بررسی متخصص و هماهنگی مشخصات باتری و فاکتور.",
+      "canonical": "https://khodrochare.ir/guides/jump-start-or-battery-replacement",
+      "robots": "index, follow;index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+      "mainWords": 1176,
+      "referenceArticleWords": 0,
+      "headings": [
+        {
+          "level": "h1",
+          "text": "باتری‌به‌باتری یا تعویض باتری در محل؛ انتخاب خدمت مناسب"
+        },
+        {
+          "level": "h2",
+          "text": "دو خدمت با دو هدف متفاوت"
+        },
+        {
+          "level": "h2",
+          "text": "رفتار استارت و سابقه استفاده را آماده کنید"
+        },
+        {
+          "level": "h3",
+          "text": "اطلاعاتی که به هماهنگی کمک می‌کند"
+        },
+        {
+          "level": "h2",
+          "text": "باتری‌به‌باتری چه نقشی در بررسی دارد؟"
+        },
+        {
+          "level": "h2",
+          "text": "برای تعویض باتری چه مشخصاتی هماهنگ شود؟"
+        },
+        {
+          "level": "h2",
+          "text": "محل خدمت و شرایط ایمنی را آماده کنید"
+        },
+        {
+          "level": "h2",
+          "text": "هزینه و نتیجه بررسی را به سابقه خودرو اضافه کنید"
+        },
+        {
+          "level": "h2",
+          "text": "پرسش‌های مفید پس از بررسی باتری و شارژ"
+        },
+        {
+          "level": "h3",
+          "text": "خودروی دارای مدیریت انرژی"
+        },
+        {
+          "level": "h2",
+          "text": "مقایسه پیشنهاد قطعه با دامنه یکسان"
+        },
+        {
+          "level": "h2",
+          "text": "جمع‌بندی تصمیم؛ نتیجه تخصصی و سابقه روشن"
+        },
+        {
+          "level": "h2",
+          "text": "پرسش‌های متداول"
+        },
+        {
+          "level": "h2",
+          "text": "خدمات و راهنماهای مرتبط"
+        }
+      ],
+      "links": [
+        {
+          "href": "/",
+          "anchor": "صفحه اصلی"
+        },
+        {
+          "href": "/blog",
+          "anchor": "مجله"
+        },
+        {
+          "href": "/امداد-خودرو-آنلاین",
+          "anchor": "امداد خودرو آنلاین"
+        },
+        {
+          "href": "/app",
+          "anchor": "درخواست آنلاین در اپلیکیشن"
+        },
+        {
+          "href": "/services/battery-replacement",
+          "anchor": "جزئیات هماهنگی تعویض باتری در محل"
+        },
+        {
+          "href": "/services/jump-start",
+          "anchor": "شناخت خدمت باتری‌به‌باتری خودرو"
+        },
+        {
+          "href": "/guides/online-roadside-request-information",
+          "anchor": "برای درخواست آنلاین امداد خودرو چه اطلاعاتی آماده کنیم؟ ←"
+        },
+        {
+          "href": "/guides/night-roadside-access-planning",
+          "anchor": "امداد خودرو شبانه‌روزی؛ هماهنگی حرفه‌ای خدمات در شب ←"
+        },
+        {
+          "href": "/blog/roadside-service-invoice-handover",
+          "anchor": "فاکتور امداد خودرو و صورت‌جلسه تحویل خودروبر چه مواردی دارد؟ ←"
+        },
+        {
+          "href": "/امداد-خودرو-آنلاین",
+          "anchor": "انتخاب خدمت و امداد خودرو آنلاین ←"
+        },
+        {
+          "href": "/app",
+          "anchor": "نصب اپلیکیشن امداد خودرو ←"
+        },
+        {
+          "href": "/pricing",
+          "anchor": "هزینه خدمات و نرخ‌نامه حمل ←"
+        },
+        {
+          "href": "/services/jump-start",
+          "anchor": "باتری به باتری در محل ←"
+        },
+        {
+          "href": "/services/battery-replacement",
+          "anchor": "تست و تعویض باتری خودرو ←"
+        },
+        {
+          "href": "/licenses",
+          "anchor": "هویت مجموعه و مجوزها ←"
+        },
+        {
+          "href": "/contact",
+          "anchor": "با پشتیبانی خودرو چاره در ارتباط باشید"
+        }
+      ],
+      "images": [
+        {
+          "src": "/_next/image?url=%2Fimages%2Fsupport-technician-night.webp&w=1920&q=75",
+          "alt": "تصویر معرفی باتری‌به‌باتری یا تعویض باتری در محل؛ انتخاب خدمت مناسب"
+        }
+      ],
+      "schemaTypes": [
+        "LocalBusiness",
+        "AutoRepair",
+        "Brand",
+        "Person",
+        "ImageObject",
+        "PostalAddress",
+        "City",
+        "AdministrativeArea",
+        "Language",
+        "OfferCatalog",
+        "Offer",
+        "Service",
+        "OpeningHoursSpecification",
+        "ContactPoint",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "WebPage",
+        "FAQPage",
+        "Question",
+        "Answer"
+      ]
+    },
+    {
+      "path": "/coverage",
+      "url": "https://khodrochare.ir/coverage",
+      "status": 200,
+      "title": "مناطق تحت پوشش امداد خودرو؛ تهران، کرج و شمال | خودرو چاره",
+      "description": "پوشش امداد خودرو تهران، کرج، گیلان، مازندران و گلستان؛ راهنمای شهرها، محله‌ها و مسیرها با بررسی موقعیت، تجهیزات و ظرفیت اعزام.",
+      "canonical": "https://khodrochare.ir/coverage",
+      "robots": "index, follow;index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+      "mainWords": 848,
+      "referenceArticleWords": 0,
+      "headings": [
+        {
+          "level": "h1",
+          "text": "مناطق تحت پوشش امداد خودرو؛ تهران، کرج و شمال"
+        },
+        {
+          "level": "h2",
+          "text": "تهران، کرج و شبکه فعال شمال کشور"
+        },
+        {
+          "level": "h2",
+          "text": "شهرهای گیلان"
+        },
+        {
+          "level": "h2",
+          "text": "شهرهای مازندران"
+        },
+        {
+          "level": "h2",
+          "text": "شهرهای گلستان"
+        },
+        {
+          "level": "h2",
+          "text": "راهنمای محله‌های تهران و محدوده‌های کرج"
+        },
+        {
+          "level": "h2",
+          "text": "تهران، کرج و سه استان شمالی"
+        },
+        {
+          "level": "h2",
+          "text": "مناطق ۲۲گانه تهران"
+        },
+        {
+          "level": "h3",
+          "text": "منطقه ۱"
+        },
+        {
+          "level": "h3",
+          "text": "منطقه ۲"
+        },
+        {
+          "level": "h3",
+          "text": "منطقه ۳"
+        },
+        {
+          "level": "h3",
+          "text": "منطقه ۴"
+        },
+        {
+          "level": "h3",
+          "text": "منطقه ۵"
+        },
+        {
+          "level": "h3",
+          "text": "منطقه ۶"
+        },
+        {
+          "level": "h3",
+          "text": "منطقه ۷"
+        },
+        {
+          "level": "h3",
+          "text": "منطقه ۸"
+        },
+        {
+          "level": "h3",
+          "text": "منطقه ۹"
+        },
+        {
+          "level": "h3",
+          "text": "منطقه ۱۰"
+        },
+        {
+          "level": "h3",
+          "text": "منطقه ۱۱"
+        },
+        {
+          "level": "h3",
+          "text": "منطقه ۱۲"
+        },
+        {
+          "level": "h3",
+          "text": "منطقه ۱۳"
+        },
+        {
+          "level": "h3",
+          "text": "منطقه ۱۴"
+        },
+        {
+          "level": "h3",
+          "text": "منطقه ۱۵"
+        },
+        {
+          "level": "h3",
+          "text": "منطقه ۱۶"
+        },
+        {
+          "level": "h3",
+          "text": "منطقه ۱۷"
+        },
+        {
+          "level": "h3",
+          "text": "منطقه ۱۸"
+        },
+        {
+          "level": "h3",
+          "text": "منطقه ۱۹"
+        },
+        {
+          "level": "h3",
+          "text": "منطقه ۲۰"
+        },
+        {
+          "level": "h3",
+          "text": "منطقه ۲۱"
+        },
+        {
+          "level": "h3",
+          "text": "منطقه ۲۲"
+        },
+        {
+          "level": "h2",
+          "text": "مناطق و محله‌های تحت پوشش کرج"
+        },
+        {
+          "level": "h3",
+          "text": "مرکز کرج"
+        },
+        {
+          "level": "h3",
+          "text": "عظیمیه و شمال‌شرق"
+        },
+        {
+          "level": "h3",
+          "text": "گوهردشت و شمال‌غرب"
+        },
+        {
+          "level": "h3",
+          "text": "جهانشهر و محدوده مرکزی"
+        },
+        {
+          "level": "h3",
+          "text": "گلشهر و غرب کرج"
+        },
+        {
+          "level": "h3",
+          "text": "مهرشهر و جنوب‌غرب"
+        },
+        {
+          "level": "h3",
+          "text": "شرق کرج"
+        },
+        {
+          "level": "h3",
+          "text": "محمدشهر، ماهدشت و کمالشهر"
+        },
+        {
+          "level": "h3",
+          "text": "فردیس و جنوب‌شرق"
+        },
+        {
+          "level": "h2",
+          "text": "برای خودرو در تهران یا کرج امداد می‌خواهید؟"
+        }
+      ],
+      "links": [
+        {
+          "href": "/services/roadside-assistance",
+          "anchor": "امداد در محل"
+        },
+        {
+          "href": "/services/tow-truck",
+          "anchor": "یدک‌کش و خودروبر"
+        },
+        {
+          "href": "/services/mobile-mechanic",
+          "anchor": "مکانیک سیار"
+        },
+        {
+          "href": "/services/mobile-carwash",
+          "anchor": "کارواش سیار"
+        },
+        {
+          "href": "/تهران",
+          "anchor": "امداد خودرو تهران ←"
+        },
+        {
+          "href": "/کرج",
+          "anchor": "امداد خودرو کرج ←"
+        },
+        {
+          "href": "/شمال",
+          "anchor": "امداد خودرو شمال ←"
+        },
+        {
+          "href": "/گیلان",
+          "anchor": "امداد خودرو گیلان ←"
+        },
+        {
+          "href": "/مازندران",
+          "anchor": "امداد خودرو مازندران ←"
+        },
+        {
+          "href": "/گلستان",
+          "anchor": "امداد خودرو گلستان ←"
+        },
+        {
+          "href": "/roads",
+          "anchor": "راهنمای جاده‌های شمال ←"
+        },
+        {
+          "href": "/رشت",
+          "anchor": "امداد خودرو رشت ←"
+        },
+        {
+          "href": "/بندر-انزلی",
+          "anchor": "امداد خودرو بندر انزلی ←"
+        },
+        {
+          "href": "/لاهیجان",
+          "anchor": "امداد خودرو لاهیجان ←"
+        },
+        {
+          "href": "/لنگرود",
+          "anchor": "امداد خودرو لنگرود ←"
+        },
+        {
+          "href": "/رودسر",
+          "anchor": "امداد خودرو رودسر ←"
+        },
+        {
+          "href": "/آستارا",
+          "anchor": "امداد خودرو آستارا ←"
+        },
+        {
+          "href": "/تالش",
+          "anchor": "امداد خودرو تالش ←"
+        },
+        {
+          "href": "/فومن",
+          "anchor": "امداد خودرو فومن ←"
+        },
+        {
+          "href": "/ساری",
+          "anchor": "امداد خودرو ساری ←"
+        },
+        {
+          "href": "/بابل",
+          "anchor": "امداد خودرو بابل ←"
+        },
+        {
+          "href": "/آمل",
+          "anchor": "امداد خودرو آمل ←"
+        },
+        {
+          "href": "/قائم-شهر",
+          "anchor": "امداد خودرو قائم‌شهر ←"
+        },
+        {
+          "href": "/چالوس",
+          "anchor": "امداد خودرو چالوس ←"
+        },
+        {
+          "href": "/نوشهر",
+          "anchor": "امداد خودرو نوشهر ←"
+        },
+        {
+          "href": "/نور",
+          "anchor": "امداد خودرو نور ←"
+        },
+        {
+          "href": "/محمودآباد",
+          "anchor": "امداد خودرو محمودآباد ←"
+        },
+        {
+          "href": "/بابلسر",
+          "anchor": "امداد خودرو بابلسر ←"
+        },
+        {
+          "href": "/رامسر",
+          "anchor": "امداد خودرو رامسر ←"
+        },
+        {
+          "href": "/تنکابن",
+          "anchor": "امداد خودرو تنکابن ←"
+        },
+        {
+          "href": "/بهشهر",
+          "anchor": "امداد خودرو بهشهر ←"
+        },
+        {
+          "href": "/گرگان",
+          "anchor": "امداد خودرو گرگان ←"
+        },
+        {
+          "href": "/گنبد-کاووس",
+          "anchor": "امداد خودرو گنبد کاووس ←"
+        },
+        {
+          "href": "/بندر-ترکمن",
+          "anchor": "امداد خودرو بندر ترکمن ←"
+        },
+        {
+          "href": "/علی-آباد-کتول",
+          "anchor": "امداد خودرو علی‌آباد کتول ←"
+        },
+        {
+          "href": "/تهران/سعادت-آباد",
+          "anchor": "امداد خودرو سعادت‌آباد ←"
+        },
+        {
+          "href": "/تهران/شهرک-غرب",
+          "anchor": "امداد خودرو شهرک غرب ←"
+        },
+        {
+          "href": "/تهران/تهرانپارس",
+          "anchor": "امداد خودرو تهرانپارس ←"
+        },
+        {
+          "href": "/تهران/ستارخان",
+          "anchor": "امداد خودرو ستارخان ←"
+        },
+        {
+          "href": "/تهران/نارمک",
+          "anchor": "امداد خودرو نارمک ←"
+        },
+        {
+          "href": "/تهران/صادقیه",
+          "anchor": "امداد خودرو صادقیه ←"
+        },
+        {
+          "href": "/تهران/پونک",
+          "anchor": "امداد خودرو پونک ←"
+        },
+        {
+          "href": "/تهران/زعفرانیه",
+          "anchor": "امداد خودرو زعفرانیه ←"
+        },
+        {
+          "href": "/تهران/نیاوران",
+          "anchor": "امداد خودرو نیاوران ←"
+        },
+        {
+          "href": "/تهران/تجریش",
+          "anchor": "امداد خودرو تجریش ←"
+        },
+        {
+          "href": "/تهران/ولنجک",
+          "anchor": "امداد خودرو ولنجک ←"
+        },
+        {
+          "href": "/تهران/قیطریه",
+          "anchor": "امداد خودرو قیطریه ←"
+        },
+        {
+          "href": "/تهران/فرمانیه",
+          "anchor": "امداد خودرو فرمانیه ←"
+        },
+        {
+          "href": "/تهران/پاسداران",
+          "anchor": "امداد خودرو پاسداران ←"
+        },
+        {
+          "href": "/تهران/ونک",
+          "anchor": "امداد خودرو ونک ←"
+        },
+        {
+          "href": "/تهران/میرداماد",
+          "anchor": "امداد خودرو میرداماد ←"
+        },
+        {
+          "href": "/تهران/جردن",
+          "anchor": "امداد خودرو جردن ←"
+        },
+        {
+          "href": "/تهران/مرزداران",
+          "anchor": "امداد خودرو مرزداران ←"
+        },
+        {
+          "href": "/تهران/گیشا",
+          "anchor": "امداد خودرو گیشا ←"
+        },
+        {
+          "href": "/تهران/جنت-آباد",
+          "anchor": "امداد خودرو جنت‌آباد ←"
+        },
+        {
+          "href": "/تهران/شهران",
+          "anchor": "امداد خودرو شهران ←"
+        },
+        {
+          "href": "/تهران/اکباتان",
+          "anchor": "امداد خودرو اکباتان ←"
+        },
+        {
+          "href": "/تهران/چیتگر",
+          "anchor": "امداد خودرو چیتگر ←"
+        },
+        {
+          "href": "/تهران/تهرانسر",
+          "anchor": "امداد خودرو تهرانسر ←"
+        },
+        {
+          "href": "/تهران/یوسف-آباد",
+          "anchor": "امداد خودرو یوسف‌آباد ←"
+        },
+        {
+          "href": "/تهران/امیرآباد",
+          "anchor": "امداد خودرو امیرآباد ←"
+        },
+        {
+          "href": "/تهران/انقلاب",
+          "anchor": "امداد خودرو انقلاب ←"
+        },
+        {
+          "href": "/تهران/سهروردی",
+          "anchor": "امداد خودرو سهروردی ←"
+        },
+        {
+          "href": "/تهران/پیروزی",
+          "anchor": "امداد خودرو پیروزی ←"
+        },
+        {
+          "href": "/تهران/نازی-آباد",
+          "anchor": "امداد خودرو نازی‌آباد ←"
+        },
+        {
+          "href": "/تهران/شهرری",
+          "anchor": "امداد خودرو شهرری ←"
+        },
+        {
+          "href": "/تهران/یافت-آباد",
+          "anchor": "امداد خودرو یافت‌آباد ←"
+        },
+        {
+          "href": "/کرج/عظیمیه",
+          "anchor": "امداد خودرو عظیمیه ←"
+        },
+        {
+          "href": "/کرج/جهانشهر",
+          "anchor": "امداد خودرو جهانشهر ←"
+        },
+        {
+          "href": "/کرج/گوهردشت",
+          "anchor": "امداد خودرو گوهردشت ←"
+        },
+        {
+          "href": "/کرج/مهرشهر",
+          "anchor": "امداد خودرو مهرشهر ←"
+        },
+        {
+          "href": "/کرج/گلشهر",
+          "anchor": "امداد خودرو گلشهر ←"
+        },
+        {
+          "href": "/کرج/باغستان",
+          "anchor": "امداد خودرو باغستان ←"
+        },
+        {
+          "href": "/کرج/حصارک",
+          "anchor": "امداد خودرو حصارک ←"
+        },
+        {
+          "href": "/کرج/کیانمهر",
+          "anchor": "امداد خودرو کیانمهر ←"
+        },
+        {
+          "href": "/کرج/فردیس",
+          "anchor": "امداد خودرو فردیس و حومهٔ کرج ←"
+        },
+        {
+          "href": "/کرج/کمالشهر",
+          "anchor": "امداد خودرو کمالشهر و حومهٔ کرج ←"
+        },
+        {
+          "href": "/رشت/گلسار",
+          "anchor": "امداد خودرو گلسار ←"
+        },
+        {
+          "href": "/رشت/معلم",
+          "anchor": "امداد خودرو معلم ←"
+        },
+        {
+          "href": "/رشت/منظریه",
+          "anchor": "امداد خودرو منظریه ←"
+        },
+        {
+          "href": "/شمال",
+          "anchor": "گیلان، مازندران و گلستان · فعال"
+        },
+        {
+          "href": "/تهران",
+          "anchor": "صفحه امداد خودرو تهران ←"
+        },
+        {
+          "href": "/کرج",
+          "anchor": "صفحه امداد خودرو کرج ←"
+        },
+        {
+          "href": "/app",
+          "anchor": "ثبت درخواست آنلاین"
+        },
+        {
+          "href": "tel:02182801043",
+          "anchor": "02182801043"
+        }
+      ],
+      "images": [
+        {
+          "src": "/_next/image?url=%2Fimages%2Fsupport-technician-night.webp&w=1920&q=76",
+          "alt": "معرفی خدمات شبانه‌روزی خودرو چاره"
+        },
+        {
+          "src": "/_next/image?url=%2Fimages%2Fcoverage-iran-glass-v2.webp&w=1920&q=75",
+          "alt": "تصویر شماتیک محدوده پوشش خودرو چاره",
+          "loading": "lazy"
+        }
+      ],
+      "schemaTypes": [
+        "LocalBusiness",
+        "AutoRepair",
+        "Brand",
+        "Person",
+        "ImageObject",
+        "PostalAddress",
+        "City",
+        "AdministrativeArea",
+        "Language",
+        "OfferCatalog",
+        "Offer",
+        "Service",
+        "OpeningHoursSpecification",
+        "ContactPoint",
+        "WebSite",
+        "BreadcrumbList",
+        "ListItem",
+        "WebPage"
+      ]
+    }
+  ],
+  "hubBefore": {
+    "mainWords": 1242,
+    "title": "درخواست امداد خودرو آنلاین | یدک‌کش، مکانیک و باتری | خودرو چاره",
+    "description": "درخواست امداد خودرو آنلاین در تهران، کرج و شمال؛ انتخاب یدک‌کش، مکانیک سیار و خدمات باتری، آشنایی با هزینه و پوشش و ادامه دریافت خدمت در اپلیکیشن خودرو چاره.",
+    "headings": [
+      {
+        "level": "h2",
+        "text": "سوپر اپلیکیشن خودرو چاره"
+      },
+      {
+        "level": "h1",
+        "text": "درخواست امداد خودرو آنلاین؛ یدک‌کش، مکانیک و باتری"
+      },
+      {
+        "level": "h2",
+        "text": "دسترسی به خدمات امداد خودرو آنلاین از اپلیکیشن"
+      },
+      {
+        "level": "h2",
+        "text": "خدمات امداد خودرو آنلاین در اپلیکیشن خودرو چاره"
+      },
+      {
+        "level": "h2",
+        "text": "اعزام آنلاین امدادگر؛ هماهنگی متناسب با خودرو و محل"
+      },
+      {
+        "level": "h3",
+        "text": "یک شرح روشن، انتخاب خدمت دقیق‌تر"
+      },
+      {
+        "level": "h3",
+        "text": "راننده، مالک و محل دسترسی را هماهنگ کنید"
+      },
+      {
+        "level": "h2",
+        "text": "هزینه امداد خودرو آنلاین چگونه محاسبه می‌شود؟"
+      },
+      {
+        "level": "h2",
+        "text": "امداد آنلاین در تهران، کرج و شمال"
+      },
+      {
+        "level": "h2",
+        "text": "هویت مجموعه و مسیر پیگیری"
+      },
+      {
+        "level": "h2",
+        "text": "راهنماهای تکمیلی امداد خودرو آنلاین"
+      },
+      {
+        "level": "h2",
+        "text": "پرسش‌های امداد خودرو آنلاین و اپلیکیشن"
+      },
+      {
+        "level": "h2",
+        "text": "همراهی حرفه‌ای؛ ایمنی شما در اولویت است"
+      },
+      {
+        "level": "h2",
+        "text": "برای شروع درخواست آماده‌اید؟"
+      }
+    ]
+  },
+  "hubLinkChanges": {
+    "added": [
+      {
+        "href": "#reference-meaning",
+        "anchor": "امداد خودرو آنلاین چیست و چه مسئله‌ای را حل می‌کند؟"
+      },
+      {
+        "href": "#reference-benefits",
+        "anchor": "چرا دسترسی آنلاین به خدمات خودرو اهمیت دارد؟"
+      },
+      {
+        "href": "#reference-start",
+        "anchor": "نحوه ثبت درخواست؛ از ورود مشتری تا هماهنگی خدمت"
+      },
+      {
+        "href": "#reference-process",
+        "anchor": "مراحل دریافت خدمت و نقش کاربر در هر مرحله"
+      },
+      {
+        "href": "#reference-phone",
+        "anchor": "تفاوت درخواست آنلاین و تماس تلفنی؛ انتخاب مسیر مناسب"
+      },
+      {
+        "href": "#reference-onsite",
+        "anchor": "خدمات خودرو در محل؛ مرز بررسی سیار و کارگاه"
+      },
+      {
+        "href": "#reference-towing",
+        "anchor": "درخواست یدک‌کش آنلاین؛ اطلاعات لازم برای انتخاب روش حمل"
+      },
+      {
+        "href": "#reference-carrier",
+        "anchor": "خودروبر کفی؛ تفاوت کاربرد با سایر روش‌های جابه‌جایی"
+      },
+      {
+        "href": "#reference-battery-choice",
+        "anchor": "باتری‌به‌باتری و تعویض باتری؛ دو انتخاب با هدف متفاوت"
+      },
+      {
+        "href": "#reference-diagnosis",
+        "anchor": "مکانیک سیار و دیاگ؛ از مشاهده نشانه تا بررسی تخصصی"
+      },
+      {
+        "href": "#reference-wheel",
+        "anchor": "پنچرگیری و تعویض لاستیک؛ اطلاعاتی که انتخاب خدمت را روشن می‌کند"
+      },
+      {
+        "href": "#reference-night",
+        "anchor": "خدمات شبانه‌روزی؛ هماهنگی محل و مقصد در ساعت مراجعه"
+      },
+      {
+        "href": "#reference-tracking",
+        "anchor": "پیگیری درخواست و نگهداری یک سابقه قابل مراجعه"
+      },
+      {
+        "href": "#reference-provider",
+        "anchor": "معیارهای انتخاب امدادگر معتبر و هماهنگی حرفه‌ای"
+      },
+      {
+        "href": "#reference-safety",
+        "anchor": "نکات ایمنی هنگام خرابی؛ اولویت با افراد و شرایط مسیر"
+      },
+      {
+        "href": "#reference-summary",
+        "anchor": "جمع‌بندی؛ مسیر مناسب را با اطلاعات روشن انتخاب کنید"
+      },
+      {
+        "href": "/tools/breakdown-guide",
+        "anchor": "راهنمای شناخت اولیه نیاز خودرو"
+      },
+      {
+        "href": "/app",
+        "anchor": "نسخه‌های رسمی اپ مشتریان خودرو چاره"
+      },
+      {
+        "href": "/guides/online-roadside-request-information",
+        "anchor": "جزئیات آماده‌سازی اطلاعات درخواست"
+      },
+      {
+        "href": "/blog/roadside-service-invoice-handover",
+        "anchor": "ثبت نتیجه خدمت، فاکتور و تحویل خودرو"
+      },
+      {
+        "href": "/blog/roadside-help-without-internet",
+        "anchor": "هماهنگی کمک در زمان نبود اینترنت"
+      },
+      {
+        "href": "/services/roadside-assistance",
+        "anchor": "دامنه خدمات امداد خودرو در محل"
+      },
+      {
+        "href": "/services/tow-truck",
+        "anchor": "شرایط هماهنگی یدک‌کش و حمل خودرو"
+      },
+      {
+        "href": "/services/flatbed-carrier",
+        "anchor": "انتخاب و هماهنگی خودروبر کفی"
+      },
+      {
+        "href": "/guides/jump-start-or-battery-replacement",
+        "anchor": "راهنمای انتخاب بین باتری‌به‌باتری و تعویض باتری"
+      },
+      {
+        "href": "/services/mobile-diagnostics",
+        "anchor": "دامنه و سازگاری خدمات دیاگ در محل"
+      },
+      {
+        "href": "/services/flat-tire",
+        "anchor": "شرایط پنچرگیری سیار و تعویض چرخ"
+      },
+      {
+        "href": "/guides/night-roadside-access-planning",
+        "anchor": "برنامه‌ریزی دسترسی و پذیرش در شب"
+      },
+      {
+        "href": "/blog/online-roadside-assistance-request-guide",
+        "anchor": "راهنمای پیگیری خدمت در مسیر آنلاین"
+      },
+      {
+        "href": "/guides/verify-roadside-provider",
+        "anchor": "راهنمای بررسی هویت و مشخصات ارائه‌دهنده خدمت"
+      },
+      {
+        "href": "/rules",
+        "anchor": "شرایط خدمت و مسئولیت‌های هماهنگی"
+      },
+      {
+        "href": "/app",
+        "anchor": "دریافت اپ و ادامه در حساب مشتریان"
+      },
+      {
+        "href": "/guides/jump-start-or-battery-replacement",
+        "anchor": "انتخاب خدمت باتری"
+      },
+      {
+        "href": "/guides/mobile-mechanic-visit-preparation",
+        "anchor": "آماده‌سازی برای مکانیک"
+      },
+      {
+        "href": "/guides/online-towing-destination-coordination",
+        "anchor": "هماهنگی مقصد حمل"
+      },
+      {
+        "href": "/guides/roadside-service-building-access",
+        "anchor": "اطلاعات دسترسی ساختمان"
+      },
+      {
+        "href": "/guides/online-roadside-request-information",
+        "anchor": "برای درخواست آنلاین امداد خودرو چه اطلاعاتی آماده کنیم؟ ←"
+      },
+      {
+        "href": "/guides/jump-start-or-battery-replacement",
+        "anchor": "باتری‌به‌باتری یا تعویض باتری در محل؛ انتخاب خدمت مناسب ←"
+      },
+      {
+        "href": "/assistant",
+        "anchor": "دستیار هوشمند و شرایط خدمات دیاگ"
+      },
+      {
+        "href": "/safir",
+        "anchor": "معرفی مسیر همکاری سفیران"
+      },
+      {
+        "href": "https://www.ready.gov/car",
+        "anchor": "راهنمای Car Safety در Ready.gov"
+      }
+    ],
+    "removed": []
+  }
+}

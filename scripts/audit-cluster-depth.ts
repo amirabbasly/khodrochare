@@ -23,7 +23,7 @@ withProductionServer(async (origin: string) => {
    assert.ok($("main h3").length > 0, path);
    assert.ok(targetLinks >= 1, path);
   }
-  if (path === hub) assert.ok(words >= 1000 && words <= 1800, `${path}: strategic content ${words} words`);
+  if (path === hub) assert.ok(words >= 3000 && words <= 5000, `${path}: strategic content ${words} words`);
   rows.push({ path, visibleMainWords: words, mainInternalLinkElements: links.length, uniqueMainInternalDestinations: new Set(links).size, linksToHub: targetLinks, h2: $("main h2").length, h3: $("main h3").length });
  }
  await mkdir("coverage/seo",{recursive:true});

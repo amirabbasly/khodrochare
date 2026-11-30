@@ -1,0 +1,19 @@
+{
+  "expectedIndexablePages": 485,
+  "pagesChecked": 489,
+  "internalDestinations": 493,
+  "assetsChecked": 107,
+  "optimizedImageVariants": 53,
+  "invalidRoutesChecked": 18,
+  "legacyRedirectsChecked": 15,
+  "allIndexablePagesReachable": true,
+  "failures": [],
+  "lint": "passed",
+  "build": "passed",
+  "unitTests": {
+    "passed": 187,
+    "failed": 0
+  },
+  "releaseGuard": "passed: 2 pages x 3 User-Agents locally",
+  "scope": "local production; deployment and GSC not verified"
+}

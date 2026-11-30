@@ -1,0 +1,24 @@
+{
+  "pagesChecked": 489,
+  "expectedIndexablePages": 485,
+  "internalDestinations": 493,
+  "allIndexablePagesReachable": true,
+  "failures": [],
+  "unitTests": {
+    "pass": 188,
+    "fail": 0
+  },
+  "lint": "passed",
+  "typecheck": "passed",
+  "build": "passed",
+  "guideRelease": "passed locally; 6 requests",
+  "home": {
+    "sourceFilesChecked": 253,
+    "changedSources": [],
+    "renderedMarkupUnchanged": true,
+    "linkDestinationsUnchanged": true,
+    "visualBrowserComparison": "not performed",
+    "fieldCoreWebVitals": "not measured"
+  },
+  "deployedValidation": "not performed; new changes not deployed"
+}
