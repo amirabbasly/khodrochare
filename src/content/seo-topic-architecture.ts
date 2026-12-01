@@ -1,3 +1,4 @@
+const superApp = "/guides/khodrochare-super-app-services";
 export const onlineAssistanceHub = "/امداد-خودرو-آنلاین";
 const preparation = "/guides/online-roadside-request-information";
 const batteryChoice = "/guides/jump-start-or-battery-replacement";
@@ -22,9 +23,10 @@ export const serviceGuidePaths: Record<string, string[]> = {
  "fuel-delivery": [provider, night],
  "vehicle-access": [provider, access],
  "pre-trip-check": [mechanic, company],
- "mobile-carwash": [access, company],
+ "mobile-carwash": [access, superApp],
 };
 export const guideRelatedServices: Record<string, string[]> = {
+ [superApp]: ["roadside-assistance", "mobile-carwash"],
  [preparation]: ["roadside-assistance", "mobile-mechanic"],
  [batteryChoice]: ["jump-start", "battery-replacement"],
  [night]: ["roadside-assistance", "jump-start"],
@@ -36,7 +38,8 @@ export const guideRelatedServices: Record<string, string[]> = {
  [invoice]: ["tow-truck", "battery-replacement"],
 };
 export const guideRelatedPaths: Record<string, string[]> = {
- [preparation]: [provider, batteryChoice, access],
+ [superApp]: [preparation, provider, invoice],
+ [preparation]: [provider, superApp, access],
  [batteryChoice]: [preparation, night, invoice],
  [night]: [destination, batteryChoice, provider],
  [mechanic]: [access, company, invoice],

@@ -1,3 +1,4 @@
+import { superAppServicesGuide } from "./super-app-services-guide";
 import { onlineRequestGuides } from "./online-request-guides";
 import { roadsideCoordinationCluster } from "./roadside-coordination-cluster";
 import { onlineServiceCluster } from "./online-service-cluster";
@@ -38,4 +39,4 @@ export const invoiceGuide: DecisionGuide = {
     { question: "آیا هزینه حمل در همه شهرها یکسان است؟", answer: "مبنای محاسبه به منطقه، نوع وسیله، مسیر و شرایط حمل بستگی دارد. نرخ‌نامه مرتبط و اقلام توافق‌شده را پیش از شروع بررسی کنید." },
   ],
 };
-export const roadsideDecisionGuides = [providerGuide, invoiceGuide, ...onlineServiceCluster, ...roadsideCoordinationCluster, ...onlineRequestGuides];
+export const roadsideDecisionGuides = [providerGuide, invoiceGuide, ...onlineServiceCluster, ...roadsideCoordinationCluster, ...onlineRequestGuides, superAppServicesGuide];

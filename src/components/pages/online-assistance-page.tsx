@@ -76,6 +76,7 @@ export default function Page() {
     <Questions title="پرسش‌های امداد خودرو آنلاین و اپلیکیشن" items={onlineHubFaqs.filter(item => !item.question.includes("ابزار آماده‌سازی"))} />
     <Section id="product-capabilities" title="قابلیت‌های معرفی‌شده خودرو چاره و منابع مطالعه">
       <h3 className="font-black text-ink">مسیر مشتری و شبکه همکاران</h3>
+      <p><Link href="/guides/khodrochare-super-app-services" className="font-bold text-brand-orange underline">معرفی خدمات سوپر اپلیکیشن؛ قطعات دارای گارانتی، کارشناسی و طرح فروش تضمینی ۴۸ساعته</Link></p>
       <p>خودرو چاره خدمات خودرو را در مسیر حساب مشتری در دسترس قرار می‌دهد. دریافت نسخه اندروید، دسترسی به وب‌اپ، ورود به حساب و شروع درخواست از مسیرهای معرفی‌شده سایت انجام می‌شود. امکانات قابل استفاده هر نسخه را در همان اپ ببینید؛ برای شناخت خدمات هوشمند و شرایط سازگاری خودرو، صفحه دستیار را مطالعه کنید. عضویت امدادگران در مسیر سفیران انجام می‌شود و از درخواست خدمت مشتریان جداست.</p>
       <p><Link href="/assistant" className="font-bold text-brand-orange underline">دستیار هوشمند و شرایط خدمات دیاگ</Link> · <Link href="/safir" className="font-bold text-brand-orange underline">معرفی مسیر همکاری سفیران</Link></p>
       <h3 className="font-black text-ink">مرجع فنی و آمادگی عمومی</h3>
