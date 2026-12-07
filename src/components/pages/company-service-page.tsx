@@ -1,3 +1,4 @@
+import { webServicePath, webLoginPath } from "@/lib/web-services";
 import { inquiryServices, inquiryPath } from "@/content/inquiry-services";
 import Link from "next/link";
 import { businessFacts } from "@/content/business";
@@ -9,10 +10,11 @@ import { StructuredData } from "@/components/seo/structured-data";
 import { serviceSchema } from "@/seo/schemas";
 
 export function CompanyServicePage({ service }: { service: CompanyService }) {
+  const webDestination = webServicePath(service.path);
   return <SubpageShell showGeneralFaq={false}>
     <LandingSchemas path={service.path} title={service.title} description={service.description} image={service.image} />
     <StructuredData data={serviceSchema({ name: service.title, description: service.description, path: service.path, area: "محدوده پوشش", image: service.image, category: service.category })} />
-    <LandingHeader title={service.title} intro={service.intro} image={service.image} crumbs={[{ label: service.category }]} primaryAction={{ label: "شروع از اپلیکیشن خودرو چاره", href: customerAppUrl }} />
+    <LandingHeader title={service.title} intro={service.intro} image={service.image} crumbs={[{ label: service.category }]} primaryAction={{ label: "ورود و شروع خدمت", href: webDestination ? webLoginPath(webDestination) : customerAppUrl }} />
     <AnswerBox updatedAt={companyRelease}><p>{businessFacts.companyPositioning}؛ با پشتوانه {businessFacts.importExperienceYears} سال پیشینه واردات و {businessFacts.automotiveExperienceYears} سال خدمات خودرویی مجموعه. برای هماهنگی این خدمت از اپلیکیشن مشتریان یا شماره <a href={`tel:${businessFacts.emergencyPhone}`} dir="ltr" className="font-bold underline">{businessFacts.emergencyPhone}</a> استفاده کنید.</p></AnswerBox>
     {service.path === "/vehicle-inquiries" && <Section title="انتخاب خدمت استعلام و پرداخت"><LinkGrid links={inquiryServices.map(item => ({ title: item.title, href: inquiryPath(item) }))} /></Section>}
     {service.sections.map(section => <Section key={section.title} title={section.title}><p>{section.body}</p>{section.bullets && <ul className="list-inside list-disc space-y-2">{section.bullets.map(item => <li key={item}>{item}</li>)}</ul>}</Section>)}

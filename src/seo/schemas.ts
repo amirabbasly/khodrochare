@@ -1,3 +1,4 @@
+import { webServicePath, webLoginPath } from "@/lib/web-services";
 import { siteUrl } from "./metadata";
 import { businessFacts } from "@/content/business";
 
@@ -107,7 +108,7 @@ export function serviceSchema({ name, description, path, area, image, category =
     areaServed,
     availableChannel: {
       "@type": "ServiceChannel",
-      serviceUrl: "https://app.khodrochare.ir/",
+      serviceUrl: `${siteUrl}${webLoginPath(webServicePath(path) ?? "/panel/home")}`,
       servicePhone: { "@type": "ContactPoint", telephone: `+98${businessFacts.emergencyPhone.slice(1)}`, contactType: "emergency", availableLanguage: ["fa"] },
       availableLanguage: ["fa"],
     },

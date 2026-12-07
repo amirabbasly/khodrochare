@@ -46,6 +46,7 @@ export function RequestPreviewCard() {
             </div>
           ))}
         </dl>
+        <Link href="/panel?next=%2Fpanel%2Fhome%3Fview%3Dservice%26service%3Droadside" prefetch={false} className="mt-4 flex min-h-12 items-center justify-center rounded-xl border border-orange-300/50 px-3 py-3 text-sm font-black text-orange-200 focus-visible:outline-2 focus-visible:outline-orange-300">ورود و ثبت درخواست امداد در سایت ←</Link>
 
         <a
           href={`tel:${businessFacts.emergencyPhone}`}

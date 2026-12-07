@@ -27,7 +27,7 @@ test("image-based bottom navigation stays clear of support and works on temporar
  await page.route("https://api.khodrochare.ir/**",route=>route.fulfill({status:401,contentType:"application/json",body:JSON.stringify({error:"Unauthorized"})}));
  await page.goto("/");const dock=page.getByRole("navigation",{name:"ناوبری پایین موبایل"});
  if(!isMobile){await expect(dock).not.toBeVisible();return;}
- await expect(dock).toBeVisible();await expect(dock.getByRole("link")).toHaveCount(2);await expect(dock.locator("img")).toHaveCount(2);await expect(dock.locator("svg")).toHaveCount(0);
+ await expect(dock).toBeVisible();await expect(dock.getByRole("link")).toHaveCount(3);await expect(dock.locator("img")).toHaveCount(3);await expect(dock.locator("svg")).toHaveCount(0);
  await expect(page.locator(".floating-support")).toBeVisible();
  const support=(await page.locator(".floating-support").boundingBox())!,nav=(await dock.boundingBox())!;expect(support.y+support.height).toBeLessThan(nav.y);
  await dock.getByRole("link",{name:"سوپر اپلیکیشن خودرو چاره",exact:true}).click();await expect(page).toHaveURL(/\/panel$/);await expect(page.locator(".customer-portal")).toBeVisible();await expect(dock).toHaveCount(0);

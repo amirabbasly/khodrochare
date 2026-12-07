@@ -54,7 +54,7 @@ test("structured JSON cannot terminate its script and service channel is the rea
   assert.equal((markup.match(/<script/g) ?? []).length, 1);
   assert.ok(markup.includes("\\u003c"));
   assert.deepEqual(JSON.parse(markup.replace(/^<script[^>]*>/, "").replace(/<\/script>$/, "")), value);
-  assert.equal(serviceSchema({ name: "امداد تهران", description: "تست", path: "/تهران", area: "تهران" }).availableChannel.serviceUrl, "https://app.khodrochare.ir/");
+  assert.equal(serviceSchema({ name: "امداد تهران", description: "تست", path: "/تهران", area: "تهران" }).availableChannel.serviceUrl, "https://khodrochare.ir/panel?next=%2Fpanel%2Fhome");
 });
 test("home presentation modules never mount the Tehran content release", async () => {
   for (const file of ["src/app/page.tsx", "src/components/home/home-sections.tsx", "src/components/home/home-ui.tsx", "src/app/globals.css"]) {

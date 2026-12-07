@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 test("inquiry hub exposes three distinct indexable services and official app entry", async ({ page }) => {
   await page.goto("/vehicle-inquiries");
   for (const slug of ["traffic-fines", "freeway-tolls", "license-points"]) {
-    await expect(page.locator(`a[href="/vehicle-inquiries/${slug}"]`).first()).toBeVisible();
+    await expect(page.locator(`main a[href="/vehicle-inquiries/${slug}"]`).first()).toBeVisible();
   }
   for (const slug of ["traffic-fines", "freeway-tolls", "license-points"]) {
     const path = `/vehicle-inquiries/${slug}`;
@@ -11,7 +11,8 @@ test("inquiry hub exposes three distinct indexable services and official app ent
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://khodrochare.ir${path}`);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /^index, follow/);
-    await expect(page.locator('[data-app-entry="customer"]')).toHaveAttribute("href", /^https:\/\//);
+    const expected = slug === "freeway-tolls" ? "https://app.khodrochare.ir/" : "/panel?next=" + encodeURIComponent("/panel/home?view=" + (slug === "license-points" ? "license" : "fines"));
+    await expect(page.locator('[data-app-entry="customer"]')).toHaveAttribute("href", expected);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   }
 });

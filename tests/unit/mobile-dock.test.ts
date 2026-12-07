@@ -11,7 +11,7 @@ test("owner-confirmed market services are indexable and use the service introduc
  }
  const placeholder=readFileSync("src/components/site/market-placeholder.tsx","utf8");assert.ok(placeholder.includes("ثبت آگهی یا انجام معامله در این صفحه فعال نیست"));
 });
-test("mobile dock has two destinations with custom image assets, active state and safe-area clearance",()=>{
+test("mobile dock has three destinations with custom image assets, active state and safe-area clearance",()=>{
  const dock=readFileSync("src/components/site/mobile-bottom-nav.tsx","utf8");
  assert.ok(!dock.includes('href:"/friday-market"') && !dock.includes('href:"/car-market"'));
  for(const name of ["imports","partners"])assert.ok(existsSync(`public/images/navigation/${name}.webp`));

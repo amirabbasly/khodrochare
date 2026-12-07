@@ -108,6 +108,7 @@ export function ResponsiveSiteHeader() {
           <Link href="/imports" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-white/25 px-4 text-xs font-bold hover:bg-white/10">واردات خودرو</Link>
           <Link href="/about" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-brand-orange bg-brand-orange text-[#07152f] px-4 text-xs font-bold hover:brightness-110">درباره ما</Link>
           <Link href="/team" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-brand-orange bg-brand-orange text-[#07152f] px-4 text-xs font-bold hover:brightness-110">تیم ما</Link>
+          <Link href="/panel" prefetch={false} className="header-account-entry"><Icon name="user" size={18} />ورود و ثبت‌نام</Link>
         </nav>
       </div>
 
@@ -125,6 +126,7 @@ export function ResponsiveSiteHeader() {
           <button type="button" className="flex h-11 w-11 items-center justify-center rounded-lg border border-white/20 text-2xl" aria-label="بستن منو" onClick={() => setOpen(false)}>×</button>
         </div>
         <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4" aria-label="منوی موبایل">
+          <Link href="/panel" prefetch={false} onClick={() => setOpen(false)} className="header-account-entry mobile-account-entry"><Icon name="user" size={18} />ورود و ثبت‌نام</Link>
           {mainMenu.map((item, index) => <div key={item.label} className="mobile-menu-group">
             {item.children ? <><button type="button" className="mobile-menu-parent" aria-expanded={expanded === item.label} aria-controls={`mobile-group-${index}`} onClick={() => setExpanded(expanded === item.label ? null : item.label)}>{item.label}<MenuChevron /></button>
               <div id={`mobile-group-${index}`} aria-hidden={expanded !== item.label} inert={expanded !== item.label} data-open={expanded === item.label} className="mobile-menu-accordion"><div className="mobile-menu-accordion-inner"><div className="mobile-menu-children"><Link href={item.href} onClick={() => setOpen(false)} className="menu-group-hub">{item.label} ←</Link>{item.children.map(child => <Link key={child.label} href={child.href} onClick={() => setOpen(false)} aria-current={isActive(child.href) ? "page" : undefined}>{child.label}</Link>)}</div></div></div></> : <Link href={item.href} onClick={() => setOpen(false)} className="mobile-menu-parent">{item.label}<span aria-hidden="true">←</span></Link>}

@@ -81,7 +81,7 @@ test("portal styles stay isolated when returning to a public service page",async
 test("public service entry opens its corresponding local web journey",async({page,request})=>{
   await backend(page,false);
   await page.goto("/services/mobile-carwash");
-  await page.locator(".web-service-entry a").click();
+  await page.locator(".web-service-entry .web-service-action").click();
   await expect(page).toHaveURL(/\/panel\?next=/);
   expect(decodeURIComponent(new URL(page.url()).searchParams.get("next")!)).toBe("/panel/home?view=service&service=carwash");
   const response=await request.get("/panel");
