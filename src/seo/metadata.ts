@@ -5,7 +5,7 @@ export const siteName = "خودرو چاره";
 
 /** Default social preview image (1200x630 JPEG for maximum crawler compatibility). */
 export const defaultOgImage = {
-  url: "/images/og-cover.jpg",
+  url: "/images/og/roadside.jpg",
   width: 1200,
   height: 630,
 } as const;

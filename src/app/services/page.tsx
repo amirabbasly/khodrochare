@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { BrandedImage as Image } from "@/components/site/branded-image";
+import { CompanyOverview } from "@/components/site/company-overview";
 import Link from "next/link";
 import { Icon } from "@/components/home/home-ui";
 import { SubpageShell } from "@/components/site/subpage-shell";
@@ -9,8 +10,8 @@ import { breadcrumbSchema, itemListSchema, webPageSchema } from "@/seo/schemas";
 import { seoMetadata } from "@/seo/metadata";
 
 export const metadata: Metadata = seoMetadata({
-  title: "خدمات امداد خودرو و خودرو در محل",
-  description: "فهرست خدمات خودرو چاره در تهران، کرج و شمال؛ امداد در محل، کارواش سیار، باتری، پنچری، خودروبر، یدک‌کش، مکانیک و خدمات تکمیلی خودرو.",
+  title: "خدمات خودرو؛ امداد، واردات، قطعات و استعلام",
+  description: "خدمات کامل خودرو چاره؛ امداد و کارواش سیار، واردات خودرو و قطعات، استعلام و پرداخت، تجهیزات تخصصی و خرید و فروش تضمینی ۲۴ ساعته خودرو.",
   path: "/services",
   keywords: ["خدمات امداد خودرو", "خدمات خودرو در محل", "یدک کش", "مکانیک سیار", "کارواش سیار"],
 });
@@ -39,6 +40,7 @@ export default function ServicesPage() {
         <div><h2 className="text-xl font-black">راهنمای انتخاب خدمت مناسب</h2><ul className="mt-4 grid gap-3 text-sm leading-7 text-slate-600 md:grid-cols-2"><li className="rounded-xl bg-slate-50 p-4">اگر خودرو روشن نمی‌شود، ابتدا باتری، امداد در محل یا دیاگ سیار را بررسی کنید.</li><li className="rounded-xl bg-slate-50 p-4">اگر خودرو نباید حرکت کند، کفی و خودروبر یا یدک‌کش گزینه ایمن‌تری است.</li><li className="rounded-xl bg-slate-50 p-4">برای پنچری و کم‌بادشدن لاستیک، ادامه رانندگی نکنید و خدمت پنچری سیار بگیرید.</li><li className="rounded-xl bg-slate-50 p-4">در شرایط تصادف، ابتدا محل را ایمن کنید و سپس برای انتقال خودرو درخواست ثبت کنید.</li></ul></div>
         <div className="border-t border-slate-100 pt-6"><h2 className="text-xl font-black">پوشش و هماهنگی امداد</h2><p className="mt-3 text-sm leading-8 text-slate-600">تمرکز عملیاتی فعلی خودرو چاره تهران، کرج و شمال است. زمان اعزام، نوع متخصص و هزینه به موقعیت، نوع خودرو و خدمت انتخاب‌شده بستگی دارد و پیش از شروع کار با شما هماهنگ می‌شود.</p><Link href="/coverage" className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-ink px-5 text-sm font-black text-white">دیدن محدوده پوشش</Link></div>
       </section>
+      <CompanyOverview />
     </SubpageShell>
   );
 }

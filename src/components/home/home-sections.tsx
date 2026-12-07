@@ -2,7 +2,7 @@ import { AppShowcaseBanner, TrustShowcaseBanner } from "./app-trust-banners";
 import { CoverageExplorer } from "./coverage-explorer";
 import { allCities } from "@/content/coverage";
 import { BrandCarousel } from "./brand-carousel";
-import Image from "next/image";
+import { BrandedImage as Image } from "@/components/site/branded-image";
 import { RequestPreviewCard } from "./request-preview-card";
 import Link from "next/link";
 import {
@@ -54,7 +54,7 @@ export function FeatureBanners() {
   return (
     <section id="services" className="mt-4 w-full" data-aos="fade-up"><div className="site-container service-banner-pair interlocked-services grid grid-cols-2 gap-4">
       <div className="interlocked-service interlocked-service-tow" data-aos="fade-left"><ServiceBanner href="/services/tow-truck" image="/images/service-tow.webp" title="امداد خودرو و یدک‌کش" desc="امداد سریع در محل، حمل ایمن خودرو و پشتیبانی تا رسیدن به مقصد" /></div>
-      <div className="interlocked-service interlocked-service-wash" data-aos="fade-right"><ServiceBanner href="/services/mobile-carwash" image="/images/service-carwash.webp" title="کارواش سیار" desc="شست‌وشوی حرفه‌ای خودرو در محل با تجهیزات کامل و مواد استاندارد" /></div>
+      <div className="interlocked-service interlocked-service-wash" data-aos="fade-right"><ServiceBanner href="/services/mobile-carwash" image="/images/company/carwash.webp" title="کارواش سیار" desc="شست‌وشوی حرفه‌ای خودرو در محل با تجهیزات کامل و مواد استاندارد" /></div>
     <svg className="service-shape-definitions" aria-hidden="true" focusable="false" width="0" height="0"><defs>
       <clipPath id="service-interlock-tow" clipPathUnits="objectBoundingBox"><path d="M .02 0 H .22 Q .24 0 .24 .035 V .42 Q .24 .45 .26 .45 H .74 Q .76 .45 .76 .48 V .965 Q .76 1 .74 1 H .02 Q 0 1 0 .965 V .035 Q 0 0 .02 0 Z" /></clipPath>
       <clipPath id="service-interlock-wash" clipPathUnits="objectBoundingBox"><path d="M .28 0 H .98 Q 1 0 1 .035 V .965 Q 1 1 .98 1 H .80 Q .78 1 .78 .965 V .425 Q .78 .395 .76 .395 H .28 Q .26 .395 .26 .36 V .035 Q .26 0 .28 0 Z" /></clipPath>

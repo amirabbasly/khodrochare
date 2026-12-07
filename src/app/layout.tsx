@@ -11,9 +11,9 @@ import { AnalyticsEvents } from "@/components/site/analytics-events";
 import { Analytics } from "@/components/site/analytics";
 import { defaultOgImage, siteName, siteUrl } from "@/seo/metadata";
 
-const defaultTitle = "امداد خودرو آنلاین | سوپر اپلیکیشن امداد خودرو چاره";
+const defaultTitle = "خودرو چاره | سوپر اپلیکیشن جامع خدمات خودرویی";
 const defaultDescription =
-  "خودرو چاره؛ سوپر اپلیکیشن خدمات خودرو برای امداد خودرو آنلاین، یدک‌کش، مکانیک سیار و باتری در تهران، کرج و شمال. دانلود اپلیکیشن امداد خودرو برای اندروید و نسخه وب آیفون.";
+  "خودرو چاره؛ امداد و کارواش سیار، واردات خودرو و قطعات، استعلام و پرداخت و فروش تضمینی ۲۴ ساعته خودرو؛ دانلود اپلیکیشن خدمات خودرو.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -42,7 +42,6 @@ export const metadata: Metadata = {
   },
   keywords: ["خودرو چاره", ...primaryKeywords, "کارواش سیار", "باتری خودرو", "لوازم یدکی"],
   alternates: {
-    canonical: "/",
     types: { "application/rss+xml": `${siteUrl}/blog/feed.xml` },
   },
   openGraph: {

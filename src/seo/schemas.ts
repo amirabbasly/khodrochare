@@ -24,7 +24,7 @@ export const organizationSchema = {
   employee: { "@type": "Person", name: businessFacts.managingDirector, jobTitle: "مدیرعامل" },
   alternateName: ["خودروچاره", "Khodrochare"],
   description:
-    "سامانه امداد خودرو آنلاین و خدمات خودرو در محل؛ هماهنگی امدادگر، یدک‌کش، خودروبر، مکانیک سیار، باتری، پنچرگیری و سوخت‌رسانی در تهران، کرج، گیلان، مازندران و گلستان با هماهنگی شبانه‌روزی.",
+    "خودرو چاره؛ سوپر اپلیکیشن جامع خدمات خودرویی؛ امداد، کارواش سیار، واردات خودرو و قطعات، استعلام و پرداخت، فروش تضمینی ۲۴ ساعته و تجهیزات دیاگ، GPS و ریمپ. پشتوانه مجموعه: ۲۵ سال واردات و ۱۵ سال خدمات خودرو.",
   url: siteUrl,
   logo: {
     "@type": "ImageObject",
@@ -50,12 +50,11 @@ export const organizationSchema = {
   },
   areaServed: servedCities,
   serviceArea: servedCities,
-  availableLanguage: [{ "@type": "Language", name: "Persian", alternateName: "fa" }],
   knowsAbout: [...businessFacts.services, "امداد خودرو آنلاین"],
-  slogan: "امداد خودرو آنلاین در تهران، کرج و شمال کشور",
+  slogan: "یک حساب؛ خدمات کامل خودرو",
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "خدمات امداد خودرو و خدمات خودرو در محل",
+    name: "خدمات جامع خودرو چاره",
     itemListElement: businessFacts.services.map((service) => ({
       "@type": "Offer",
       itemOffered: { "@type": "Service", name: service, provider: { "@id": `${siteUrl}/#organization` }, areaServed: servedCities },
@@ -75,7 +74,7 @@ export const websiteSchema = {
   url: `${siteUrl}/`,
   name: "خودرو چاره",
   alternateName: ["خودروچاره", "khodrochare.ir"],
-  description: "امداد خودرو آنلاین، یدک‌کش، خودروبر، مکانیک سیار و خدمات خودرو در محل در تهران، کرج و شمال کشور.",
+  description: "سوپر اپلیکیشن خدمات خودرویی خودرو چاره؛ امداد، کارواش، واردات و قطعات، استعلام و پرداخت و خرید و فروش خودرو.",
   inLanguage: "fa-IR",
   publisher: { "@id": `${siteUrl}/#organization` },
 };
@@ -94,7 +93,7 @@ export function breadcrumbSchema(items: { name: string; path?: string }[], pageP
   };
 }
 
-export function serviceSchema({ name, description, path, area, image, areaType = "City" }: { name: string; description: string; path: string; area: string; image?: string; areaType?: "City" | "AdministrativeArea" | "Place" }) {
+export function serviceSchema({ name, description, path, area, image, category = "امداد خودرو", areaType = "City" }: { name: string; description: string; path: string; area: string; image?: string; category?: string; areaType?: "City" | "AdministrativeArea" | "Place" }) {
   const areaServed = area === "تهران و کرج" ? servedCities.slice(0, 2) : area === "محدوده پوشش" ? servedCities : [{ "@type": areaType, name: area, ...(areaType === "Place" && path.startsWith("/تهران/") ? { containedInPlace: { "@type": "City", "@id": `${siteUrl}/#city-tehran`, name: "تهران" } } : {}) }];
   return {
     "@context": "https://schema.org",
@@ -104,7 +103,7 @@ export function serviceSchema({ name, description, path, area, image, areaType =
     description,
     url: `${siteUrl}${encodeURI(path)}`,
     serviceType: name,
-    category: "امداد خودرو",
+    category,
     areaServed,
     availableChannel: {
       "@type": "ServiceChannel",
@@ -155,7 +154,7 @@ export function articleSchema({ title, description, path, image, publishedAt, mo
     url,
     mainEntityOfPage: { "@type": "WebPage", "@id": `${url}#webpage` },
     isPartOf: { "@id": `${siteUrl}/#website` },
-    image: { "@type": "ImageObject", url: `${siteUrl}${encodeURI(image)}` },
+    image: { "@type": "ImageObject", url: `${siteUrl}${encodeURI(image)}`, contentUrl: `${siteUrl}${encodeURI(image)}`, creditText: businessFacts.registeredBrand, copyrightNotice: `© ${businessFacts.registeredBrand}`, creator: { "@id": `${siteUrl}/#organization` } },
     datePublished: publishedAt,
     dateModified: modifiedAt ?? publishedAt,
     ...(section ? { articleSection: section } : {}),
@@ -197,7 +196,7 @@ export function personSchema({ name, role, bio, image, path }: { name: string; r
   };
 }
 
-export function webPageSchema({ type = "WebPage", name, description, path, breadcrumb = false }: { type?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage" | "FAQPage"; name: string; description: string; path: string; breadcrumb?: boolean }) {
+export function webPageSchema({ type = "WebPage", name, description, path, breadcrumb = false, image }: { type?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage" | "FAQPage"; name: string; description: string; path: string; breadcrumb?: boolean; image?: string }) {
   const url = `${siteUrl}${encodeURI(path)}`;
   return {
     "@context": "https://schema.org",
@@ -209,7 +208,7 @@ export function webPageSchema({ type = "WebPage", name, description, path, bread
     inLanguage: "fa-IR",
     about: { "@id": `${siteUrl}/#organization` },
     isPartOf: { "@id": `${siteUrl}/#website` },
-    primaryImageOfPage: { "@id": `${siteUrl}/#logo` },
+    ...(image ? { primaryImageOfPage: { "@type": "ImageObject", "@id": `${url}#primaryimage`, url: `${siteUrl}${encodeURI(image)}`, contentUrl: `${siteUrl}${encodeURI(image)}`, creditText: businessFacts.registeredBrand, copyrightNotice: `© ${businessFacts.registeredBrand}`, creator: { "@id": `${siteUrl}/#organization` } } } : {}),
     ...(breadcrumb ? { breadcrumb: { "@id": `${url}#breadcrumb` } } : {}),
   };
 }

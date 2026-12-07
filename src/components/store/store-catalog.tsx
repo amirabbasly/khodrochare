@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { BrandedImage as Image } from "@/components/site/branded-image";
 import { useDeferredValue, useState } from "react";
 import { Icon } from "@/components/home/home-ui";
 

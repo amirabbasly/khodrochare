@@ -50,6 +50,12 @@ export const guideRelatedPaths: Record<string, string[]> = {
  [invoice]: [destination, provider, company],
 };
 export const keywordOwnership = [
+ { keyword:"واردات خودرو و قطعات خاص", path:"/imports", intent:"تأمین و واردات", secondary:["قطعه وارداتی","سفارش قطعات خاص"], question:"برای بررسی امکان واردات چه مشخصاتی لازم است؟" },
+ { keyword:"فروش تضمینی خودرو در ۲۴ ساعت", path:"/car-market", intent:"معامله خودرو", secondary:["خرید و فروش خودرو","کارشناسی خودرو"], question:"پذیرش و زمان شروع طرح فروش چگونه مشخص می‌شود؟" },
+ { keyword:"استعلام خلافی و عوارض خودرو", path:"/vehicle-inquiries", intent:"استعلام و پرداخت", secondary:["نمره منفی گواهینامه","پرداخت عوارض جاده‌ای"], question:"از کدام بخش اپلیکیشن برای استعلام اقدام کنم؟" },
+ { keyword:"تجهیزات دیاگ و GPS", path:"/automotive-electronics", intent:"تجهیزات تخصصی", secondary:["تولید تجهیزات خودرو","تجهیزات ریمپ"], question:"سازگاری تجهیز با خودرو چگونه بررسی می‌شود؟" },
+ { keyword:"مقایسه قیمت لوازم یدکی", path:"/friday-market", intent:"بازار فروشندگان", secondary:["جمعه بازار قطعات","فروشندگان قطعات خودرو"], question:"چطور پیشنهادهای هم‌مشخصات را مقایسه کنم؟" },
+ { keyword:"فروش قطعات خودرو", path:"/store", intent:"تأمین و نصب قطعه", secondary:["خرید لوازم یدکی","تأمین قطعات خودرو"], question:"برای سفارش و نصب قطعه چه اطلاعاتی بدهم؟" },
  { keyword:"امداد خودرو آنلاین", path:onlineAssistanceHub, intent:"انتخاب و شروع خدمت؛ مالک پیشنهادی تا تحلیل GSC", secondary:["خدمات امداد خودرو آنلاین","اعزام آنلاین امدادگر"], question:"چطور خدمت مناسب را آنلاین انتخاب کنم؟" },
  { keyword:"درخواست آنلاین امداد خودرو", path:onlineAssistanceHub, intent:"تراکنشی", secondary:["ثبت درخواست امداد","درخواست امداد خودرو آنلاین"], question:"برای شروع خدمت از کدام مسیر وارد شوم؟" },
  { keyword:"اپلیکیشن امداد خودرو", path:"/app", intent:"نصب و ورود", secondary:["دانلود اپ امداد خودرو","نسخه آیفون امداد خودرو"], question:"نسخه اندروید و وب را از کجا دریافت کنم؟" },

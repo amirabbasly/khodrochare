@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import { BrandedImage as Image } from "@/components/site/branded-image";
 import { getAppDownload, type DownloadApp } from "@/lib/app-downloads";
 import { customerMyketUrl, customerBazaarUrl } from "@/content/app-links";
 

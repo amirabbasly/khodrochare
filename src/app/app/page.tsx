@@ -1,4 +1,5 @@
-import Image from "next/image";
+import { BrandedImage as Image } from "@/components/site/branded-image";
+import { CompanyOverview } from "@/components/site/company-overview";
 import Link from "next/link";
 import { AppShowcaseBanner } from "@/components/home/app-trust-banners";
 import { SubpageShell } from "@/components/site/subpage-shell";
@@ -14,5 +15,5 @@ export default function Page() {
       <div className="super-app-hero-art"><span className="super-app-orbit orbit-one" /><span className="super-app-orbit orbit-two" /><Image className="super-app-hand" src="/images/app-screens/hand-phone-hero-v2.webp" alt="گوشی در دست با نمایش صفحه اصلی سوپر اپلیکیشن خودرو چاره" width={580} height={952} priority sizes="(min-width:768px) 390px,300px" /></div>
     </section>
     <AppShowcaseBanner />
-  </SubpageShell>;
+  <CompanyOverview /></SubpageShell>;
 }

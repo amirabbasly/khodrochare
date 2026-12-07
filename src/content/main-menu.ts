@@ -10,7 +10,7 @@ export const mainMenu: MainMenuGroup[] = [
   { label: "تالار خودرو", href: "/car-market", children: [
     { label: "تالار خرید و فروش خودرو", href: "/car-market" },
     { label: "ثبت آگهی", href: "/car-market" },
-    { label: "کارشناسی تا فروش 24 ساعته", href: "/car-market" },
+    { label: "کارشناسی تا فروش تضمینی ۲۴ ساعته", href: "/car-market" },
   ] },
   { label: "بیمه بازار", href: "/app", children: [
     { label: "شرایط عضویت بیمه گذار", href: "/partners" },
@@ -28,5 +28,7 @@ export const mainMenu: MainMenuGroup[] = [
   { label: "واردات خودرو", href: "/imports", children: [
     { label: "شریک تجاری اوکیان", href: "/imports" },
   ] },
+  { label: "استعلام و پرداخت", href: "/vehicle-inquiries" },
+  { label: "دیاگ، GPS و ریمپ", href: "/automotive-electronics" },
   { label: "مجله", href: "/blog" },
 ];

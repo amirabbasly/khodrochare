@@ -241,7 +241,7 @@ const originalBlogPosts: BlogPost[] = [
     readTime: "۱۰ دقیقه",
     publishedAt: "۱۵ مرداد ۱۴۰۵",
     publishedAtIso: "2026-08-06",
-    image: "/images/service-mechanic.webp",
+    image: "/images/company/mechanic.webp",
     sections: [
       {
         title: "مکانیک سیار برای چه خرابی‌هایی مناسب است؟",
@@ -415,7 +415,7 @@ const originalBlogPosts: BlogPost[] = [
     readTime: "۸ دقیقه",
     publishedAt: "۲۹ تیر ۱۴۰۵",
     publishedAtIso: "2026-07-20",
-    image: "/images/service-carwash.webp",
+    image: "/images/company/carwash.webp",
     sections: [
       {
         title: "کارواش سیار برای چه موقعیت‌هایی مناسب است؟",
@@ -492,7 +492,7 @@ const originalBlogPosts: BlogPost[] = [
     publishedAt: "۲۰ تیر ۱۴۰۵",
     publishedAtIso: "2026-07-11",
     updatedAtIso: "2026-09-05",
-    image: "/images/service-mechanic.webp",
+    image: "/images/company/mechanic.webp",
     sections: [
       {
         title: "بازدیدهای ضروری پیش از حرکت",
@@ -612,7 +612,7 @@ const originalBlogPosts: BlogPost[] = [
     readTime: "۱۱ دقیقه",
     publishedAt: "۶ شهریور ۱۴۰۵",
     publishedAtIso: "2026-08-28",
-    image: "/images/services/mobile-mechanic-v2.webp",
+    image: "/images/company/mechanic.webp",
     sections: [
       { title: "نشانه‌های افزایش غیرعادی دمای موتور", body: "بالا رفتن آمپر آب، روشن شدن چراغ دما، کاهش توان، بوی مایع خنک‌کننده، بخار از کاپوت یا صدای غیرعادی از نشانه‌های هشدار هستند. ادامه رانندگی می‌تواند آسیب موتور را بیشتر کند. اگر در محل خطرناک هستید، با حداقل حرکت ایمن از جریان عبور فاصله بگیرید و فلاشر را روشن کنید." },
       { title: "چرا نباید در رادیاتور داغ را باز کنیم؟", body: "سیستم خنک‌کننده در حالت داغ تحت فشار است و باز کردن در رادیاتور یا مخزن می‌تواند مایع و بخار بسیار داغ را پرتاب کند و سوختگی جدی ایجاد کند. روی موتور داغ آب سرد نریزید. خودرو را خاموش کنید، از قسمت جلوی کاپوت فاصله بگیرید و برای خنک‌شدن زمان کافی بدهید." },
@@ -637,7 +637,7 @@ const originalBlogPosts: BlogPost[] = [
     readTime: "۱۲ دقیقه",
     publishedAt: "۶ شهریور ۱۴۰۵",
     publishedAtIso: "2026-08-28",
-    image: "/images/services/mobile-mechanic-v2.webp",
+    image: "/images/company/mechanic.webp",
     sections: [
       { title: "مکانیک سیار برای چه موقعیت‌هایی مناسب است؟", body: "وقتی خودرو در پارکینگ، منزل، محل کار یا نقطه امن متوقف شده و ایراد با بازدید و ابزار قابل حمل قابل بررسی است، مکانیک سیار می‌تواند مفید باشد. هدف، تشخیص اولیه و انجام تعمیر ایمن و ممکن در محل است؛ نه انتقال تمام امکانات تعمیرگاه به خیابان." },
       { title: "روشن‌نشدن خودرو و مشکلات استارت", body: "باتری، سرباتری، اتصالات، فیوزها، صدای استارت و سیستم شارژ از موارد اولیه هستند. روشن‌نشدن همیشه به معنی خرابی باتری نیست؛ استارت، سوخت‌رسانی، سنسورها یا سیستم ضدسرقت نیز ممکن است دخیل باشند. تعویض قطعه باید بر اساس تست و نشانه انجام شود." },

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import { BrandedImage as Image } from "@/components/site/branded-image";
 
 
 export function FleetShowcase() {

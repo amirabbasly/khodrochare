@@ -1,4 +1,7 @@
 import { roadsideDecisionGuides } from "@/content/roadside-decision-guides";
+import { companyRelease, companyServices } from "@/content/company-services";
+import { articleModifiedAt, companyUpdatedPaths } from "@/content/content-revisions";
+import { blogArchivePaths } from "@/seo/blog-pagination";
 import { tehranRevision, tehranArticleSlugs } from "@/content/tehran-seo";
 import { serviceKnowledgeRevision } from "@/content/service-knowledge";
 import { onlineContentRelease, onlinePath } from "@/content/online-assistance";
@@ -12,7 +15,7 @@ import { allCities, northernProvinces, coverageUpdatedAt } from "@/content/cover
 import { neighborhoods } from "@/content/neighborhoods";
 import { brandProfiles } from "@/content/brands";
 import { roadProfiles } from "@/content/roads";
-import { blogContentUpdatedAtIso, blogPosts } from "@/content/blog";
+import { blogPosts } from "@/content/blog";
 import { services } from "@/content/services";
 import { persianServiceRoutes } from "@/seo/internal-links";
 import { seoLocations, seoRegions } from "@/seo/locations";
@@ -29,7 +32,11 @@ const appContentUpdatedAt = new Date("2026-10-20T00:00:00.000Z");
 const staticPageUpdatedAt = new Date("2026-08-27T00:00:00.000Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const articleDates = new Map(blogPosts.map(post => [absoluteUrl(`/blog/${post.slug}`), new Date(articleModifiedAt(post))]));
   const pages: MetadataRoute.Sitemap = [
+    { url: absoluteUrl("/image-rights"), lastModified: new Date(companyRelease.iso) },
+    ...companyServices.map(service => ({ url: absoluteUrl(service.path), lastModified: new Date(companyRelease.iso), images: [absoluteUrl(service.image)] })),
+    ...blogArchivePaths.map(path => ({ url: absoluteUrl(path), changeFrequency: "weekly" as const })),
     ...roadsideDecisionGuides.map(guide => ({ url: absoluteUrl(guide.path), changeFrequency: "monthly" as const, priority: 0.5 })),
     { url: absoluteUrl("/team"), changeFrequency: "monthly", priority: 0.5 },
     { url: absoluteUrl("/safir"), lastModified: appContentUpdatedAt, changeFrequency: "monthly", priority: 0.7 },
@@ -86,7 +93,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const postPages: MetadataRoute.Sitemap = blogPosts.map((post) => ({
     url: absoluteUrl(`/blog/${post.slug}`),
-    lastModified: new Date(post.updatedAtIso ?? post.publishedAtIso ?? blogContentUpdatedAtIso),
+    lastModified: new Date(articleModifiedAt(post)),
     changeFrequency: "monthly" as const,
     priority: 0.7,
     images: [absoluteUrl(post.image)],
@@ -118,5 +125,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const intentUpdatedPaths = new Set(["/امداد-خودرو-آنلاین", "/pricing", "/battery", "/شمال", "/roads/tehran-north"]);
   return [...regionalPages, ...pages, ...cityPages, ...regionPages, ...servicePages, ...postPages, ...newPages, ...toolPages].map((page) =>
     (decodeURIComponent(new URL(page.url).pathname).startsWith("/تهران") || page.url.endsWith("/roads/tehran-highways") || tehranArticleSlugs.has(decodeURIComponent(new URL(page.url).pathname).replace("/blog/", ""))) ? { ...page, lastModified: new Date(tehranRevision.iso) } : revisedServicePaths.has(decodeURIComponent(new URL(page.url).pathname)) ? { ...page, lastModified: new Date(serviceKnowledgeRevision.iso) } : onlineHubPaths.has(decodeURIComponent(new URL(page.url).pathname)) ? { ...page, lastModified: new Date(onlineContentRelease.iso) } : importedBrandPaths.has(decodeURIComponent(new URL(page.url).pathname)) ? { ...page, lastModified: new Date(importedBrandUpdatedAt.iso) } : intentUpdatedPaths.has(decodeURIComponent(new URL(page.url).pathname)) ? { ...page, lastModified: new Date(intentRelease.iso) } : onlineReleasePaths.has(decodeURIComponent(new URL(page.url).pathname)) ? { ...page, lastModified: new Date("2026-10-26T00:00:00.000Z") } : revised.has(decodeURIComponent(new URL(page.url).pathname)) ? { ...page, lastModified: appContentUpdatedAt } : regionallyUpdatedPaths.has(decodeURIComponent(new URL(page.url).pathname)) ? { ...page, lastModified: new Date("2026-10-18") } : growthUpdatedPaths.has(decodeURIComponent(new URL(page.url).pathname)) ? { ...page, lastModified: new Date(growthUpdatedAt) } : page,
-  );
+  ).map(page => companyUpdatedPaths.has(decodeURIComponent(new URL(page.url).pathname)) ? { ...page, lastModified: new Date(companyRelease.iso) } : articleDates.has(page.url) ? { ...page, lastModified: articleDates.get(page.url)! } : page);
 }

@@ -1,5 +1,6 @@
+import { CompanyOverview } from "@/components/site/company-overview";
 import type { Metadata } from "next";
-import Image from "next/image";
+import { BrandedImage as Image } from "@/components/site/branded-image";
 import Link from "next/link";
 import { HeroStats } from "@/components/home/hero-stats";
 import { AboutStory } from "@/components/site/about-story";
@@ -39,5 +40,6 @@ export default function AboutPage() {
       </section>
       <section className="about-block about-partners" aria-labelledby="about-partners-title"><header className="about-section-heading"><p>همراهان مسیر خدمات خودرو</p><h2 id="about-partners-title">همکاران شبکه خدمات خودرو چاره</h2><span>امدادگران، همکاران حمل و متخصصان خدمات سیار</span></header><div className="about-partner-strip" aria-label="گروه‌های همکاری شبکه خودرو چاره">{["امداد و حمل خودرو", "بیمه خودرو", "لوازم یدکی", "کارشناسی خودرو", "خرید و فروش خودرو"].map(label => <div key={label}><span aria-hidden="true">◇</span><strong>{label}</strong></div>)}</div><p>کیفیت هماهنگی به همراهی متخصصان وابسته است. اگر در حوزه امداد، تعمیرات سیار یا حمل خودرو فعالیت می‌کنید، می‌توانید شرایط همکاری و مسیر ثبت‌نام سفیران را بررسی کنید. تأیید مدارک و توافق درباره محدوده و شرایط کار، پیش‌نیاز شروع همکاری است.</p><div className="about-actions"><Link href="/safir">ثبت نام سفیران خودرو چاره</Link><Link href="/partners">شرایط همکاری ←</Link></div><nav className="about-service-links" aria-label="خدمات و راهنماهای خودرو چاره"><Link href="/services">همه خدمات</Link><Link href="/تهران">امداد خودرو تهران</Link><Link href="/کرج">امداد خودرو کرج</Link><Link href="/شمال">امداد خودرو شمال</Link><Link href="/editorial-policy">روش تدوین اطلاعات</Link><Link href="/press">خودرو چاره برای رسانه‌ها</Link></nav></section>
     </div>
+    <CompanyOverview />
   </SubpageShell>;
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { BrandedImage as Image } from "@/components/site/branded-image";
 import { useState } from "react";
 
 const milestones = [

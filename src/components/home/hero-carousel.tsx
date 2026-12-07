@@ -3,7 +3,7 @@
 
 
 
-import Image from "next/image";
+import { BrandedImage as Image } from "@/components/site/branded-image";
 import { useEffect, useState } from "react";
 import { HeroStats } from "./hero-stats";
 import { HeroAtmosphere } from "./hero-atmosphere";
@@ -12,18 +12,18 @@ import { ButtonLink, Icon } from "./home-ui";
 
 const slides = [
   {
-    image: "/images/hero-roadside.webp",
-    alt: "امداد خودرو در جاده بارانی",
-    eyebrow: "هماهنگی شبانه‌روزی خدمات خودرو",
-    title: "امداد خودرو؛ تهران، کرج و شمال",
-    desc: "امداد خودرو آنلاین خودرو چاره برای هماهنگی امدادگر، باتری، مکانیک سیار و یدک‌کش؛ در تهران، کرج، گیلان، مازندران و گلستان",
+    image: "/images/company/roadside.webp",
+    alt: "تصویر مفهومی ناوگان امداد خودرو چاره در محدوده شمال",
+    eyebrow: "سوپر اپلیکیشن جامع خدمات خودرویی",
+    title: "خودرو چاره؛ خدمات کامل خودرو",
+    desc: "امداد خودرو آنلاین، کارواش سیار، واردات و قطعات، استعلام و پرداخت و فروش تضمینی ۲۴ ساعته؛ با پشتوانه ۲۵ سال واردات و ۱۵ سال خدمات خودرویی",
     cta: "عضویت سفیر",
     href: "/safir",
     icon: "truck",
     objectPosition: "48% center",
   },
   {
-    image: "/images/service-carwash.webp",
+    image: "/images/company/carwash.webp",
     alt: "کارواش سیار خودرو چاره",
     eyebrow: "کارواش سیار در محل",
     title: "درخشش خودرو بدون اتلاف وقت",
@@ -34,7 +34,7 @@ const slides = [
     objectPosition: "58% center",
   },
   {
-    image: "/images/service-mechanic.webp",
+    image: "/images/company/mechanic.webp",
     alt: "مکانیک سیار خودرو چاره",
     eyebrow: "مکانیک و برق خودرو",
     title: "بررسی و تعمیرات مجاز در محل",
@@ -49,13 +49,16 @@ const slides = [
 export function HeroCarousel() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [userActivated, setUserActivated] = useState(false);
   // Only slides that have actually been shown are mounted, so the first paint downloads
   // one hero image instead of three (large LCP/bandwidth win on mobile connections).
   const [loadedSlides, setLoadedSlides] = useState(1);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reducedMotion || paused) return;
+    // Keep the initial largest image stable. Autoplay starts only after the user
+    // explicitly chooses a scene, so a late slide cannot replace the initial LCP.
+    if (reducedMotion || paused || !userActivated) return;
     const timer = window.setInterval(() => {
       if (document.hidden) return;
       setActive((current) => {
@@ -65,7 +68,7 @@ export function HeroCarousel() {
       });
     }, 7200);
     return () => window.clearInterval(timer);
-  }, [paused]);
+  }, [paused, userActivated]);
 
   return (
     <section id="top" className="premium-hero relative isolate overflow-hidden bg-[#07152f] text-white" aria-roledescription="carousel" aria-label="معرفی خدمات خودرو چاره" onFocusCapture={() => setPaused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false); }}>
@@ -109,7 +112,7 @@ export function HeroCarousel() {
         </div>
 
         <div className="hero-scene-controls mt-6 flex flex-wrap justify-end gap-2" aria-label="انتخاب نمای خدمات">
-          {slides.map((slide, index) => <button type="button" key={slide.image} aria-pressed={active === index} onClick={() => { setLoadedSlides(count => Math.max(count, index + 1)); setActive(index); }} className={`hero-scene-button ${active === index ? "is-active" : ""}`}>
+          {slides.map((slide, index) => <button type="button" key={slide.image} aria-pressed={active === index} onClick={() => { setUserActivated(true); setLoadedSlides(count => Math.max(count, index + 1)); setActive(index); }} className={`hero-scene-button ${active === index ? "is-active" : ""}`}>
             <Icon name={slide.icon} size={16} /><span>{["امداد و حمل", "کارواش سیار", "مکانیک و برق"][index]}</span><span className="scene-indicator" aria-hidden="true" />
           </button>)}
         </div>
@@ -126,7 +129,7 @@ function TechnicianMapCard() {
         <div><p className="text-xs font-bold text-slate-500 xl:text-sm">هماهنگی با اپراتور</p><p className="text-sm font-black xl:text-lg">انتخاب تجهیز متناسب</p><p className="mt-1 text-sm font-black text-amber-500 xl:text-base">یک تماس، یک چاره</p></div>
       </div>
       <TowTruckStage compact />
-      <div className="flex items-center justify-between px-4 py-3 text-xs xl:text-sm"><span>زمان اعزام</span><strong className="text-emerald-600">پس از بررسی موقعیت</strong></div>
+      <div className="flex items-center justify-between gap-3 px-4 py-3 text-xs xl:text-sm"><span>اعزام پس از تأیید</span><strong className="text-emerald-600">کمتر از ۱۰ دقیقه</strong></div>
     </div>
   );
 }

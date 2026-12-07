@@ -4,7 +4,7 @@ import { roadsideDecisionGuides } from "@/content/roadside-decision-guides";
 import type { Metadata } from "next";
 import { allCities } from "@/content/coverage";
 import { LinkGrid, Section } from "@/components/seo/landing-ui";
-import Image from "next/image";
+import { BrandedImage as Image } from "@/components/site/branded-image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/home/home-ui";

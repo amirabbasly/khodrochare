@@ -1,5 +1,9 @@
 /** Explicit legacy URLs only: never turn unknown city/service combinations into soft 404s. */
 export const legacyRedirects: Readonly<Record<string, string>> = {
+  "/tools/Transport-Selector": "/tools/transport-selector",
+  "/brands/Toyota": "/brands/toyota",
+  "/تهران/brands/Toyota": "/تهران/brands/toyota",
+  "/blog/page/1": "/blog",
   "/قیمت-خدمات": "/pricing",
   "/blog/مناطق-تحت-پوشش-خودرو-چاره": "/blog/car-assistance-coverage-tehran-karaj",
   "/blog/نشانه-های-خرابی-باتری-خودرو": "/blog/car-battery-warning-signs",

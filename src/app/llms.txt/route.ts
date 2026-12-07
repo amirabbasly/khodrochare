@@ -12,7 +12,8 @@ export async function GET() {
 > ${siteUrl}
 > محدوده فعال: ${businessFacts.coverageSummary}
 
-خودرو چاره سوپر اپلیکیشن خدمات خودرو برای امداد خودرو آنلاین و خدمات خودرو در محل است؛
+خودرو چاره سوپر اپلیکیشن جامع خدمات خودرویی است؛ از امداد و کارواش سیار تا واردات، قطعات، استعلام و پرداخت و خرید و فروش خودرو.
+پیشینه مجموعه: ${businessFacts.importExperienceYears} سال واردات و ${businessFacts.automotiveExperienceYears} سال خدمات خودرو.
 ${businessFacts.availability}. ${businessFacts.dispatchTime}.
 
 ## تماس
@@ -30,6 +31,12 @@ ${businessFacts.services.map((service) => `- ${service}`).join("\n")}
 - دیاگ و دستیار هوشمند: ${siteUrl}/assistant
 
 ## صفحات کلیدی
+- واردات خودرو و قطعات خاص: ${siteUrl}/imports
+- فروش تضمینی ۲۴ ساعته خودرو: ${siteUrl}/car-market
+- بازار قطعات: ${siteUrl}/friday-market
+- فروشگاه و تأمین قطعه: ${siteUrl}/store
+- استعلام خلافی، عوارض و نمره منفی: ${siteUrl}/vehicle-inquiries
+- تولید تجهیزات دیاگ، GPS و ریمپ: ${siteUrl}/automotive-electronics
 - راهنمای امداد خودرو: ${siteUrl}/%D8%A7%D9%85%D8%AF%D8%A7%D8%AF-%D8%AE%D9%88%D8%AF%D8%B1%D9%88
 - امداد خودرو آنلاین و ثبت درخواست: ${siteUrl}/%D8%A7%D9%85%D8%AF%D8%A7%D8%AF-%D8%AE%D9%88%D8%AF%D8%B1%D9%88-%D8%A2%D9%86%D9%84%D8%A7%DB%8C%D9%86
 - امداد خودرو تهران: ${siteUrl}/%D8%AA%D9%87%D8%B1%D8%A7%D9%86

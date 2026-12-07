@@ -1,4 +1,6 @@
 import { roadsideDecisionGuides } from "../../src/content/roadside-decision-guides";
+import { companyServices } from "../../src/content/company-services";
+import { blogArchivePaths } from "../../src/seo/blog-pagination";
 import { assistanceRegions, regionalBrandPath } from "../../src/content/assistance-regions";
 import { tools } from "../../src/content/tools";
 import { allCities, northernProvinces } from "../../src/content/coverage";
@@ -10,6 +12,8 @@ import { services } from "../../src/content/services";
 import { persianServiceRoutes } from "../../src/seo/internal-links";
 import { seoRegions } from "../../src/seo/locations";
 export const indexablePaths = [
+  "/image-rights",
+  ...companyServices.map(service => service.path), ...blogArchivePaths,
   ...roadsideDecisionGuides.map(guide => guide.path),
   ...assistanceRegions.flatMap(region => [`/${region.slug}/brands`, ...brandProfiles.map(brand => regionalBrandPath(region.slug, brand.slug))]),
   "/tools", ...tools.map((tool) => `/tools/${tool.slug}`),
@@ -25,11 +29,12 @@ export const indexablePaths = [
   ...services.map((service) => `/services/${service.slug}`),
   ...blogPosts.map((post) => `/blog/${post.slug}`),
 ].sort();
-export const nonindexablePaths = ["/store", "/friday-market", "/car-market", "/imports"];
+export const nonindexablePaths: string[] = [];
 export const invalidPaths = [
-  "/tools/not-a-tool", "/tools/Transport-Selector",
-  "/رشت/brands", "/شمال/brands/missing-brand", "/تهران/brands/Toyota",
+  "/blog/page/0", "/blog/page/99999", "/blog/page/02", "/blog/page/not-a-page",
+  "/tools/not-a-tool",
+  "/رشت/brands", "/شمال/brands/missing-brand",
   "/not-a-real-page", "/کرج/شمال-تهران", "/رشت/شمال-تهران", "/گیلان/یدک-کش",
   "/تهران/گوهردشت", "/کرج/سعادت-آباد", "/تهران/خدمت-نامعتبر", "/چالوس/شمال-تهران",
-  "/brands/missing-brand", "/brands/Toyota", "/roads/missing-road", "/services/missing-service", "/blog/missing-post",
+  "/brands/missing-brand", "/roads/missing-road", "/services/missing-service", "/blog/missing-post",
 ];

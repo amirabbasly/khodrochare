@@ -2,7 +2,7 @@
 
 
 
-import Image from "next/image";
+import { BrandedImage as Image } from "@/components/site/branded-image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/home/home-ui";

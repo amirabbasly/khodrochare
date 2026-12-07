@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { BrandedImage as Image } from "@/components/site/branded-image";
 import Link from "next/link";
 import { brandProfiles } from "@/content/brands";
 

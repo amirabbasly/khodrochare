@@ -3,11 +3,11 @@ import assert from "node:assert/strict";
 import {existsSync,readFileSync} from "node:fs";
 import {nonindexablePaths,indexablePaths} from "../../scripts/lib/route-inventory";
 import {navLinks} from "../../src/components/home/home-content";
-test("new market navigation and temporary routes are honest and excluded from indexing",()=>{
+test("owner-confirmed market services are indexable and use the service introduction",()=>{
  assert.ok(!navLinks.some(item=>(item.href as string)==="/امداد-خودرو"));
  for(const path of ["/friday-market","/car-market","/imports"]){
-  assert.ok(nonindexablePaths.includes(path));assert.ok(!indexablePaths.includes(path));
-  assert.ok(readFileSync(`src/app${path}/page.tsx`,"utf8").includes("noindex:true"));
+  assert.ok(!nonindexablePaths.includes(path));assert.ok(indexablePaths.includes(path));
+  assert.ok(readFileSync(`src/app${path}/page.tsx`,"utf8").includes("CompanyServicePage"));
  }
  const placeholder=readFileSync("src/components/site/market-placeholder.tsx","utf8");assert.ok(placeholder.includes("ثبت آگهی یا انجام معامله در این صفحه فعال نیست"));
 });

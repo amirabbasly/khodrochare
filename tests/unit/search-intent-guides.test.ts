@@ -29,7 +29,7 @@ test("only the five revised landing targets receive the intent release sitemap d
   for (const path of targets) {
     const entry = entries.find(e => decodeURIComponent(new URL(e.url).pathname) === path);
     assert.ok(entry, path);
-    assert.equal(new Date(entry.lastModified!).toISOString().slice(0, 10), path === onlinePath ? onlineContentRelease.iso : intentRelease.iso, path);
+    assert.equal(new Date(entry.lastModified!).toISOString().slice(0, 10), path === onlinePath ? "2026-12-07" : intentRelease.iso, path);
   }
   const unchanged = entries.find(e => new URL(e.url).pathname === "/roads/haraz")!;
   assert.notEqual(new Date(unchanged.lastModified!).toISOString().slice(0, 10), intentRelease.iso);

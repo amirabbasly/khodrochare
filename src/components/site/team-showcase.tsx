@@ -1,6 +1,6 @@
 import { StructuredData } from "@/components/seo/structured-data";
 import { personSchema } from "@/seo/schemas";
-import Image from "next/image";
+import { BrandedImage as Image } from "@/components/site/branded-image";
 import Link from "next/link";
 import { businessFacts } from "@/content/business";
 

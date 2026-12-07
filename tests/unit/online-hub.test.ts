@@ -26,7 +26,7 @@ test("online cluster keeps existing canonicals and publication dates while updat
   for (const path of [onlinePath, "/app", "/blog/online-roadside-assistance-tehran-karaj-complete-guide", "/blog/online-roadside-assistance-request-guide"]) {
     const entry = entries.find(e => decodeURIComponent(new URL(e.url).pathname) === path)!;
     assert.ok(entry, path);
-    assert.equal(new Date(entry.lastModified!).toISOString().slice(0, 10), onlineContentRelease.iso, path);
+    assert.equal(new Date(entry.lastModified!).toISOString().slice(0, 10), ["/app", onlinePath].includes(path) ? "2026-12-07" : onlineContentRelease.iso, path);
   }
   const preparation = blogPosts.find(p => p.slug === "online-roadside-assistance-tehran-karaj-complete-guide")!;
   assert.ok(preparation.publishedAtIso < onlineContentRelease.iso);

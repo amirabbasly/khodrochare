@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { BrandedImage as Image } from "@/components/site/branded-image";
 import Link from "next/link";
 import {useEffect, useRef, useState} from "react";
 import {serviceFeedback} from "@/content/reviews";
@@ -36,7 +36,7 @@ export function HomeFeedback(){
   el.scrollBy({left:-direction*stride,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
  };
  return <section id="home-feedback" className="section-shell home-feedback" aria-labelledby="home-feedback-title" dir="rtl" data-aos="fade-up">
-  <Image src="/images/services/mobile-mechanic-v2.webp" alt="" fill sizes="(min-width:1366px) 1160px,100vw" className="feedback-background" />
+  <Image src="/images/company/mechanic.webp" alt="" fill sizes="(min-width:1366px) 1160px,100vw" className="feedback-background" />
   <div className="feedback-content"><header className="feedback-heading"><div><p className="feedback-eyebrow">تجربه خدمت، از زبان شما</p><h2 id="home-feedback-title">نظرات درباره <span>خودرو چاره</span></h2><p className="feedback-subtitle">بازخوردهای خدمات ارسال‌شده به مجموعه؛ بدون نمایش مشخصات شخصی.</p></div><div className="feedback-collection"><span className="feedback-collection-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 1-8 8H5l-4 3V11a10 10 0 0 1 19 0Z" /><path d="M7 10h8M7 14h5" /></svg></span><div><strong>{serviceFeedback.length.toLocaleString("fa-IR")} بازخورد خدمات</strong><span>روایت‌های ارسال‌شده به مجموعه</span></div></div></header>
    <div className="feedback-carousel" role="region" aria-label="اسلایدر بازخورد خدمات">
     <button type="button" className="feedback-arrow feedback-previous" aria-label="نظرات قبلی" disabled={active===0} onClick={()=>navigate(-1)}><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></button>

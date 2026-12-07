@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { BrandedImage as Image } from "@/components/site/branded-image";
 import { Icon } from "./home-ui";
 import { towHighlights, towHighlightSlotSeconds } from "@/content/home-highlights";
 

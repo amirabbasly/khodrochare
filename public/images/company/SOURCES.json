@@ -1,0 +1,83 @@
+[
+  {
+    "asset": "/images/company/carwash.webp",
+    "socialImage": "/images/og/carwash.jpg",
+    "generator": "built-in image_gen",
+    "createdAt": "2026-12-07",
+    "reference": "/images/khodrochare-brand-wordmark-dark.webp",
+    "prompt": "Mobile car wash in an ordinary courtyard; worker wiping a sedan window with microfiber, practical wash kit and natural daylight.",
+    "sharedConstraints": "16:9 natural editorial commercial photography, plausible proportions, ordinary Iranian setting; exact supplied logo watermark; no other text, fabricated UI, prices or certificates. Conceptual artwork, not evidence of actual staff or premises."
+  },
+  {
+    "asset": "/images/company/mechanic.webp",
+    "socialImage": "/images/og/mechanic.jpg",
+    "generator": "built-in image_gen",
+    "createdAt": "2026-12-07",
+    "reference": "/images/khodrochare-brand-wordmark-dark.webp",
+    "prompt": "Mobile mechanic seen over the shoulder using a socket wrench in a plausible engine bay, safe private parking area and ordinary daylight.",
+    "sharedConstraints": "16:9 natural editorial commercial photography, plausible proportions, ordinary Iranian setting; exact supplied logo watermark; no other text, fabricated UI, prices or certificates. Conceptual artwork, not evidence of actual staff or premises."
+  },
+  {
+    "asset": "/images/company/automotive-electronics.webp",
+    "socialImage": "/images/og/automotive-electronics.jpg",
+    "generator": "built-in image_gen",
+    "createdAt": "2026-12-07",
+    "reference": "/images/khodrochare-brand-wordmark-dark.webp",
+    "prompt": "Natural daylight electronics workbench; diagnostic interfaces, GPS module and technician hands, no fabricated specifications.",
+    "sharedConstraints": "16:9 natural editorial commercial photography, plausible proportions, ordinary Iranian setting; exact supplied logo watermark; no other text, fabricated UI, prices or certificates. Conceptual artwork, not evidence of actual staff or premises."
+  },
+  {
+    "asset": "/images/company/car-market.webp",
+    "socialImage": "/images/og/car-market.jpg",
+    "generator": "built-in image_gen",
+    "createdAt": "2026-12-07",
+    "reference": "/images/khodrochare-brand-wordmark-dark.webp",
+    "prompt": "Silver sedan inspected with a paint thickness gauge in an ordinary inspection bay; natural editorial photograph.",
+    "sharedConstraints": "16:9 natural editorial commercial photography, plausible proportions, ordinary Iranian setting; exact supplied logo watermark; no other text, fabricated UI, prices or certificates. Conceptual artwork, not evidence of actual staff or premises."
+  },
+  {
+    "asset": "/images/company/imports.webp",
+    "socialImage": "/images/og/imports.jpg",
+    "generator": "built-in image_gen",
+    "createdAt": "2026-12-07",
+    "reference": "/images/khodrochare-brand-wordmark-dark.webp",
+    "prompt": "Parts warehouse loading bay, unlabelled cardboard boxes and two cars outside; natural overcast daylight.",
+    "sharedConstraints": "16:9 natural editorial commercial photography, plausible proportions, ordinary Iranian setting; exact supplied logo watermark; no other text, fabricated UI, prices or certificates. Conceptual artwork, not evidence of actual staff or premises."
+  },
+  {
+    "asset": "/images/company/parts-store.webp",
+    "socialImage": "/images/og/parts-store.jpg",
+    "generator": "built-in image_gen",
+    "createdAt": "2026-12-07",
+    "reference": "/images/khodrochare-brand-wordmark-dark.webp",
+    "prompt": "Parts shop counter, brake pads, air filter and spark plugs; realistic cardboard and metal textures.",
+    "sharedConstraints": "16:9 natural editorial commercial photography, plausible proportions, ordinary Iranian setting; exact supplied logo watermark; no other text, fabricated UI, prices or certificates. Conceptual artwork, not evidence of actual staff or premises."
+  },
+  {
+    "asset": "/images/company/parts-market.webp",
+    "socialImage": "/images/og/parts-market.jpg",
+    "generator": "built-in image_gen",
+    "createdAt": "2026-12-07",
+    "reference": "/images/khodrochare-brand-wordmark-dark.webp",
+    "prompt": "Parts distributor checks a box with a scanner, with stocked shelves in the background; no invented prices.",
+    "sharedConstraints": "16:9 natural editorial commercial photography, plausible proportions, ordinary Iranian setting; exact supplied logo watermark; no other text, fabricated UI, prices or certificates. Conceptual artwork, not evidence of actual staff or premises."
+  },
+  {
+    "asset": "/images/company/vehicle-inquiries.webp",
+    "socialImage": "/images/og/vehicle-inquiries.jpg",
+    "generator": "built-in image_gen",
+    "createdAt": "2026-12-07",
+    "reference": "/images/khodrochare-brand-wordmark-dark.webp",
+    "prompt": "Parked driver's hand holding a dark phone beside a key with toll plaza in background; no invented UI or personal data.",
+    "sharedConstraints": "16:9 natural editorial commercial photography, plausible proportions, ordinary Iranian setting; exact supplied logo watermark; no other text, fabricated UI, prices or certificates. Conceptual artwork, not evidence of actual staff or premises."
+  },
+  {
+    "asset": "/images/company/roadside.webp",
+    "socialImage": "/images/og/roadside.jpg",
+    "generator": "built-in image_gen",
+    "createdAt": "2026-12-07",
+    "reference": "/images/khodrochare-brand-wordmark-dark.webp",
+    "prompt": "Assistance van, technician carrying a toolbox and silver sedan safely parked beside forested northern Iranian hills.",
+    "sharedConstraints": "16:9 natural editorial commercial photography, plausible proportions, ordinary Iranian setting; exact supplied logo watermark; no other text, fabricated UI, prices or certificates. Conceptual artwork, not evidence of actual staff or premises."
+  }
+]

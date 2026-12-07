@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import { BrandedImage as Image } from "@/components/site/branded-image";
 import Link from "next/link";
 import { navigationRegions as assistanceRegions, navigationBrands as brandProfiles, regionalBrandPath } from "@/content/home-navigation";
 

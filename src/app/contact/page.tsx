@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { BrandedImage as Image } from "@/components/site/branded-image";
 import Link from "next/link";
 import { ContactForm } from "@/components/site/contact-form";
 import { SeoBreadcrumbs } from "@/components/seo/seo-breadcrumbs";

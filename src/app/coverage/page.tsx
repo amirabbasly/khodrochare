@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { northernProvinces, allCities } from "@/content/coverage";
 import { neighborhoods } from "@/content/neighborhoods";
 import { LinkGrid, Section } from "@/components/seo/landing-ui";
-import Image from "next/image";
+import { BrandedImage as Image } from "@/components/site/branded-image";
 import Link from "next/link";
 import { StructuredData } from "@/components/seo/structured-data";
 import { SubpageShell } from "@/components/site/subpage-shell";

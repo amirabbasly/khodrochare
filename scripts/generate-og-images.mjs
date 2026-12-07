@@ -15,6 +15,8 @@ const sources = [
   "src/content/services.ts",
   "src/content/blog.ts",
   "src/seo/locations.ts",
+  "src/content/company-services.ts",
+  "src/content/editorial-images.ts",
 ];
 const extraImages = [
   "/images/hero-roadside.webp",

@@ -1,3 +1,4 @@
+import { CompanyOverview } from "@/components/site/company-overview";
 import { HomeFeedback } from "@/components/home/home-feedback";
 import { AssistanceComparisonSection, RequestJourneySection } from "@/components/home/service-promise";
 import type { Metadata } from "next";
@@ -22,9 +23,9 @@ import {
   TrustSection,
 } from "@/components/home/home-sections";
 
-const homeTitle = "امداد خودرو آنلاین | اپلیکیشن امداد خودرو چاره";
+const homeTitle = "خودرو چاره | سوپر اپلیکیشن جامع خدمات خودرویی";
 const homeDescription =
-  "خودرو چاره؛ سوپر اپلیکیشن خدمات خودرو با بیش از ۱۰۰۰ سفیر فعال و ۵۰ هزار سرویس موفق. امداد خودرو آنلاین، حمل خودرو و خدمات سیار در تهران، کرج و شمال؛ دانلود اپلیکیشن امداد خودرو.";
+  "خودرو چاره؛ امداد خودرو، کارواش سیار، واردات و قطعات، استعلام و پرداخت و فروش تضمینی خودرو در ۲۴ ساعت؛ پشتوانه ۲۵ سال واردات و ۱۵ سال خدمات خودرویی.";
 
 export const metadata: Metadata = {
   title: { absolute: homeTitle },
@@ -53,6 +54,7 @@ export default function Home() {
       <HeroSection />
       <ServiceStrip />
       <FeatureBanners />
+      <CompanyOverview />
       <SeoServiceHub />
       <RequestJourneySection />
       <AssistanceComparisonSection />

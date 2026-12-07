@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { BrandedImage as Image } from "@/components/site/branded-image";
 import Link from "next/link";
 import { useRef, useState, useSyncExternalStore } from "react";
 import type { HomeArticleCard } from "@/content/home-articles";

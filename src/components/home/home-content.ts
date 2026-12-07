@@ -27,13 +27,13 @@ export const miniServices = [
   {
     title: "مکانیک سیار",
     desc: "اعزام مکانیک متخصص برای عیب‌یابی و تعمیرات سبک در محل.",
-    image: "/images/service-mechanic.webp",
+    image: "/images/company/mechanic.webp",
     position: "70% center",
   },
   {
     title: "لوازم یدکی",
     desc: "ارسال قطعات مصرفی و اصلی با ضمانت اصالت کالا.",
-    image: "/images/parts-catalog.webp",
+    image: "/images/company/parts-store.webp",
     position: "76% center",
   },
 ] as const;

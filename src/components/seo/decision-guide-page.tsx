@@ -6,12 +6,13 @@ import { SubpageShell } from "@/components/site/subpage-shell";
 import { LandingHeader, LandingSchemas, LinkGrid, Questions, Section } from "./landing-ui";
 import { StructuredData } from "./structured-data";
 import { siteUrl } from "@/seo/metadata";
+import { invoiceUpdatedAt } from "@/content/content-revisions";
 import { invoiceGuide, roadsideDecisionGuides, type DecisionGuide } from "@/content/roadside-decision-guides";
 
 export function DecisionGuidePage({ guide, article = false }: { guide: DecisionGuide; article?: boolean }) {
   return <SubpageShell showGeneralFaq={false}>
     <LandingSchemas path={guide.path} title={guide.title} description={guide.description} crumbs={[{ name: "مجله خودرو چاره", path: "/blog" }]} />
-    {article && <StructuredData data={{ "@context": "https://schema.org", "@type": "Article", "@id": `${siteUrl}${guide.path}#article`, headline: guide.title, description: guide.description, inLanguage: "fa-IR", mainEntityOfPage: { "@id": `${siteUrl}${guide.path}#webpage` }, author: { "@id": `${siteUrl}/#organization` }, publisher: { "@id": `${siteUrl}/#organization` }, image: `${siteUrl}/images/og-cover.jpg` }} />}
+    {article && <><StructuredData data={{ "@context": "https://schema.org", "@type": "Article", "@id": `${siteUrl}${guide.path}#article`, headline: guide.title, description: guide.description, dateModified: invoiceUpdatedAt, inLanguage: "fa-IR", mainEntityOfPage: { "@id": `${siteUrl}${guide.path}#webpage` }, author: { "@id": `${siteUrl}/#organization` }, publisher: { "@id": `${siteUrl}/#organization` }, image: `${siteUrl}/images/og-cover.jpg` }} /><p className="site-container mt-5 text-xs text-slate-500">بازبینی تحریریه خودرو چاره: <time dateTime={invoiceUpdatedAt}>{new Intl.DateTimeFormat("fa-IR", { dateStyle: "long", timeZone: "UTC" }).format(new Date(invoiceUpdatedAt))}</time></p></>}
     <LandingHeader title={guide.title} intro={guide.description} crumbs={[{ label: "مجله", href: "/blog" }, { label: guide.title }]} primaryAction={{ label: "امداد خودرو آنلاین", href: "/امداد-خودرو-آنلاین" }} />
     {guide.sections.map(section => <Section key={section.title} title={section.title}><p>{section.body}</p>{section.subsections?.map(subsection => <div key={subsection.title}><h3 className="font-black text-ink">{subsection.title}</h3><p>{subsection.body}</p></div>)}{section.bullets && <ul className="list-inside list-disc space-y-2">{section.bullets.map(item => <li key={item}>{item}</li>)}</ul>}</Section>)}
     {guide.path === invoiceGuide.path && <Section title="چک‌لیست قابل دریافت برای ثبت و تحویل خدمت"><p>نسخه CSV چک‌لیست را برای پرونده شخصی یا هماهنگی خودروی کاری دریافت کنید. این فایل، الگوی سازمان‌دهی اطلاعات است و اطلاعات شخصی را به سایت ارسال نمی‌کند.</p><a href="/resources/roadside-handover-checklist.csv" download className="inline-flex min-h-11 items-center font-bold text-brand-orange underline">دریافت چک‌لیست فاکتور و تحویل خودرو</a></Section>}
