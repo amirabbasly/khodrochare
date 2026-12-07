@@ -11,6 +11,6 @@ test("main navigation has the requested hierarchy and only local existing hubs",
   assert.ok(header.includes('aria-expanded={expanded === item.label}'));
   assert.ok(header.includes('open ? 1000 : 80'));
   const dock = readFileSync("src/components/site/mobile-bottom-nav.tsx", "utf8");
-  assert.ok(dock.includes('href:"/app",label:"سوپر اپلیکیشن خودرو چاره"'));
+  assert.ok(dock.includes('href:"/panel",label:"سوپر اپلیکیشن خودرو چاره"'));
   assert.ok(dock.includes('href:"/safir",label:"عضویت سفیران"'));
 });

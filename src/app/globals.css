@@ -1359,6 +1359,11 @@ html[data-theme="dark"] footer .footer-certificate-card { background-color: #fff
 @media(prefers-reduced-motion:reduce) { .menu-chevron,.desktop-menu-children,.mobile-menu-accordion { transition:none; } }
 
 /* Dark soft UI: shared material and directional light across public-page boxes. */
+.web-service-entry { width:min(calc(100% - 2rem),1240px); margin:16px auto; padding:16px 20px; display:flex; flex-wrap:wrap; gap:12px 24px; align-items:center; justify-content:space-between; border:1px solid #b6cdeb22; border-radius:18px; background:linear-gradient(145deg,#152c46,#0d1e33); box-shadow:7px 7px 18px #02091499,-4px -4px 12px #28435b40; }
+.web-service-entry p { display:grid; gap:6px; font-size:13px; line-height:1.9; color:#ecf3ff; }
+.web-service-entry p span { color:#bdcde3; font-size:12px; }
+.web-service-entry a { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 18px; border-radius:12px; color:#101b2b; background:#ff963f; font-size:13px; font-weight:800; }
+.web-service-entry a:focus-visible { outline:2px solid #ffb879; outline-offset:4px; }
 html[data-theme="dark"] {
   --neu-face: #0e1f37;
   --neu-face-light: #132943;

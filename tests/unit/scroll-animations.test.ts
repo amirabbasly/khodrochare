@@ -7,7 +7,7 @@ test("scroll reveal observes actual viewport intersections and streamed content"
   assert.ok(pkg.dependencies.aos);
   const component = readFileSync("src/components/site/scroll-animations.tsx", "utf8");
   for (const text of ["IntersectionObserver", "MutationObserver", "getBoundingClientRect()", "observer.disconnect()", "prefers-reduced-motion", "mutations.disconnect()", "aos-init", "aos-animate"]) assert.ok(component.includes(text), text);
-  assert.ok(readFileSync("src/app/layout.tsx", "utf8").includes("<ScrollAnimations />"));
+  assert.ok(readFileSync("src/components/site/site-runtime.tsx", "utf8").includes("<ScrollAnimations />"));
 });
 
 test("compact city copy belongs to controls and map observation targets geography, not heading", () => {

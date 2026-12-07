@@ -1,0 +1,132 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { saveSession, clearSession, updateSessionUser, normalizePhone, latinDigits, validNationalId, errorMessage } from "@/customer-app/lib/api";
+import { useSessionState } from "@/customer-app/lib/session";
+import {requestOtp,verifyOtp,resetPassword,completeProfile,type OtpChallenge,type OtpPurpose,safeReturnPath} from "@/customer-app/lib/customer-auth";
+import {useSearchParams} from "next/navigation";
+import "./customer-auth.css";
+import { BrandLogo, Icon } from "@/customer-app/components/Icons";
+import { AuthErrorAlert } from "@/customer-app/components/AuthErrorAlert";
+
+function AuthVisual() {
+  return (
+    <aside className="auth-visual" aria-label="پیام خودرو چاره">
+      <div className="auth-logo-frame">
+        <Image
+          src="/customer-app/khodrochare-wordmark.png"
+          alt="لوگوی خودرو چاره"
+          width={2172}
+          height={724}
+          sizes="(max-width: 640px) 262px, 420px"
+          priority
+          className="auth-logo-image"
+        />
+      </div>
+      <span className="auth-visual-orbit auth-visual-orbit--one" aria-hidden="true" />
+      <span className="auth-visual-orbit auth-visual-orbit--two" aria-hidden="true" />
+    </aside>
+  );
+}
+
+function Field({
+  label,
+  name,
+  type = "text",
+  value,
+  onChange,
+  placeholder,
+  autoComplete,
+  inputMode,
+  minLength,
+  maxLength,
+  ltr = false,
+  showToggle = false,
+  onToggle,
+  visible = false,
+  pattern,
+  autoFocus = false,
+}: {
+  label: string;
+  name: string;
+  type?: string;
+  value: string;
+  onChange: (value: string) => void;
+  placeholder: string;
+  autoComplete?: string;
+  inputMode?: "text" | "numeric" | "email" | "tel" | "search" | "url" | "none" | "decimal";
+  minLength?: number;
+  maxLength?: number;
+  ltr?: boolean;
+  showToggle?: boolean;
+  onToggle?: () => void;
+  visible?: boolean;
+  pattern?: string;
+  autoFocus?: boolean;
+}) {
+  return (
+    <label className="form-field" htmlFor={name}>
+      <span className="field-label">{label}</span>
+      <span className={`field-control${ltr ? " field-control--ltr" : ""}`}>
+        <input
+          id={name}
+          name={name}
+          type={showToggle && visible ? "text" : type}
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          placeholder={placeholder}
+          autoFocus={autoFocus}
+          autoComplete={autoComplete}
+          inputMode={inputMode}
+          minLength={minLength}
+          maxLength={maxLength}
+          pattern={pattern}
+          required
+          dir={ltr ? "ltr" : "rtl"}
+        />
+        {showToggle && (
+          <button className="field-toggle" type="button" onClick={onToggle} aria-label={visible ? "پنهان کردن رمز عبور" : "نمایش رمز عبور"}>
+            <Icon name={visible ? "eye-off" : "eye"} size={17} />
+          </button>
+        )}
+      </span>
+    </label>
+  );
+}
+
+export function LoginScreen() { return <OtpScreen mode="login"/>; }
+
+function OtpScreen({mode}:{mode:'login'|'reset'}){
+ const router=useRouter(),params=useSearchParams(),next=safeReturnPath(params.get('next')),{authenticate,status,user}=useSessionState();
+ useEffect(()=>{if(mode==='login'&&status==='authenticated'&&user)router.replace(user.profileComplete===false?'/panel/complete-profile?next='+encodeURIComponent(next):next);},[mode,status,user,router,next]);
+ const [phone,setPhone]=useState(""),[code,setCode]=useState(""),[password,setPassword]=useState(""),[confirm,setConfirm]=useState(""),[visible,setVisible]=useState(false),[remember,setRemember]=useState(true),[challenge,setChallenge]=useState<OtpChallenge|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(""),[done,setDone]=useState(false),[retryAt,setRetryAt]=useState(0),[tick,setTick]=useState(0);
+ const submitting=useRef(false),formRef=useRef<HTMLFormElement>(null),suggestedCodeRef=useRef('');const [smsCode,setSmsCode]=useState('');
+ const title=mode==='login'?'ورود / ثبت‌نام با کد تأیید':'فراموشی رمز عبور';
+ const purpose:OtpPurpose=mode==='login'?'REGISTER':'RESET_PASSWORD';
+ useEffect(()=>{if(!challenge||done)return;const timer=window.setInterval(()=>setTick(Date.now()),1000);return()=>window.clearInterval(timer);},[challenge,done]);
+ useEffect(()=>{if(mode!=='login'||!challenge||done||typeof window==='undefined'||!("OTPCredential" in window)||!navigator.credentials?.get)return;const controller=new AbortController();const credentials=navigator.credentials as unknown as {get:(options:unknown)=>Promise<{code?:string}|null>};void credentials.get({otp:{transport:['sms']},signal:controller.signal}).then(result=>{const value=latinDigits(result?.code||'').replace(/\D/g,'').slice(0,6);if(/^\d{6}$/.test(value))setSmsCode(value);}).catch(()=>{});return()=>controller.abort();},[mode,challenge,done]);
+ const seconds=Math.max(0,Math.ceil((retryAt-tick)/1000));
+ async function send(){if(submitting.current)return;setSmsCode('');const normalized=normalizePhone(phone);if(!/^09\d{9}$/.test(normalized)){setError('شماره همراه معتبر وارد کنید.');return;}submitting.current=true;setBusy(true);setError('');try{const result=await requestOtp(normalized,purpose);setPhone(normalized);setChallenge(result);setCode('');const now=Date.now();setTick(now);setRetryAt(now+result.retryAfterSeconds*1000);}catch(e){setError(errorMessage(e));}finally{submitting.current=false;setBusy(false);}}
+ function acceptSmsCode(){if(!smsCode||submitting.current)return;setCode(smsCode);suggestedCodeRef.current=smsCode;setSmsCode('');window.setTimeout(()=>formRef.current?.requestSubmit(),0);}
+ async function submit(event:FormEvent){event.preventDefault();if(!challenge){await send();return;}if(submitting.current)return;const submittedCode=latinDigits(suggestedCodeRef.current||code);suggestedCodeRef.current='';if(mode==='reset'&&password!==confirm){setError('رمز عبور و تکرار آن یکسان نیستند.');return;}submitting.current=true;setBusy(true);setError('');try{if(mode==='reset'){await resetPassword(challenge.challengeId,submittedCode,password);clearSession();window.dispatchEvent(new Event('khodrochare:unauthorized'));setPassword('');setConfirm('');setCode('');setDone(true);}else{const session=await verifyOtp(challenge.challengeId,submittedCode,remember);saveSession(session,remember);authenticate(session.user);router.replace(session.user.profileComplete===false?'/panel/complete-profile?next='+encodeURIComponent(next):next);}}catch(e){setError(errorMessage(e));}finally{submitting.current=false;setBusy(false);}}
+ return <main className="auth-page" dir="rtl"><div className="auth-layout"><section className="auth-form-panel" aria-labelledby="otp-heading"><div className="auth-mobile-brand"><BrandLogo/></div><div className="auth-heading"><span className="auth-kicker auth-kicker--light">ورود امن به خودرو چاره</span><h1 id="otp-heading">{title}</h1><p>{done?'رمز عبور جدید ذخیره شد. برای ورود، کد تأیید دریافت کنید.':challenge?`کد پیامک‌شده به ${phone} را وارد کنید.`:mode==='login'?'شماره همراهت را وارد کن؛ پس از تأیید کد وارد حسابت می‌شوی یا ثبت‌نام را تکمیل می‌کنی.':'شماره همراه حساب خود را وارد کنید.'}</p></div>
+ {done?<><p className="form-notice" role="status">رمز عبور با موفقیت تغییر کرد.</p><Link className="primary-button auth-submit" href="/panel">ورود با کد تأیید</Link></>:<form ref={formRef} className="auth-form" onSubmit={submit} noValidate>
+  {!challenge?<Field label="شماره تماس" name="otp-phone" type="tel" value={phone} onChange={setPhone} placeholder="۰۹۱۲۳۴۵۶۷۸۹" autoComplete="tel" inputMode="tel" minLength={10} maxLength={16} ltr/>:<><div className="otp-phone-summary"><span dir="ltr">{phone}</span><button className="auth-inline-link" type="button" disabled={busy} onClick={()=>{setChallenge(null);setCode('');setError('');}}>ویرایش شماره</button></div><Field label="کد تأیید" name="otp-code" value={code} onChange={v=>setCode(latinDigits(v).replace(/\D/g,'').slice(0,6))} placeholder="کد ۶ رقمی" inputMode="numeric" autoComplete="one-time-code" minLength={6} maxLength={6} pattern="[0-9]{6}" autoFocus ltr/>
+  {mode==='reset'&&<><Field label="رمز عبور جدید" name="reset-password" type="password" value={password} onChange={setPassword} placeholder="حداقل ۸ کاراکتر" autoComplete="new-password" minLength={8} maxLength={128} showToggle visible={visible} onToggle={()=>setVisible(v=>!v)}/><Field label="تکرار رمز عبور جدید" name="confirm-password" type="password" value={confirm} onChange={setConfirm} placeholder="رمز جدید را دوباره وارد کنید" autoComplete="new-password" minLength={8} maxLength={128} showToggle visible={visible} onToggle={()=>setVisible(v=>!v)}/></>}
+  {smsCode&&<button type="button" className="auth-inline-link" onClick={acceptSmsCode}>استفاده از کد پیامک</button>}<p className="otp-help">کد تأیید ۵ دقیقه اعتبار دارد. آن را در اختیار دیگران نگذارید.</p><button className="auth-inline-link otp-resend" type="button" disabled={busy||seconds>0} onClick={()=>void send()}>ارسال دوباره کد{seconds>0?` (${seconds.toLocaleString('fa-IR')} ثانیه)`:''}</button></>}
+  {mode==='login'&&<label className="check-label"><input type="checkbox" checked={remember} onChange={e=>setRemember(e.target.checked)}/><span>مرا به خاطر بسپار</span></label>}<button className="primary-button auth-submit" type="submit" disabled={busy} aria-busy={busy}>{busy?'در حال بررسی…':!challenge?'دریافت کد تأیید':mode==='reset'?'تغییر رمز عبور':'تأیید و ورود'}<Icon name="arrow-left" size={18}/></button></form>}{error&&<AuthErrorAlert message={error} onClose={()=>setError("")}/>}
+ {mode==='reset'&&<p className="auth-switch"><Link href="/panel">بازگشت به ورود با کد تأیید</Link></p>}</section><AuthVisual/></div></main>;
+}
+export function OtpLoginScreen(){return <OtpScreen mode="login"/>;}
+export function ForgotPasswordScreen(){return <OtpScreen mode="reset"/>;}
+
+export function CompleteProfileScreen(){
+ const router=useRouter(),params=useSearchParams(),{user,authenticate}=useSessionState(),next=safeReturnPath(params.get('next'));
+ const [name,setName]=useState(user?.nationalId?user.fullName:''),[nationalId,setNationalId]=useState(user?.nationalId||''),[password,setPassword]=useState(''),[visible,setVisible]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState('');
+ const needsPassword=user?.hasPassword===false;
+ async function submit(event:FormEvent){event.preventDefault();if(busy)return;setError('');const normalized=latinDigits(nationalId);if(!validNationalId(normalized)){setError('کد ملی معتبر ۱۰ رقمی وارد کنید.');return;}setBusy(true);try{const updated=await completeProfile({fullName:name.trim(),nationalId:normalized,...(needsPassword?{password}:{})});updateSessionUser(updated);authenticate(updated);router.replace(next);}catch(e){setError(errorMessage(e));}finally{setBusy(false);}}
+ return <main className="auth-page" dir="rtl"><div className="auth-layout"><section className="auth-form-panel" aria-labelledby="complete-profile-heading"><div className="auth-mobile-brand"><BrandLogo/></div><div className="auth-heading"><span className="auth-kicker auth-kicker--light">تکمیل مشخصات حساب</span><h1 id="complete-profile-heading">یک قدم تا استفاده از خدمات</h1><p>شماره همراه شما تأیید شده است. برای استفاده از این بخش، مشخصات هویتی حساب را تکمیل کنید.</p></div><div className="otp-phone-summary"><span>شماره تأییدشده</span><strong dir="ltr">{user?.phone}</strong></div><form className="auth-form" onSubmit={submit} noValidate><Field label="نام و نام خانوادگی" name="complete-name" value={name} onChange={setName} placeholder="نام و نام خانوادگی" autoComplete="name" minLength={3} maxLength={150}/><Field label="کد ملی" name="complete-national-id" value={nationalId} onChange={v=>setNationalId(latinDigits(v).replace(/\D/g,'').slice(0,10))} placeholder="۱۰ رقم کد ملی" inputMode="numeric" minLength={10} maxLength={10} ltr/>{needsPassword&&<Field label="رمز عبور" name="complete-password" type="password" value={password} onChange={setPassword} placeholder="حداقل ۸ کاراکتر" autoComplete="new-password" minLength={8} maxLength={128} showToggle visible={visible} onToggle={()=>setVisible(v=>!v)}/>}{error&&<AuthErrorAlert message={error} onClose={()=>setError("")}/>}<button className="primary-button auth-submit" type="submit" disabled={busy} aria-busy={busy}>{busy?'در حال ذخیره…':'تکمیل مشخصات و ادامه'}<Icon name="arrow-left" size={18}/></button></form><p className="auth-switch"><Link href="/panel/home">فعلاً بازگشت به صفحه اصلی</Link></p></section><AuthVisual/></div></main>;
+}

@@ -5,7 +5,7 @@ import Link from "next/link";
 import {usePathname} from "next/navigation";
 
 export const mobileDestinations=[
- {href:"/app",label:"سوپر اپلیکیشن خودرو چاره",image:"imports"},
+ {href:"/panel",label:"سوپر اپلیکیشن خودرو چاره",image:"imports"},
  {href:"/safir",label:"عضویت سفیران",image:"partners"},
 ] as const;
 export function MobileBottomNav(){

@@ -1,0 +1,6 @@
+/* Native scrolling and click handling: no gesture interception or click delay. */
+.customer-portal :where(button,a[href],[role="button"]){touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:opacity 120ms ease-out}
+.customer-portal :where(button,a[href],[role="button"]):not(:disabled):not([aria-disabled="true"]):active{opacity:.82}
+.customer-portal{scroll-padding-bottom:110px}
+.customer-portal :where(input,textarea,select){scroll-margin-block:100px 120px}
+@media(prefers-reduced-motion:reduce){.customer-portal :where(button,a[href],[role="button"]){transition:none}}

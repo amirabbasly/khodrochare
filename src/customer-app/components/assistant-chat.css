@@ -1,0 +1,12 @@
+.customer-portal .assistant-chat-window{display:flex;flex-direction:column;height:500px;max-height:min(560px,calc(100dvh - 140px));isolation:isolate}
+.customer-portal .assistant-chat-window .chat-messages{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.customer-portal .assistant-chat-window .chat-bubble{white-space:pre-wrap;overflow-wrap:anywhere}
+.customer-portal .assistant-chat-window .chat-header,.customer-portal .assistant-chat-window .chat-input-row,.customer-portal .assistant-footer{flex-shrink:0}
+.customer-portal .assistant-chat-window .chat-header small{font-size:10px}
+.customer-portal .assistant-thinking{font-size:12px;color:#d0dff4;padding:8px}
+.customer-portal .assistant-error{padding:10px 16px;background:#10233b;color:#ffb782;font-size:12px;max-height:130px;overflow:auto}
+.customer-portal .assistant-error p{margin:0;line-height:1.9}.customer-portal .assistant-error button{min-height:44px;background:#10233b;border:1px solid #334b69;border-radius:10px;padding:6px 16px;color:#ffb782;margin-top:6px;cursor:pointer}
+.customer-portal .assistant-footer{padding:10px 14px;border-top:1px solid #334b69;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#10233b;font-size:10px;color:#d0dff4}
+.customer-portal .assistant-footer a{color:#8ddbc0;text-decoration:none}.customer-portal .assistant-footer b{display:inline-block;font-size:11px}
+.customer-portal .assistant-chat-window button:disabled{opacity:.55;cursor:wait}.customer-portal .assistant-chat-window :focus-visible{outline:3px solid #ed6a20;outline-offset:2px}
+@media(max-width:600px){.customer-portal .assistant-chat-window{max-height:calc(100dvh - 140px)}.customer-portal .assistant-footer{font-size:9px}}

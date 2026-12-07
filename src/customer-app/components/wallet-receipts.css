@@ -1,0 +1,4 @@
+﻿.customer-portal .wallet-receipts .wallet-transfer-image{display:block;width:100%;max-width:540px;height:auto;margin:16px auto;border-radius:18px}
+.customer-portal .wallet-card-number{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px;border:1px solid #334b69;border-radius:12px;background:#10233b}
+.customer-portal .wallet-card-number strong{font-size:clamp(16px,4.5vw,23px);font-variant-numeric:tabular-nums;color:#8ddbc0;user-select:all;letter-spacing:1px}
+.customer-portal .wallet-card-number button{min-height:44px}.customer-portal .wallet-receipts p{line-height:1.9;overflow-wrap:anywhere}.customer-portal .wallet-receipts input[type=file]{width:100%;max-width:100%;font:inherit}

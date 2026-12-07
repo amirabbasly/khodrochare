@@ -1,0 +1,12 @@
+.customer-portal .search-field-group { position: relative; min-width: 0; margin-bottom: 14px; }
+.customer-portal .search-field-group .form-field { margin-bottom: 0; }
+.customer-portal .search-field-group > small { display: block; padding: 8px 4px; color: #d0dff4; }
+.customer-portal .address-results { list-style: none; padding: 4px; margin: 7px 0 0; max-height: 240px; overflow-y: auto; border: 1px solid #334b69; border-radius: 12px; background: #10233b; box-shadow: 0 8px 24px #112a3810; }
+.customer-portal .address-results button { width: 100%; min-height: 46px; padding: 10px 12px; border: 0; border-radius: 8px; background: transparent; text-align: right; color: #8ddbc0; font: inherit; font-size: 13px; line-height: 1.8; cursor: pointer; }
+.customer-portal .address-results [aria-selected="true"] button, .customer-portal .address-results button:hover { background: #10233b; }
+.customer-portal .address-results button:focus-visible { outline: 2px solid #e77a29; }
+.customer-portal .payment-breakdown { display: grid; gap: 8px; padding: 14px; border-radius: 12px; background: #10233b; font-size: 13px; line-height: 1.8; }
+.customer-portal .payment-breakdown span { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.customer-portal .bank-card-number { display: block; direction: ltr; margin: 14px 0; padding: 14px 10px; border: 1px solid #334b69; border-radius: 12px; text-align: center; font-size: 23px; letter-spacing: 2px; color: #8ddbc0; }
+.customer-portal .parts-quote-panel { margin-block: 16px; padding: 16px; border: 1px solid #334b69; border-radius: 14px; }
+.customer-portal .parts-quote-panel p { font-size: 13px; line-height: 1.9; }

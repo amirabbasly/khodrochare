@@ -1,0 +1,14 @@
+.customer-portal .location-permission { width: min(430px, calc(100vw - 32px)); margin: auto; padding: 30px 26px 24px; border: 1px solid #334b69; border-radius: 24px; background: #10233b; color: #8ddbc0; text-align: center; font-family: inherit; box-shadow: 0 24px 80px #112a3833; max-height: calc(100dvh - 40px); overflow-y: auto; }
+.customer-portal .location-permission::backdrop { background: #102b39a6; backdrop-filter: blur(6px); }
+.customer-portal .location-permission-icon { display: grid; place-items: center; width: 70px; height: 70px; margin: 0 auto 18px; border-radius: 22px; background: #10233b; color: #ffb782; }
+.customer-portal .location-permission-kicker { color: #d0dff4; font-size: 12px; }
+.customer-portal .location-permission h2 { margin: 9px 0 12px; font-size: 22px; font-weight: 800; }
+.customer-portal .location-permission p { margin: 0 0 22px; line-height: 1.95; font-size: 14px; color: #d0dff4; }
+.customer-portal .location-permission .primary-button { display: flex; justify-content: center; width: 100%; min-height: 48px; gap: 8px; }
+.customer-portal .location-permission-later { display: block; width: 100%; min-height: 46px; margin-top: 8px; border: 0; background: transparent; color: #d0dff4; font: inherit; font-size: 13px; cursor: pointer; }
+.customer-portal .location-permission small { display: block; margin-top: 10px; line-height: 1.8; font-size: 11px; color: #d0dff4; }
+.customer-portal .location-permission p.location-permission-error { padding: 10px; border-radius: 10px; background: #10233b; color: #ffb782; font-size: 12px; }
+.customer-portal .location-permission button:focus-visible { outline: 3px solid #e77a29; outline-offset: 3px; }
+
+.customer-portal .unfinished-details{padding:14px;background:#10233b;border:1px solid #334b69;border-radius:16px;margin:16px 0;text-align:right}.customer-portal .unfinished-details p{margin:6px 0;overflow-wrap:anywhere}.customer-portal .unfinished-resolution{text-align:right;margin:16px 0}.customer-portal .unfinished-resolution fieldset{border:1px solid #334b69;border-radius:14px;padding:12px}.customer-portal .unfinished-resolution fieldset label{display:flex;align-items:center;gap:10px;min-height:48px}.customer-portal .unfinished-resolution textarea{width:100%;min-height:88px;border:1px solid #334b69;border-radius:12px;padding:12px;font:inherit}.customer-portal .unfinished-resolution>.form-field{margin:14px 0}
+.customer-portal .reservation-decision .reservation-cancel-support{display:block;width:100%;min-height:48px;margin-top:12px;padding:12px 16px;border:1px solid #efb086;border-radius:14px;background:#10233b;color:#ffb782;font:inherit;font-weight:700;cursor:pointer}.customer-portal .reservation-decision button:disabled{opacity:.65;cursor:wait}

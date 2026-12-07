@@ -1,5 +1,9 @@
 import type { NextConfig } from "next";
 
+const customerApiOrigin = new URL(process.env.NEXT_PUBLIC_CUSTOMER_API_BASE_URL || "https://api.khodrochare.ir/api/v1").origin;
+const customerSocketOrigin = new URL(process.env.NEXT_PUBLIC_CUSTOMER_SOCKET_URL || customerApiOrigin).origin;
+const customerConnections = [...new Set([customerApiOrigin, customerSocketOrigin, customerSocketOrigin.replace(/^http/, "ws")])].join(" ");
+
 const nextConfig: NextConfig = {
   reactCompiler: true,
   allowedDevOrigins: ["*.e2b.app"],
@@ -26,8 +30,16 @@ const nextConfig: NextConfig = {
           { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
           {
             key: "Content-Security-Policy",
-            value: "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://cloudflareinsights.com; worker-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests",
+            value: `default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://cloudflareinsights.com ${customerConnections}; worker-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests`,
           },
+        ],
+      },
+      {
+        source: "/panel/:path*",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          { key: "Cache-Control", value: "private, no-store" },
+          { key: "Referrer-Policy", value: "no-referrer" },
         ],
       },
       {

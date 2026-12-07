@@ -121,7 +121,11 @@ async function audit(origin: string) {
   const destinations = new Set([...pages.values()].flatMap((page) => page.links));
   await pool([...destinations].filter((path) => !pages.has(path)), async (path) => {
     try { const response = await request(encodeURI(path)); assertions(response.status === 200, `linked destination ${path}: HTTP ${response.status}`);
-      assertions(!response.headers.get("content-type")?.includes("text/html"), `unlisted HTML page linked: ${path}`); await response.body?.cancel();
+      if (path === "/panel" || path.startsWith("/panel/")) {
+        assertions(response.headers.get("x-robots-tag")?.includes("noindex"), `private portal linked without noindex: ${path}`);
+        assertions(response.headers.get("cache-control")?.includes("no-store"), `private portal linked without no-store: ${path}`);
+      } else assertions(!response.headers.get("content-type")?.includes("text/html"), `unlisted HTML page linked: ${path}`);
+      await response.body?.cancel();
     } catch (error) { failures.push(`linked destination ${path}: ${(error as Error).message}`); }
   });
   for (const anchor of anchors) assertions(pages.get(anchor.target)?.ids.has(anchor.hash), `${anchor.source}: missing anchor ${anchor.target}#${anchor.hash}`);

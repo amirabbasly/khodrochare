@@ -16,6 +16,6 @@ test("mobile dock has two destinations with custom image assets, active state an
  assert.ok(!dock.includes('href:"/friday-market"') && !dock.includes('href:"/car-market"'));
  for(const name of ["imports","partners"])assert.ok(existsSync(`public/images/navigation/${name}.webp`));
  assert.ok(dock.includes("aria-current=")&&dock.includes("prefetch={false}"));assert.ok(!dock.includes("<Icon")&&!dock.includes("<svg"));
- assert.ok(readFileSync("src/app/layout.tsx","utf8").includes("<MobileBottomNav />"));
+ assert.ok(readFileSync("src/components/site/site-runtime.tsx","utf8").includes("<MobileBottomNav />"));
  const css=readFileSync("src/app/globals.css","utf8");assert.ok(css.includes("env(safe-area-inset-bottom,0px)")&&css.includes(".floating-support { bottom:calc(100px"));
 });
