@@ -1,4 +1,5 @@
 "use client";
+import { menuServices } from "@/content/service-menu";
 import {useCallback,useEffect} from 'react';
 import {useRouter} from 'next/navigation';
 import {useSessionState} from './session';
@@ -12,7 +13,7 @@ export function resetPassword(challengeId:string,code:string,password:string){re
 export function completeProfile(input:{fullName:string;nationalId:string;password?:string}){return api<User>('/me/complete-profile',{method:'POST',body:input});}
 
 export function safeReturnPath(value:string|null|undefined){
- try{const base='https://app.invalid',url=new URL(value||'/panel/home',base);return url.origin===base&&(['/panel/home','/panel/hall/chat','/panel/hall/showrooms/mine','/panel/hall/showrooms/join','/panel/imports/cars','/panel/imports/parts'].includes(url.pathname))?url.pathname+url.search:'/panel/home';}catch{return '/panel/home';}
+ try{const base='https://app.invalid',url=new URL(value||'/panel/home',base);return url.origin===base&&(['/panel/home','/panel/hall/chat','/panel/hall/showrooms','/panel/hall/showrooms/mine','/panel/hall/showrooms/join','/panel/imports/cars','/panel/imports/parts'].includes(url.pathname)||menuServices.some(service=>!service.destination&&url.pathname===`/panel/service/${service.id}`))?url.pathname+url.search:'/panel/home';}catch{return '/panel/home';}
 }
 export function useCustomerProfileGate(){
  const {user}=useSessionState(),router=useRouter();

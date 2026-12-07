@@ -1,11 +1,7 @@
 import { test, expect } from "@playwright/test";
 
-test("header exposes the four requested secondary destinations", async ({ page, isMobile }) => {
-  await page.goto("/");
-  if (isMobile) await page.getByRole("button", { name: "باز کردن منوی اصلی" }).click();
-  const scope = isMobile ? page.locator("#mobile-navigation > div").last() : page.locator(".app-navigation");
-  await expect(scope.locator("a")).toHaveText(isMobile ? ["سوپر اپلیکیشن خودرو چاره", "ثبت نام سفیران خودرو چاره", "درباره ما", "تیم ما"] : ["سوپر اپلیکیشن خودرو چاره", "ثبت نام سفیران خودرو چاره", "طرح نمایندگان خودرو چاره", "واردات خودرو", "درباره ما", "تیم ما"]);
-  for (const [i, href] of (isMobile ? ["/app", "/safir", "/about", "/team"] : ["/app", "/safir", "/partners", "/imports", "/about", "/team"]).entries()) await expect(scope.locator("a").nth(i)).toHaveAttribute("href", href);
+test("important application and company destinations appear in the upper navigation",async({page})=>{
+ await page.goto("/");const nav=page.locator(".important-pages-bar");for(const href of ["/app","/safir","/about","/team"])await expect(nav.locator(`a[href="${href}"]`)).toBeVisible();
 });
 
 test("welcome reappears after refresh even with a previous session marker", async ({ page }) => {

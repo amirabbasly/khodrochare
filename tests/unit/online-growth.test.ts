@@ -16,9 +16,9 @@ test("online FAQs answer real intake questions without duplicate entries", () =>
   assert.ok(onlineRequestFaqs.some(f => f.answer.includes("هزینه و زمان تقریبی")));
 });
 test("header exposes both official app destinations and accessible feature links", async () => {
-  const header = await readFile("src/components/home/site-header.tsx", "utf8");
-  assert.equal((header.match(/href="\/safir"/g) ?? []).length, 2);
-  assert.equal((header.match(/href="\/app"/g) ?? []).length, 2);
+  const header = await readFile("src/components/home/service-mega-menu.tsx", "utf8");
+  assert.ok((await readFile("src/content/service-menu.ts", "utf8")).includes('href:"/safir"'));
+  assert.ok(header.includes('href="/app"'));
   assert.ok(!header.includes("<AssistanceMegaMenu"));
   const navigation = await readFile("src/components/home/home-content.ts", "utf8");
   assert.ok(navigation.includes("جمعه بازار لوازم یدکی") && navigation.includes("تالار خرید و فروش خودرو"));

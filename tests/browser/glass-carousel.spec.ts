@@ -17,7 +17,7 @@ test("mobile review centres a larger card with both neighbours clipped and new a
 test("glass dock and desktop header are rounded, keep destinations and safe clearances",async({page,isMobile})=>{
  await page.goto("/");await expect(page.locator(".home-landing")).toBeVisible();
  if(isMobile){const nav=page.locator(".mobile-bottom-nav");await expect(nav).toHaveCSS("border-radius","25px");await expect(nav).toHaveCSS("backdrop-filter",/blur\(22px\)/);const r=(await nav.boundingBox())!;expect(r.x).toBeGreaterThan(0);expect(r.x+r.width).toBeLessThan(360);const support=(await page.locator(".floating-support").boundingBox())!;expect(support.y+support.height).toBeLessThan(r.y);await page.screenshot({path:"coverage/browser/glass-bottom-nav.png"});}
- else{const header=page.locator(".desktop-header-shell");await expect(header).toHaveCSS("border-radius","30px");await expect(header).toHaveCSS("backdrop-filter",/blur\(22px\)/);await expect(page.getByRole("navigation",{name:"منوی اصلی",exact:true}).getByRole("link",{name:"تالار خرید و فروش خودرو",exact:true})).toBeVisible();await page.locator(".site-header").screenshot({path:"coverage/browser/glass-header.png"});}
+ else{const header=page.locator(".service-mega-header");await expect(header.locator(".important-pages-bar")).toBeVisible();await expect(header.locator(".mega-services-trigger")).toHaveAttribute("aria-expanded","false");await page.locator(".site-header").screenshot({path:"coverage/browser/glass-header.png"});}
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
 test("magazine retains readable cards, page controls and recent-only loading",async({page,isMobile})=>{

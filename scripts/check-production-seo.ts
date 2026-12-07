@@ -124,7 +124,7 @@ async function audit(origin: string) {
       if (path === "/panel" || path.startsWith("/panel/")) {
         assertions(response.headers.get("x-robots-tag")?.includes("noindex"), `private portal linked without noindex: ${path}`);
         assertions(response.headers.get("cache-control")?.includes("no-store"), `private portal linked without no-store: ${path}`);
-      } else assertions(!response.headers.get("content-type")?.includes("text/html"), `unlisted HTML page linked: ${path}`);
+      } else if (path === "/services/catalog") { assertions(response.headers.get("x-robots-tag")?.includes("noindex"), "public service browser must stay noindex"); } else assertions(!response.headers.get("content-type")?.includes("text/html"), `unlisted HTML page linked: ${path}`);
       await response.body?.cancel();
     } catch (error) { failures.push(`linked destination ${path}: ${(error as Error).message}`); }
   });

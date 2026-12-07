@@ -10,10 +10,10 @@ test("diagnostic device displays supplied prices, app entry, and compatibility q
 });
 
 test("navigation uses animated persistent panels and SVG chevrons", () => {
-  const header = readFileSync("src/components/home/site-header.tsx", "utf8");
-  assert.ok(header.includes("function MenuChevron()"));
-  assert.ok(header.includes('data-open={desktopExpanded === item.label}'));
-  assert.ok(header.includes('data-open={expanded === item.label}'));
-  assert.ok(header.includes('inert={expanded !== item.label}'));
+  const header = readFileSync("src/components/home/service-mega-menu.tsx", "utf8");
+  assert.ok(header.includes('aria-expanded={open}'));
+  assert.ok(header.includes('role="tablist"'));
+  assert.ok(header.includes('aria-selected={category===item.id}'));
+  assert.ok(header.includes('inert={!open}'));
   assert.ok(!header.includes("⌄"));
 });

@@ -15,11 +15,10 @@ test("home statistics match the latest owner figures and hero note is removed", 
   }
 });
 
-test("about and team have orange secondary navigation entries on desktop and mobile", () => {
-  const header = readFileSync("src/components/home/site-header.tsx", "utf8");
-  for (const route of ["about", "team"]) {
-    const links = header.split("\n").filter(line => line.includes(`href="/${route}"`));
-    assert.equal(links.length, 2);
-    for (const link of links) assert.ok(link.includes("bg-brand-orange"));
-  }
+test("about and team remain available in the upper important-pages navigation", () => {
+  const header = readFileSync("src/components/home/service-mega-menu.tsx", "utf8");
+  const pages = readFileSync("src/content/service-menu.ts", "utf8");
+  for (const route of ["about", "team"]) assert.ok(pages.includes(`href:"/${route}"`));
+  assert.ok(header.includes('aria-label="\u0635\u0641\u062d\u0627\u062a \u0645\u0647\u0645"'));
+
 });

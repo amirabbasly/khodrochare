@@ -9,7 +9,7 @@ import { PendingFeatureProvider } from "./components/PendingFeature";
 function AccountGate({ children }: { children: ReactNode }) {
   const { status, error, retry } = useSessionState();
   const path = usePathname(), query = useSearchParams(), router = useRouter();
-  const protectedRoute = path === "/panel/home" || path === "/panel/complete-profile" || path === "/panel/hall/chat" || path === "/panel/hall/showrooms/mine" || path === "/panel/hall/showrooms/join" || path.startsWith("/panel/imports/");
+  const protectedRoute = path.startsWith("/panel/service/") || path === "/panel/home" || path === "/panel/complete-profile" || path === "/panel/hall/chat" || path === "/panel/hall/showrooms/mine" || path === "/panel/hall/showrooms/join" || path.startsWith("/panel/imports/");
   const redirecting = protectedRoute && status === "anonymous";
   useEffect(() => {
     if (redirecting) router.replace("/panel?next=" + encodeURIComponent(safeReturnPath(path + (query.size ? "?" + query.toString() : ""))));

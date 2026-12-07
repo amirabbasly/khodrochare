@@ -42,6 +42,7 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "no-referrer" },
         ],
       },
+      { source: "/services/catalog", headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }] },
       {
         source: "/downloads/:path*",
         headers: [

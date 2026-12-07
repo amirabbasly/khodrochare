@@ -34,16 +34,10 @@ test("calculator supports Persian rates and resets stale results on edits", asyn
   await page.locator("#quote-base").fill("-1"); await expect(page.getByTestId("quote-total")).toHaveCount(0);
   await page.locator("#calculator button[type='submit']").click(); await expect(page.locator("#calculator [role='status']")).toContainText("عدد مثبت یا صفر");
 });
-test("responsive navigation reaches brands and mobile menu supports Escape", async ({ page }, info) => {
-  await page.goto("/");
-  if (info.project.name === "mobile") {
-    const menu = page.getByRole("button", { name: "باز کردن منوی اصلی" });
-    await menu.click(); await expect(menu).toHaveAttribute("aria-expanded", "true");
-    await page.keyboard.press("Escape"); await expect(menu).toHaveAttribute("aria-expanded", "false");
-    await menu.click(); await page.locator("#mobile-navigation").getByRole("link", { name: "برندها", exact: true }).click();
-  } else await page.locator("header nav[aria-label='منوی اصلی']").getByRole("link", { name: "برندها", exact: true }).click();
-  await expect(page).toHaveURL(/\/brands$/); await expect(page.locator("h1")).toContainText("برندهای ایرانی و خارجی");
+test("responsive service navigation reaches a public trade guide and supports Escape",async({page})=>{
+ await page.goto("/");const trigger=page.locator(".mega-services-trigger");await trigger.click();await expect(trigger).toHaveAttribute("aria-expanded","true");await page.keyboard.press("Escape");await expect(trigger).toHaveAttribute("aria-expanded","false");await trigger.click();await page.locator("#service-tab-trade").click();await page.locator('.mega-service-title[href="/car-market"]').first().click();await expect(page).toHaveURL(/\/car-market$/);await expect(page.locator("h1")).toHaveCount(1);
 });
+
 test("main heading remains when the carousel advances", async ({ page }) => {
   await page.goto("/"); const heading = await page.locator("h1").textContent();
   await expect.poll(() => page.locator("#top").textContent(), { timeout: 15000 }).toContain("شست‌وشوی حرفه‌ای");

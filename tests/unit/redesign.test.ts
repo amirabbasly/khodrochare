@@ -6,7 +6,7 @@ test("theme is dark on the server and does not restore old light preferences", a
   const layout = await readFile("src/app/layout.tsx", "utf8");
   assert.ok(layout.includes('data-theme="dark"'));
   assert.ok(!layout.includes("localStorage.getItem('khodrochare:theme')"));
-  const header = await readFile("src/components/home/site-header.tsx", "utf8");
+  const header = await readFile("src/components/home/service-mega-menu.tsx", "utf8");
   assert.ok(!header.includes("ThemeToggle"));
 });
 test("route skeleton is accessible and never delays server content artificially", async () => {

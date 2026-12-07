@@ -706,7 +706,7 @@ export default function Dashboard({hallRoute}:{hallRoute?:HallRoute}={}) {
   const [view, setView] = useState<View>(hallRoute?"hall":"home");
   useEffect(() => {
     const params = new URLSearchParams(window.location.search), target = params.get("view");
-    if (!["hall","support","reminder","market","wallet","profile","mycars","service","history","addresses","diagnostic","fines","license","inquiries","assistant"].includes(target || "")) return;
+    if (!["hall","support","reminder","market","wallet","profile","mycars","service","history","addresses","diagnostic","fines","license","inquiries","assistant","notifications"].includes(target || "")) return;
     if (target!=='profile'&&target!=='diagnostic'&&!ensureProfile('/panel/home'+window.location.search)) return;
     const timer = window.setTimeout(() => {
       if(target==='assistant'){setChatOpen(true);setView('home');return;}

@@ -4,7 +4,7 @@ import {load} from "cheerio";
 test("account entry is the leftmost mobile dock item and leads to local login",async({page,isMobile})=>{
   await page.route("https://api.khodrochare.ir/**",route=>route.fulfill({status:401,contentType:"application/json",body:JSON.stringify({error:"Unauthorized"})}));
   await page.goto("/");
-  if(!isMobile){await expect(page.locator('.app-navigation .header-account-entry')).toBeVisible();return;}
+  if(!isMobile){await expect(page.locator('.mega-account-actions .mega-login')).toBeVisible();return;}
   const dock=page.getByRole("navigation",{name:"ناوبری پایین موبایل"});
   await expect(dock.getByRole("link")).toHaveCount(3);
   for(const width of [360,320]){
@@ -19,15 +19,10 @@ test("account entry is the leftmost mobile dock item and leads to local login",a
   await expect(page).toHaveURL(/\/panel\?next=/);
   await expect(page.locator(".customer-portal")).toBeVisible();
 });
-test("menu actions open their matching web journey while guide links remain reachable",async({page,isMobile})=>{
-  await page.goto("/");
-  if(isMobile)await page.getByRole("button",{name:"باز کردن منوی اصلی"}).click();
-  const nav=page.getByRole("navigation",{name:isMobile?"منوی موبایل":"منوی اصلی",exact:true});
-  await nav.getByRole("button",{name:"واردات خودرو",exact:true}).click();
-  const action=nav.getByRole("link",{name:"درخواست واردات قطعات خاص",exact:true});
-  expect(new URL((await action.getAttribute("href"))!,"https://khodrochare.ir").searchParams.get("next")).toBe("/panel/imports/parts");
-  await expect(nav.locator('a[href="/imports"]').first()).toBeVisible();
+test("parts actions preserve the selected import journey and public guide",async({page})=>{
+ await page.goto("/");await page.locator(".mega-services-trigger").click();await page.locator("#service-tab-parts").click();const link=page.locator('#service-panel-parts .mega-service-item').filter({has:page.locator('.mega-service-title[href="/imports"]')}).locator('.mega-service-use');expect(new URL((await link.getAttribute("href"))!,"https://khodrochare.ir").searchParams.get("next")).toBe("/panel/imports/parts");await expect(link).toBeVisible();
 });
+
 test("public HTML exposes contextual service links and keeps canonical independent of login",async({request})=>{
   const path="/services/mobile-carwash",response=await request.get(path),$=load(await response.text());
   const destination=new URL($(".web-service-action").attr("href")!,"https://khodrochare.ir");
