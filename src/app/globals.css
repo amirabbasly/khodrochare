@@ -1357,3 +1357,82 @@ html[data-theme="dark"] footer .footer-certificate-card { background-color: #fff
 .diagnostic-device-actions a { display:inline-flex; align-items:center; min-height:46px; padding:10px 18px; border:1px solid #ff7a0080; border-radius:12px; color:#ffb16e; font-size:12px; font-weight:800; }
 @media(min-width:1024px) { .diagnostic-device { grid-template-columns:1fr 1fr; gap:40px; } .diagnostic-device-image { position:sticky; top:20px; } }
 @media(prefers-reduced-motion:reduce) { .menu-chevron,.desktop-menu-children,.mobile-menu-accordion { transition:none; } }
+
+/* Dark soft UI: shared material and directional light across public-page boxes. */
+html[data-theme="dark"] {
+  --neu-face: #0e1f37;
+  --neu-face-light: #132943;
+  --neu-edge: rgb(155 188 227 / .13);
+  --neu-raised: 9px 9px 20px rgb(0 5 14 / .65), -6px -6px 17px rgb(42 70 105 / .28), inset 1px 1px 0 rgb(181 207 239 / .08), inset -1px -1px 0 rgb(0 0 0 / .2);
+  --neu-inset: inset 4px 4px 9px rgb(0 5 14 / .6), inset -3px -3px 8px rgb(51 79 111 / .22);
+  --neu-pressed: inset 3px 3px 7px rgb(0 5 14 / .65), inset -2px -2px 6px rgb(64 93 128 / .24);
+}
+
+html[data-theme="dark"] :is(
+  .shadow-card, .home-glass, .landing-glass, .landing-glass-link,
+  .service-category-card, .request-journey-card, .coverage-region-card,
+  .feedback-card, .magazine-card, .magazine-slide-card, .brand-showcase-card,
+  .hero-dispatch-card, .about-card, .about-license-list > a,
+  .diagnostic-device-price, .welcome-modal-card
+):not(.footer-certificate-card) {
+  background: linear-gradient(145deg, var(--neu-face-light), var(--neu-face) 70%);
+  border-color: var(--neu-edge);
+  box-shadow: var(--neu-raised);
+}
+
+html[data-theme="dark"] :is(
+  .app-showcase-panel, .trust-showcase, .coverage-process, .magazine-shell,
+  .home-feedback, .brand-showcase, .assistance-comparison .comparison-scroll
+) {
+  background: linear-gradient(135deg, #10243e, #0a192e 75%);
+  border-color: var(--neu-edge);
+  box-shadow: var(--neu-raised);
+}
+
+/* Preserve genuine issuer artwork and manufacturer logos on their original backing. */
+html[data-theme="dark"] :is(.brand-logo-plinth, .footer-certificate-card) {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), 3px 4px 10px rgb(0 0 0 / .25);
+}
+
+html[data-theme="dark"] .landing-glass-answer {
+  background: linear-gradient(135deg, #30291f, var(--neu-face) 65%);
+  border-color: rgb(255 154 64 / .25);
+}
+html[data-theme="dark"] .feedback-card[data-active="true"] {
+  background: linear-gradient(145deg, #183356, var(--neu-face));
+  border-color: rgb(255 154 64 / .45);
+}
+
+html[data-theme="dark"] :is(input, textarea, select):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="submit"]):not([type="button"]) {
+  background-color: #0a192d;
+  border-color: rgb(155 188 227 / .2);
+  box-shadow: var(--neu-inset);
+}
+html[data-theme="dark"] :is(input, textarea, select):focus-visible {
+  outline: 2px solid #ffab62;
+  outline-offset: 3px;
+}
+
+html[data-theme="dark"] :is(a.brand-showcase-card, a.landing-glass-link, a.service-category-card, .coverage-region-card, .about-license-list > a) {
+  transition: border-color .2s ease, background-color .2s ease;
+}
+@media (hover: hover) {
+  html[data-theme="dark"] :is(a.brand-showcase-card, a.landing-glass-link, a.service-category-card, .coverage-region-card, .about-license-list > a):hover {
+    border-color: rgb(255 154 64 / .5);
+  }
+}
+html[data-theme="dark"] :is(a.brand-showcase-card, a.landing-glass-link, a.service-category-card, .about-license-list > a):active {
+  box-shadow: var(--neu-pressed);
+}
+html[data-theme="dark"] :is(.brand-showcase-card, .landing-glass-link, .service-category-card, .coverage-region-card, .about-license-list > a):focus-visible {
+  outline: 2px solid #ffab62;
+  outline-offset: 4px;
+}
+@media (max-width: 640px) {
+  html[data-theme="dark"] {
+    --neu-raised: 5px 6px 13px rgb(0 5 14 / .6), -3px -3px 10px rgb(42 70 105 / .25), inset 1px 1px 0 rgb(181 207 239 / .08);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="dark"] :is(a.brand-showcase-card, a.landing-glass-link, a.service-category-card, .coverage-region-card, .about-license-list > a) { transition: none; }
+}
