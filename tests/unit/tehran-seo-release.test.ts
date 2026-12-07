@@ -41,11 +41,12 @@ test("all five local regions and 17 editorial intents link to canonical existing
   assert.deepEqual(Object.keys(tehranArticleIntents).sort(), [...tehranArticleSlugs].sort());
   for (const [slug, intent] of Object.entries(tehranArticleIntents)) { assert.ok(paths.has(`/blog/${slug}`)); assert.ok(paths.has(intent.href)); }
 });
-test("urban highway intent is separate from Tehran–north and is discoverable in sitemap", () => {
+test("urban highway intent is separate from Tehran–north and is discoverable in sitemap", async () => {
+  const { searchOpportunityGuides, searchGrowthRelease } = await import("../../src/content/search-opportunity-guides");
   assert.ok(roadProfiles.some(r => r.slug === "tehran-highways")); assert.equal(tehranHighways.length, 6);
   const entry = sitemap().find(item => item.url === absoluteUrl("/roads/tehran-highways"));
   assert.equal(new Date(entry!.lastModified!).toISOString().slice(0, 10), tehranRevision.iso);
-  for (const entry of sitemap().filter(item => decodeURIComponent(new URL(item.url).pathname).startsWith("/تهران"))) assert.equal(new Date(entry.lastModified!).toISOString().slice(0, 10), tehranRevision.iso);
+  for (const entry of sitemap().filter(item => decodeURIComponent(new URL(item.url).pathname).startsWith("/تهران"))) assert.equal(new Date(entry.lastModified!).toISOString().slice(0, 10), searchOpportunityGuides[decodeURIComponent(new URL(entry.url).pathname)] ? searchGrowthRelease : tehranRevision.iso);
 });
 test("structured JSON cannot terminate its script and service channel is the real app", () => {
   const value = { name: "</script><script>alert(1)</script>" };

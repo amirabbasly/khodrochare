@@ -1,3 +1,4 @@
+import { inquiryServices, inquiryPath, inquiryRelease } from "@/content/inquiry-services";
 import { roadsideDecisionGuides } from "@/content/roadside-decision-guides";
 import { companyRelease, companyServices } from "@/content/company-services";
 import { articleModifiedAt, companyUpdatedPaths } from "@/content/content-revisions";
@@ -34,6 +35,7 @@ const staticPageUpdatedAt = new Date("2026-08-27T00:00:00.000Z");
 export default function sitemap(): MetadataRoute.Sitemap {
   const articleDates = new Map(blogPosts.map(post => [absoluteUrl(`/blog/${post.slug}`), new Date(articleModifiedAt(post))]));
   const pages: MetadataRoute.Sitemap = [
+    ...inquiryServices.map(service => ({ url: absoluteUrl(inquiryPath(service)), lastModified: new Date(inquiryRelease) })),
     { url: absoluteUrl("/image-rights"), lastModified: new Date(companyRelease.iso) },
     ...companyServices.map(service => ({ url: absoluteUrl(service.path), lastModified: new Date(companyRelease.iso), images: [absoluteUrl(service.image)] })),
     ...blogArchivePaths.map(path => ({ url: absoluteUrl(path), changeFrequency: "weekly" as const })),
@@ -41,7 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/team"), changeFrequency: "monthly", priority: 0.5 },
     { url: absoluteUrl("/safir"), lastModified: appContentUpdatedAt, changeFrequency: "monthly", priority: 0.7 },
     { url: absoluteUrl("/battery"), lastModified: appContentUpdatedAt, changeFrequency: "monthly", priority: 0.8 },
-    { url: absoluteUrl("/"), lastModified: siteUpdatedAt, changeFrequency: "daily", priority: 1, images: [absoluteUrl("/images/hero-roadside.webp")] },
+    { url: absoluteUrl("/"), lastModified: siteUpdatedAt, changeFrequency: "daily", priority: 1, images: [absoluteUrl("/images/company/roadside.webp")] },
     { url: absoluteUrl("/services"), lastModified: contentUpdatedAt, changeFrequency: "weekly", priority: 0.9 },
     { url: absoluteUrl("/coverage"), lastModified: siteUpdatedAt, changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/blog"), lastModified: contentUpdatedAt, changeFrequency: "weekly", priority: 0.8 },

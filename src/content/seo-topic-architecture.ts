@@ -50,6 +50,9 @@ export const guideRelatedPaths: Record<string, string[]> = {
  [invoice]: [destination, provider, company],
 };
 export const keywordOwnership = [
+ { keyword:"استعلام خلافی خودرو", path:"/vehicle-inquiries/traffic-fines", intent:"استعلام و پرداخت", secondary:["پرداخت خلافی خودرو","پیگیری پرداخت خلافی"], question:"استعلام و پرداخت خلافی را از کجا شروع کنم؟" },
+ { keyword:"پرداخت عوارض آزادراهی", path:"/vehicle-inquiries/freeway-tolls", intent:"استعلام و پرداخت عوارض", secondary:["استعلام عوارض آزادراهی","عوارض جاده ای خودرو"], question:"عوارض آزادراهی خودرو را چگونه پیگیری کنم؟" },
+ { keyword:"استعلام نمره منفی گواهینامه", path:"/vehicle-inquiries/license-points", intent:"استعلام وضعیت گواهینامه", secondary:["نمره منفی رانندگی"], question:"نمره منفی با خلافی خودرو چه تفاوتی دارد؟" },
  { keyword:"واردات خودرو و قطعات خاص", path:"/imports", intent:"تأمین و واردات", secondary:["قطعه وارداتی","سفارش قطعات خاص"], question:"برای بررسی امکان واردات چه مشخصاتی لازم است؟" },
  { keyword:"فروش تضمینی خودرو در ۲۴ ساعت", path:"/car-market", intent:"معامله خودرو", secondary:["خرید و فروش خودرو","کارشناسی خودرو"], question:"پذیرش و زمان شروع طرح فروش چگونه مشخص می‌شود؟" },
  { keyword:"استعلام خلافی و عوارض خودرو", path:"/vehicle-inquiries", intent:"استعلام و پرداخت", secondary:["نمره منفی گواهینامه","پرداخت عوارض جاده‌ای"], question:"از کدام بخش اپلیکیشن برای استعلام اقدام کنم؟" },

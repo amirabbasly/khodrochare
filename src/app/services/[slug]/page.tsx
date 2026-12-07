@@ -17,6 +17,7 @@ import { SeoBreadcrumbs } from "@/components/seo/seo-breadcrumbs";
 import { persianServiceRoutes } from "@/seo/internal-links";
 import { FlatbedDeepDive } from "@/components/seo/flatbed-deep-dive";
 import { serviceKnowledge } from "@/content/service-knowledge";
+import { SearchOpportunitySections } from "@/components/seo/search-opportunity-sections";
 import { ServiceKnowledgeSection } from "@/components/seo/service-knowledge";
 import { TestimonialsSection } from "@/components/site/trust-sections";
 
@@ -75,7 +76,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <section className="site-container mt-8 rounded-2xl bg-ink p-7 text-center text-white shadow-card" dir="rtl"><h2 className="text-2xl font-black">برای اعزام {service.shortTitle} آماده‌اید؟</h2><p className="mt-3 text-sm leading-8 text-slate-300">موقعیت، مدل خودرو و شرح کوتاه مشکل را ثبت کنید یا برای هماهنگی فوری تماس بگیرید.</p><div className="mt-5 flex flex-wrap justify-center gap-3"><Link href="/app" className="inline-flex min-h-12 items-center rounded-lg bg-brand-orange px-6 text-sm font-black">ثبت درخواست آنلاین</Link><a href="tel:02182801043" className="inline-flex min-h-12 items-center rounded-lg border border-white/30 px-6 text-sm font-black" dir="ltr">02182801043</a></div></section>
       <section className="site-container mt-8 rounded-2xl border border-red-200 bg-red-50 p-6"><div className="flex gap-4"><Icon name="shield" className="shrink-0 text-red-600"/><div><h2 className="font-black text-red-900">اول ایمنی، بعد درخواست خدمت</h2><p className="mt-2 text-xs leading-7 text-red-900/70">در تصادف، آتش‌سوزی، نشت سوخت، مصدومیت یا توقف در محل پرخطر، ابتدا با پلیس و خدمات اضطراری تماس بگیرید و از خودرو فاصله امن داشته باشید.</p></div></div></section>
       {["battery-replacement", "jump-start", "mobile-diagnostics"].includes(service.slug) && <Section title="راهنمای انتخاب خدمت برق و باتری"><LinkGrid links={[{title:"مرکز برق و باتری؛ علائم، انتخاب باتری و راهنمای برندها",href:"/battery"}]} /></Section>}
-      <ServiceKnowledgeSection slug={service.slug} />
+      <ServiceKnowledgeSection slug={service.slug} /><SearchOpportunitySections path={`/services/${service.slug}`} />
       {service.slug === "flatbed-carrier" ? <FlatbedDeepDive /> : null}
       <TestimonialsSection path={`/services/${service.slug}`} />
       {serviceGuidePaths[service.slug]?.length > 0 && <Section title="راهنمای کاربردی پیش از دریافت خدمت"><LinkGrid label={`راهنماهای تخصصی ${service.shortTitle}`} links={serviceGuidePaths[service.slug].flatMap(path => { const guide = roadsideDecisionGuides.find(item => item.path === path); return guide ? [{ title: guide.title, href: guide.path }] : []; })} /></Section>}

@@ -59,7 +59,7 @@ export function seoMetadata({
     : { url: `${siteUrl}${defaultOgImage.url}`, width: defaultOgImage.width, height: defaultOgImage.height, alt: imageAlt ?? title };
 
   return {
-    title,
+    title: title.includes(siteName) ? { absolute: title } : title,
     description,
     ...(keywords?.length ? { keywords: [...keywords] } : {}),
     alternates: { canonical: url },

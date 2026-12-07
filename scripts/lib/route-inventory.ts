@@ -1,3 +1,4 @@
+import { inquiryServices, inquiryPath } from "../../src/content/inquiry-services";
 import { roadsideDecisionGuides } from "../../src/content/roadside-decision-guides";
 import { companyServices } from "../../src/content/company-services";
 import { blogArchivePaths } from "../../src/seo/blog-pagination";
@@ -12,6 +13,7 @@ import { services } from "../../src/content/services";
 import { persianServiceRoutes } from "../../src/seo/internal-links";
 import { seoRegions } from "../../src/seo/locations";
 export const indexablePaths = [
+  ...inquiryServices.map(inquiryPath),
   "/image-rights",
   ...companyServices.map(service => service.path), ...blogArchivePaths,
   ...roadsideDecisionGuides.map(guide => guide.path),

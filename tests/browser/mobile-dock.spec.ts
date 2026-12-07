@@ -1,10 +1,10 @@
 import {test,expect} from "@playwright/test";
 test.beforeEach(async({page})=>{await page.addInitScript(()=>sessionStorage.setItem("khodrochare:welcome-seen:v2","1"));});
-test("reference comparison uses four columns and the image wordmark",async({page})=>{
+test("reference comparison uses three columns and the image wordmark",async({page})=>{
  await page.goto("/");const table=page.locator(".assistance-comparison-table");
- await expect(table.locator("thead th")).toHaveCount(4);await expect(table.locator("tbody tr")).toHaveCount(5);
- for(const row of await table.locator("tbody tr").all())await expect(row.locator("th,td")).toHaveCount(4);
- await expect(table.getByRole("columnheader",{name:"معیار مقایسه"})).toHaveCount(1);
+ await expect(table.locator("thead th")).toHaveCount(3);await expect(table.locator("tbody tr")).toHaveCount(5);
+ for(const row of await table.locator("tbody tr").all())await expect(row.locator("th,td")).toHaveCount(3);
+ await expect(table.getByRole("columnheader",{name:"سایر شرکت‌ها",exact:true})).toHaveCount(1);
  await expect(table.locator(".comparison-wordmark")).toHaveAttribute("alt","خودرو چاره");
 });
 test("mobile preserves desktop section placements, two banners and three review cards",async({page,isMobile})=>{
@@ -23,13 +23,13 @@ test("mobile preserves desktop section placements, two banners and three review 
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
 test("image-based bottom navigation stays clear of support and works on temporary pages",async({page,isMobile,request})=>{
- for(const path of ["/friday-market","/car-market","/imports"]){const response=await request.get(path);expect(response.ok()).toBe(true);expect(await response.text()).toContain("noindex");}
+ for(const path of ["/friday-market","/car-market","/imports"]){const response=await request.get(path);expect(response.ok()).toBe(true);expect(await response.text()).not.toContain('name="robots" content="noindex');}
  await page.goto("/");const dock=page.getByRole("navigation",{name:"ناوبری پایین موبایل"});
  if(!isMobile){await expect(dock).not.toBeVisible();return;}
  await expect(dock).toBeVisible();await expect(dock.getByRole("link")).toHaveCount(2);await expect(dock.locator("img")).toHaveCount(2);await expect(dock.locator("svg")).toHaveCount(0);
  await expect(page.locator(".floating-support")).toBeVisible();
  const support=(await page.locator(".floating-support").boundingBox())!,nav=(await dock.boundingBox())!;expect(support.y+support.height).toBeLessThan(nav.y);
- await dock.getByRole("link",{name:"واردات خودرو",exact:true}).click();await expect(page.locator("h1")).toHaveText("واردات");await expect(dock.getByRole("link",{name:"واردات خودرو",exact:true})).toHaveAttribute("aria-current","page");
+ await dock.getByRole("link",{name:"سوپر اپلیکیشن خودرو چاره",exact:true}).click();await expect(page.locator("h1")).toHaveText("سوپر اپلیکیشن خودرو چاره");await expect(dock.getByRole("link",{name:"سوپر اپلیکیشن خودرو چاره",exact:true})).toHaveAttribute("aria-current","page");
  await page.setViewportSize({width:320,height:800});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
  await page.screenshot({path:"coverage/browser/mobile-dock-320.png"});
 });

@@ -5,6 +5,7 @@ import { onlinePreparationSections } from "../../src/content/online-preparation-
 import { serviceKnowledge, serviceKnowledgeRevision } from "../../src/content/service-knowledge";
 import { blogPosts } from "../../src/content/blog";
 import sitemap from "../../src/app/sitemap";
+import { searchOpportunityGuides, searchGrowthRelease } from "../../src/content/search-opportunity-guides";
 
 test("online editorial update retains distinct preparation and follow-up intents", () => {
   const preparation = blogPosts.find(p => p.slug === "online-roadside-assistance-tehran-karaj-complete-guide")!;
@@ -35,7 +36,7 @@ test("revised services have actionable non-identical copy and truthful modificat
     }
     assert.equal(new Set(content.faqs.map(faq => faq.question)).size, content.faqs.length);
     const entry = entries.find(item => new URL(item.url).pathname === `/services/${slug}`)!;
-    assert.equal(new Date(entry.lastModified!).toISOString().slice(0, 10), serviceKnowledgeRevision.iso);
+    assert.equal(new Date(entry.lastModified!).toISOString().slice(0, 10), searchOpportunityGuides[`/services/${slug}`] ? searchGrowthRelease : serviceKnowledgeRevision.iso);
   }
   assert.ok(!serviceKnowledge["tow-truck"].paragraphs.join(" ").includes("فرم مستقل سایت وضعیت پذیرش"));
   assert.ok(!serviceKnowledge["jump-start"].paragraphs.join(" ").includes("خودروی کمکی را چند دقیقه روشن نگه دارید"));
