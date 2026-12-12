@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { api, errorMessage, getSession, latinDigits } from "@/customer-app/lib/api";
+import { safePaymentEntryUrl } from "@/lib/payment-entry";
 import { partsStoreCategories } from "@/content/parts-store";
 import {StoreProductImage} from "./store-product-image";
 import {publicStoreImage} from "./store-image-url";
@@ -24,7 +25,7 @@ export function PartsStorefront({category,cartOnly=false}:Props){
  function add(product:Product){if(!product.stock){setError(`«${product.name}» فعلاً ناموجود است.`);return;}orderIdempotency.current="";setError("");setNotice(`${product.name} به سبد خرید اضافه شد.`);setCart(current=>{const row=current.find(x=>x.product.id===product.id);return row?current.map(x=>x.product.id===product.id?{...x,quantity:Math.min(20,x.quantity+1)}:x):[...current,{product,quantity:1}];});}
  function quantity(id:string,amount:number){orderIdempotency.current="";setCart(current=>current.map(row=>row.product.id===id?{...row,quantity:Math.max(1,Math.min(20,amount))}:row));}
  function remove(id:string){orderIdempotency.current="";setCart(current=>current.filter(row=>row.product.id!==id));}
- async function submitOrder(event:FormEvent){event.preventDefault();if(busy||!cart.length)return;const session=getSession();if(!session){setError("برای ثبت سفارش ابتدا وارد حساب کاربری شوید.");return;}orderIdempotency.current||=crypto.randomUUID();setBusy(true);setError("");setNotice("");try{const order=await api<{id:string}>("/store/orders",{method:"POST",body:{items:cart.map(row=>({productId:row.product.id,quantity:row.quantity})),idempotencyKey:orderIdempotency.current,recipientName,phone,province,city,address,postalCode}});const checkout=await api<{url:string|null;mode:string}>(`/store/orders/${order.id}/checkout`,{method:"POST",body:{idempotencyKey:crypto.randomUUID()}});if(!checkout.url)throw new Error("درگاه پرداخت برای این سفارش پاسخ نداد.");location.assign(checkout.url);}catch(e){setError(errorMessage(e));setBusy(false);}}
+ async function submitOrder(event:FormEvent){event.preventDefault();if(busy||!cart.length)return;const session=getSession();if(!session){setError("برای ثبت سفارش ابتدا وارد حساب کاربری شوید.");return;}orderIdempotency.current||=crypto.randomUUID();setBusy(true);setError("");setNotice("");try{const order=await api<{id:string}>("/store/orders",{method:"POST",body:{items:cart.map(row=>({productId:row.product.id,quantity:row.quantity})),idempotencyKey:orderIdempotency.current,recipientName,phone,province,city,address,postalCode}});const checkout=await api<{url:string|null;mode:string}>(`/store/orders/${order.id}/checkout`,{method:"POST",body:{idempotencyKey:crypto.randomUUID()}});if(!checkout.url)throw new Error("درگاه پرداخت برای این سفارش پاسخ نداد.");location.assign(safePaymentEntryUrl(checkout.url));}catch(e){setError(errorMessage(e));setBusy(false);}}
  const selected=category?partsStoreCategories.filter(c=>c.slug===category):partsStoreCategories;
  const visibleProducts=products.filter(p=>!search||`${p.name} ${p.brand} ${p.sku} ${p.description}`.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase()));
  const brands=[...new Set(products.map(p=>p.brand).filter(Boolean))].slice(0,12);
