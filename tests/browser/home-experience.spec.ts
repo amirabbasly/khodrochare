@@ -66,6 +66,20 @@ test.describe("home presentation", () => {
     await page.getByTestId("service-strip").screenshot({ path: `coverage/browser/screenshots/${info.project.name}-service-strip.png` });
   });
 
+  test("hero copy and image advance every three seconds with the guarantee on each slide", async ({ page }, info) => {
+    await visitReady(page);
+    const hero = page.locator("#top");
+    const guarantee = hero.locator(".hero-slide-copy strong");
+    await expect(hero.locator("h1")).toHaveText("هزار مشکل، یک چاره؛ خودرو چاره");
+    await expect(guarantee).toHaveText("ارائهٔ گارانتی، تضمین ۱۰۰٪ تعهدات اعلام‌شده و صدور فاکتور در تمامی خدمات");
+    await mkdir("coverage/browser/screenshots", { recursive: true });
+    await hero.screenshot({ path: `coverage/browser/screenshots/${info.project.name}-hero-copy.png` });
+    await expect(hero.locator("h1")).toHaveText("از واردات تا تعمیر و فروش خودرو", { timeout: 5000 });
+    await expect(guarantee).toHaveText("ارائهٔ گارانتی، تضمین ۱۰۰٪ تعهدات اعلام‌شده و صدور فاکتور در تمامی خدمات");
+    await expect(hero.locator("h1")).toHaveText("خدمات خودرو را یکجا پیگیری کنید", { timeout: 5000 });
+    await expect(guarantee).toHaveText("ارائهٔ گارانتی، تضمین ۱۰۰٪ تعهدات اعلام‌شده و صدور فاکتور در تمامی خدمات");
+  });
+
   test("home cards fit narrow phones, tablets and desktop breakpoints", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await visitReady(page);

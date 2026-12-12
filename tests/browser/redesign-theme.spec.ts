@@ -36,11 +36,12 @@ test("reduced-motion preference stops decorative hero motion", async ({ page }) 
   await expect(page.locator(".hero-route-trace")).toHaveCSS("animation-name", "none");
 });
 
-test("hero scene controls preserve the SEO heading and allow manual selection", async ({ page }) => {
+test("hero scene controls update the heading and retain the service guarantee", async ({ page }) => {
   await page.goto("/");
-  const heading = await page.locator("h1").textContent();
+  await expect(page.locator("#top h1")).toHaveText("هزار مشکل، یک چاره؛ خودرو چاره");
   await page.getByRole("button", { name: "کارواش سیار", exact: true }).click();
   await expect(page.getByRole("button", { name: "کارواش سیار", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator("h1")).toHaveText(heading!);
-  await expect(page.locator(".hero-image-layer img")).toHaveCount(2);
+  await expect(page.locator("#top h1")).toHaveText("از واردات تا تعمیر و فروش خودرو");
+  await expect(page.locator("#top .hero-slide-copy strong")).toHaveText("ارائهٔ گارانتی، تضمین ۱۰۰٪ تعهدات اعلام‌شده و صدور فاکتور در تمامی خدمات");
+  await expect(page.locator('.hero-image-layer img[alt="کارواش سیار خودرو چاره"]')).toBeVisible();
 });

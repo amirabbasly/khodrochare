@@ -15,32 +15,32 @@ const slides = [
     image: "/images/company/roadside.webp",
     alt: "تصویر مفهومی ناوگان امداد خودرو چاره در محدوده شمال",
     eyebrow: "سوپر اپلیکیشن جامع خدمات خودرویی",
-    title: "خودرو چاره؛ خدمات کامل خودرو",
-    desc: "امداد خودرو آنلاین، کارواش سیار، واردات و قطعات، استعلام و پرداخت و فروش تضمینی ۲۴ ساعته؛ با پشتوانه ۲۵ سال واردات و ۱۵ سال خدمات خودرویی",
-    cta: "عضویت سفیر",
-    href: "/safir",
+    title: "هزار مشکل، یک چاره؛ خودرو چاره",
+    desc: "از واردات تا تعمیر و فروش خودرو؛ خدمات خودرویی را در یک مسیر هماهنگ دنبال کنید.",
+    cta: "ثبت درخواست خدمت",
+    href: "/panel",
     icon: "truck",
     objectPosition: "48% center",
   },
   {
     image: "/images/company/carwash.webp",
     alt: "کارواش سیار خودرو چاره",
-    eyebrow: "کارواش سیار در محل",
-    title: "درخشش خودرو بدون اتلاف وقت",
-    desc: "شست‌وشوی حرفه‌ای بدنه و داخل خودرو با تجهیزات کامل در محل شما",
-    cta: "سفارش کارواش",
-    href: "/app",
+    eyebrow: "واردات خودرو و قطعات خاص",
+    title: "از واردات تا تعمیر و فروش خودرو",
+    desc: "با ۲۵ سال سابقهٔ واردات و ۱۵ سال سابقهٔ خدمات خودرویی، برای تأمین خودرو و قطعه تا تعمیر و نگهداری همراه شما هستیم.",
+    cta: "مشاهدهٔ واردات",
+    href: "/imports",
     icon: "car",
     objectPosition: "58% center",
   },
   {
     image: "/images/company/mechanic.webp",
     alt: "مکانیک سیار خودرو چاره",
-    eyebrow: "مکانیک و برق خودرو",
-    title: "بررسی و تعمیرات مجاز در محل",
-    desc: "عیب‌یابی، تعمیرات سبک و رفع ایراد باتری و برق خودرو در محل",
-    cta: "اعزام مکانیک",
-    href: "/app",
+    eyebrow: "امداد، تعمیر و خدمات خودرویی",
+    title: "خدمات خودرو را یکجا پیگیری کنید",
+    desc: "از امداد خودرو و کارواش سیار تا استعلام، قطعات و خریدوفروش؛ خدمت موردنیازتان را از مسیر خودرو چاره دنبال کنید.",
+    cta: "مشاهدهٔ خدمات",
+    href: "/services",
     icon: "engine",
     objectPosition: "60% center",
   },
@@ -49,16 +49,13 @@ const slides = [
 export function HeroCarousel() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [userActivated, setUserActivated] = useState(false);
   // Only slides that have actually been shown are mounted, so the first paint downloads
   // one hero image instead of three (large LCP/bandwidth win on mobile connections).
   const [loadedSlides, setLoadedSlides] = useState(1);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // Keep the initial largest image stable. Autoplay starts only after the user
-    // explicitly chooses a scene, so a late slide cannot replace the initial LCP.
-    if (reducedMotion || paused || !userActivated) return;
+    if (reducedMotion || paused) return;
     const timer = window.setInterval(() => {
       if (document.hidden) return;
       setActive((current) => {
@@ -66,12 +63,12 @@ export function HeroCarousel() {
         setLoadedSlides((count) => Math.max(count, next + 1));
         return next;
       });
-    }, 7200);
+    }, 3000);
     return () => window.clearInterval(timer);
-  }, [paused, userActivated]);
+  }, [paused]);
 
   return (
-    <section id="top" className="premium-hero relative isolate overflow-hidden bg-[#07152f] text-white" aria-roledescription="carousel" aria-label="معرفی خدمات خودرو چاره" onFocusCapture={() => setPaused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false); }}>
+    <section id="top" className="premium-hero relative isolate overflow-hidden bg-[#07152f] text-white" aria-roledescription="carousel" aria-label="معرفی خدمات خودرو چاره" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false); }}>
       <div className="hero-image-layer absolute inset-0 -z-20">
         {slides.slice(0, loadedSlides).map((slide, index) => (
           <Image
@@ -94,10 +91,11 @@ export function HeroCarousel() {
       <div className="site-container relative min-h-[620px] pb-10 pt-8 sm:min-h-[660px] lg:min-h-[720px] lg:pb-32 lg:pt-10">
         <div className="grid items-start gap-8 md:grid-cols-[minmax(0,.8fr)_minmax(0,1.15fr)]" dir="ltr">
           <div className="order-2 flex items-start justify-center md:order-none md:justify-start" dir="rtl"><TechnicianMapCard /></div>
-          <div className="hero-slide-copy order-1 min-w-0 md:order-none max-w-full px-2 pt-4 text-right sm:max-w-xl sm:px-0 lg:justify-self-end lg:pt-0" dir="rtl">
+          <div key={`hero-copy-${active}`} className="hero-slide-copy order-1 min-w-0 md:order-none max-w-full px-2 pt-4 text-right sm:max-w-xl sm:px-0 lg:justify-self-end lg:pt-0" dir="rtl">
             <span className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-white/35 bg-black/20 px-3 text-xs font-bold"><Icon name={slides[active].icon} size={16} /> {slides[active].eyebrow}</span>
-            <h1 className="mt-5 max-w-[16ch] text-3xl font-black leading-[1.5] text-white sm:text-4xl md:text-5xl">{slides[0].title}</h1>
+            <h1 className="mt-5 max-w-[16ch] text-3xl font-black leading-[1.5] text-white sm:text-4xl md:text-5xl">{slides[active].title}</h1>
             <p className="mt-4 max-w-md text-sm leading-7 text-slate-200 md:text-base">{slides[active].desc}</p>
+            <p className="mt-3 max-w-xl text-sm leading-7 text-amber-200 md:text-base"><strong>ارائهٔ گارانتی، تضمین ۱۰۰٪ تعهدات اعلام‌شده و صدور فاکتور در تمامی خدمات</strong></p>
             <div className="mt-6 flex flex-wrap gap-3">
               <ButtonLink href={slides[active].href}><Icon name="user" size={17} /> {slides[active].cta}</ButtonLink>
               <a href="tel:02182801043" className="inline-flex min-h-11 items-center gap-3 rounded-lg border border-white/50 bg-black/20 px-5 text-sm font-extrabold" dir="ltr">02182801043 <Icon name="phone" size={17} /></a>
@@ -112,7 +110,7 @@ export function HeroCarousel() {
         </div>
 
         <div className="hero-scene-controls mt-6 flex flex-wrap justify-end gap-2" aria-label="انتخاب نمای خدمات">
-          {slides.map((slide, index) => <button type="button" key={slide.image} aria-pressed={active === index} onClick={() => { setUserActivated(true); setLoadedSlides(count => Math.max(count, index + 1)); setActive(index); }} className={`hero-scene-button ${active === index ? "is-active" : ""}`}>
+          {slides.map((slide, index) => <button type="button" key={slide.image} aria-pressed={active === index} onClick={() => { setLoadedSlides(count => Math.max(count, index + 1)); setActive(index); }} className={`hero-scene-button ${active === index ? "is-active" : ""}`}>
             <Icon name={slide.icon} size={16} /><span>{["امداد و حمل", "کارواش سیار", "مکانیک و برق"][index]}</span><span className="scene-indicator" aria-hidden="true" />
           </button>)}
         </div>

@@ -20,6 +20,9 @@ test("hero retains one high priority image and respects hidden documents", async
   const hero = await readFile("src/components/home/hero-carousel.tsx", "utf8");
   assert.ok(hero.includes("slides.slice(0, loadedSlides)"));
   assert.ok(hero.includes("if (document.hidden) return"));
+  assert.ok(hero.includes("}, 3000)"));
+  assert.ok(hero.includes("slides[active].title"));
+  assert.ok(hero.includes("تضمین ۱۰۰٪ تعهدات اعلام‌شده و صدور فاکتور در تمامی خدمات"));
   assert.ok(hero.includes("<HeroAtmosphere"));
   const css = await readFile("src/app/globals.css", "utf8");
   assert.ok(css.includes(".hero-atmosphere *, .hero-dispatch-card, .skeleton-block::after"));
