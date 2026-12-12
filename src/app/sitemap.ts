@@ -11,6 +11,7 @@ import { intentRelease } from "@/content/search-intent-guides";
 import { assistanceRegions, regionalBrandPath } from "@/content/assistance-regions";
 import { tools, toolsUpdatedAt } from "@/content/tools";
 import { growthUpdatedAt, growthUpdatedPaths } from "@/content/growth-updates";
+import { searchOpportunityGuides } from "@/content/search-opportunity-guides";
 import type { MetadataRoute } from "next";
 import { allCities, northernProvinces, coverageUpdatedAt } from "@/content/coverage";
 import { neighborhoods } from "@/content/neighborhoods";
@@ -127,5 +128,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const intentUpdatedPaths = new Set(["/امداد-خودرو-آنلاین", "/pricing", "/battery", "/شمال", "/roads/tehran-north"]);
   return [...regionalPages, ...pages, ...cityPages, ...regionPages, ...servicePages, ...postPages, ...newPages, ...toolPages].map((page) =>
     (decodeURIComponent(new URL(page.url).pathname).startsWith("/تهران") || page.url.endsWith("/roads/tehran-highways") || tehranArticleSlugs.has(decodeURIComponent(new URL(page.url).pathname).replace("/blog/", ""))) ? { ...page, lastModified: new Date(tehranRevision.iso) } : revisedServicePaths.has(decodeURIComponent(new URL(page.url).pathname)) ? { ...page, lastModified: new Date(serviceKnowledgeRevision.iso) } : onlineHubPaths.has(decodeURIComponent(new URL(page.url).pathname)) ? { ...page, lastModified: new Date(onlineContentRelease.iso) } : importedBrandPaths.has(decodeURIComponent(new URL(page.url).pathname)) ? { ...page, lastModified: new Date(importedBrandUpdatedAt.iso) } : intentUpdatedPaths.has(decodeURIComponent(new URL(page.url).pathname)) ? { ...page, lastModified: new Date(intentRelease.iso) } : onlineReleasePaths.has(decodeURIComponent(new URL(page.url).pathname)) ? { ...page, lastModified: new Date("2026-10-26T00:00:00.000Z") } : revised.has(decodeURIComponent(new URL(page.url).pathname)) ? { ...page, lastModified: appContentUpdatedAt } : regionallyUpdatedPaths.has(decodeURIComponent(new URL(page.url).pathname)) ? { ...page, lastModified: new Date("2026-10-18") } : growthUpdatedPaths.has(decodeURIComponent(new URL(page.url).pathname)) ? { ...page, lastModified: new Date(growthUpdatedAt) } : page,
-  ).map(page => companyUpdatedPaths.has(decodeURIComponent(new URL(page.url).pathname)) ? { ...page, lastModified: new Date(companyRelease.iso) } : articleDates.has(page.url) ? { ...page, lastModified: articleDates.get(page.url)! } : page);
+  ).map(page => {
+    const path = decodeURIComponent(new URL(page.url).pathname);
+    if (companyUpdatedPaths.has(path)) return { ...page, lastModified: new Date(searchOpportunityGuides[path]?.lastModified ?? companyRelease.iso) };
+    if (articleDates.has(page.url)) return { ...page, lastModified: articleDates.get(page.url)! };
+    return page;
+  });
 }

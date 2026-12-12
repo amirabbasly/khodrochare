@@ -40,7 +40,7 @@ test("every city has landing expansion with two substantial paragraphs and two F
 });
 
 test("every neighborhood has a localized expansion paragraph and FAQ", () => {
-  assert.equal(neighborhoods.length, 45);
+  assert.equal(neighborhoods.length, 47);
   for (const area of neighborhoods) {
     const key = `${area.citySlug}/${area.slug}`;
     const extra = hoodLandingExpansion[key];

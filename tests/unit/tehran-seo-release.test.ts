@@ -46,7 +46,7 @@ test("urban highway intent is separate from Tehran–north and is discoverable i
   assert.ok(roadProfiles.some(r => r.slug === "tehran-highways")); assert.equal(tehranHighways.length, 6);
   const entry = sitemap().find(item => item.url === absoluteUrl("/roads/tehran-highways"));
   assert.equal(new Date(entry!.lastModified!).toISOString().slice(0, 10), tehranRevision.iso);
-  for (const entry of sitemap().filter(item => decodeURIComponent(new URL(item.url).pathname).startsWith("/تهران"))) assert.equal(new Date(entry.lastModified!).toISOString().slice(0, 10), searchOpportunityGuides[decodeURIComponent(new URL(entry.url).pathname)] ? searchGrowthRelease : tehranRevision.iso);
+  for (const entry of sitemap().filter(item => decodeURIComponent(new URL(item.url).pathname).startsWith("/تهران"))) { const guide = searchOpportunityGuides[decodeURIComponent(new URL(entry.url).pathname)]; assert.equal(new Date(entry.lastModified!).toISOString().slice(0, 10), guide?.lastModified ?? (guide ? searchGrowthRelease : tehranRevision.iso)); }
 });
 test("structured JSON cannot terminate its script and service channel is the real app", () => {
   const value = { name: "</script><script>alert(1)</script>" };
