@@ -21,6 +21,8 @@ test("hero retains one high priority image and respects hidden documents", async
   assert.ok(hero.includes("slides.slice(0, loadedSlides)"));
   assert.ok(hero.includes("if (document.hidden) return"));
   assert.ok(hero.includes("}, 3000)"));
+  assert.ok(!hero.includes("prefers-reduced-motion"));
+  assert.ok(!hero.includes("setPaused"));
   assert.ok(hero.includes("slides[active].title"));
   assert.ok(hero.includes("تضمین ۱۰۰٪ تعهدات اعلام‌شده و صدور فاکتور در تمامی خدمات"));
   assert.ok(hero.includes("<HeroAtmosphere"));

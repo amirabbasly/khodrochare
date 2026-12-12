@@ -48,14 +48,11 @@ const slides = [
 
 export function HeroCarousel() {
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
   // Only slides that have actually been shown are mounted, so the first paint downloads
   // one hero image instead of three (large LCP/bandwidth win on mobile connections).
   const [loadedSlides, setLoadedSlides] = useState(1);
 
   useEffect(() => {
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reducedMotion || paused) return;
     const timer = window.setInterval(() => {
       if (document.hidden) return;
       setActive((current) => {
@@ -65,10 +62,10 @@ export function HeroCarousel() {
       });
     }, 3000);
     return () => window.clearInterval(timer);
-  }, [paused]);
+  }, []);
 
   return (
-    <section id="top" className="premium-hero relative isolate overflow-hidden bg-[#07152f] text-white" aria-roledescription="carousel" aria-label="معرفی خدمات خودرو چاره" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false); }}>
+    <section id="top" className="premium-hero relative isolate overflow-hidden bg-[#07152f] text-white" aria-roledescription="carousel" aria-label="معرفی خدمات خودرو چاره">
       <div className="hero-image-layer absolute inset-0 -z-20">
         {slides.slice(0, loadedSlides).map((slide, index) => (
           <Image
