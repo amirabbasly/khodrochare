@@ -1,3 +1,4 @@
+import { batteryJourneys } from "../../src/content/battery-journeys";
 import { inquiryServices, inquiryPath } from "../../src/content/inquiry-services";
 import { roadsideDecisionGuides } from "../../src/content/roadside-decision-guides";
 import { companyServices } from "../../src/content/company-services";
@@ -13,6 +14,7 @@ import { services } from "../../src/content/services";
 import { persianServiceRoutes } from "../../src/seo/internal-links";
 import { seoRegions } from "../../src/seo/locations";
 export const indexablePaths = [
+  ...batteryJourneys.map(page => page.path),
   ...inquiryServices.map(inquiryPath),
   "/image-rights",
   ...companyServices.map(service => service.path), ...blogArchivePaths,

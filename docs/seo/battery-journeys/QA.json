@@ -1,0 +1,21 @@
+{
+  "pagesChecked": 508,
+  "expectedIndexablePages": 508,
+  "internalDestinations": 515,
+  "allIndexablePagesReachable": true,
+  "failures": [],
+  "unitTests": {
+    "passed": 204,
+    "failed": 0
+  },
+  "browserSelected": {
+    "passed": 6,
+    "failed": 0,
+    "scope": "3 battery pages x desktop/mobile; real Chromium via temporary npm-installed test tooling; no app dependency changes"
+  },
+  "lint": "passed",
+  "build": "passed",
+  "typecheck": "passed",
+  "cleanInstall": "existing remote lockfile fails npm ci in this environment; test copy installed with --package-lock=false",
+  "deployed": "not verified"
+}

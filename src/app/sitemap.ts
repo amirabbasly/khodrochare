@@ -1,3 +1,4 @@
+import { batteryJourneys } from "@/content/battery-journeys";
 import { inquiryServices, inquiryPath, inquiryRelease } from "@/content/inquiry-services";
 import { roadsideDecisionGuides } from "@/content/roadside-decision-guides";
 import { companyRelease, companyServices } from "@/content/company-services";
@@ -37,6 +38,7 @@ const staticPageUpdatedAt = new Date("2026-08-27T00:00:00.000Z");
 export default function sitemap(): MetadataRoute.Sitemap {
   const articleDates = new Map(blogPosts.map(post => [absoluteUrl(`/blog/${post.slug}`), new Date(articleModifiedAt(post))]));
   const pages: MetadataRoute.Sitemap = [
+    ...batteryJourneys.map(page => ({url:absoluteUrl(page.path)})),
     ...inquiryServices.map(service => ({ url: absoluteUrl(inquiryPath(service)), lastModified: new Date(inquiryRelease) })),
     { url: absoluteUrl("/image-rights"), lastModified: new Date(companyRelease.iso) },
     ...companyServices.map(service => ({ url: absoluteUrl(service.path), lastModified: new Date(companyRelease.iso), images: [absoluteUrl(service.image)] })),

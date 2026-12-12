@@ -80,6 +80,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       {service.slug === "flatbed-carrier" ? <FlatbedDeepDive /> : null}
       <TestimonialsSection path={`/services/${service.slug}`} />
       {serviceGuidePaths[service.slug]?.length > 0 && <Section title="راهنمای کاربردی پیش از دریافت خدمت"><LinkGrid label={`راهنماهای تخصصی ${service.shortTitle}`} links={serviceGuidePaths[service.slug].flatMap(path => { const guide = roadsideDecisionGuides.find(item => item.path === path); return guide ? [{ title: guide.title, href: guide.path }] : []; })} /></Section>}
+      {["battery-replacement", "jump-start"].includes(service.slug) && <Section title="خرید و درخواست آنلاین باتری"><LinkGrid links={[{title:"علت خالی‌شدن دوباره باتری",href:"/battery/repeated-discharge"},{title:"راهنمای خرید باتری سازگار",href:"/battery/buying-guide"},{title:"مراحل درخواست آنلاین خدمات باتری",href:"/battery/online-request"}]} /></Section>}
       <Section title="انتخاب شهر و راهنمای هماهنگی"><LinkGrid links={cityRoute ? allCities.map((city) => ({ title: `${service.shortTitle} ${city.name}`, href: `/${city.slug}/${cityRoute.slug}` })) : [{ title: "پوشش همه شهرها", href: "/coverage" }]} /><LinkGrid links={[{ title: "امداد خودرو آنلاین؛ انتخاب خدمت و شروع درخواست", href: "/امداد-خودرو-آنلاین" }, { title: "راهنمای جامع امداد خودرو", href: "/امداد-خودرو" }, { title: "محاسبه هزینه با نرخ اعلام‌شده", href: "/pricing" }, { title: "شرایط برند خودرو", href: "/brands" }]} /></Section>
     </SubpageShell>
   );
