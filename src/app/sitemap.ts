@@ -22,6 +22,7 @@ import { services } from "@/content/services";
 import { persianServiceRoutes } from "@/seo/internal-links";
 import { seoLocations, seoRegions } from "@/seo/locations";
 import { absoluteUrl } from "@/seo/metadata";
+import { partsStoreCategories } from "@/content/parts-store";
 
 /**
  * Persian slugs must be percent-encoded (RFC 3986) inside sitemap.xml, otherwise the
@@ -39,6 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...inquiryServices.map(service => ({ url: absoluteUrl(inquiryPath(service)), lastModified: new Date(inquiryRelease) })),
     { url: absoluteUrl("/image-rights"), lastModified: new Date(companyRelease.iso) },
     ...companyServices.map(service => ({ url: absoluteUrl(service.path), lastModified: new Date(companyRelease.iso), images: [absoluteUrl(service.image)] })),
+    ...partsStoreCategories.map(category => ({ url: absoluteUrl(`/store/${category.slug}`), lastModified: new Date(companyRelease.iso), changeFrequency: "weekly" as const, priority: 0.75, images: [absoluteUrl(category.image)] })),
     ...blogArchivePaths.map(path => ({ url: absoluteUrl(path), changeFrequency: "weekly" as const })),
     ...roadsideDecisionGuides.map(guide => ({ url: absoluteUrl(guide.path), changeFrequency: "monthly" as const, priority: 0.5 })),
     { url: absoluteUrl("/team"), changeFrequency: "monthly", priority: 0.5 },

@@ -37,6 +37,7 @@ import {InspectionChoice} from './InspectionChoice';
 import {DiagnosticOffer} from "./DiagnosticOffer";
 import {MainServiceIcon} from "./MainServiceIcon";
 import {MainServiceShortcuts} from "./MainServiceShortcuts";
+import {StoreOrders} from "./StoreOrders";
 import { BrandLogo, Icon } from "@/customer-app/components/Icons";
 import { MiniCar } from "@/customer-app/components/Artwork";
 import { LocationPickerMap, UserPinMap } from "@/customer-app/components/Maps";
@@ -47,6 +48,7 @@ type View =
   | "wallet"
   | "history"
   | "market"
+  | "store-orders"
   | "hall"
   | "hallchat"
   | "profile"
@@ -92,6 +94,7 @@ const drawerItems: { label: string; view: View; icon: "wallet" | "history" | "ma
   { label: "تاریخچه درخواست‌ها", view: "history", icon: "history" },
   { label: "استعلام‌ها", view: "inquiries", icon: "history" },
   { label: "جمعه‌بازار لوازم یدکی", view: "market", icon: "market" },
+  { label: "سفارش‌های فروشگاه قطعات", view: "store-orders", icon: "market" },
   { label: "تالار فروش خودرو", view: "hall", icon: "auction" },
   { label: "چت تالار خودرو", view: "hallchat", icon: "chat" },
   { label: "حساب کاربری", view: "profile", icon: "user" },
@@ -706,7 +709,7 @@ export default function Dashboard({hallRoute}:{hallRoute?:HallRoute}={}) {
   const [view, setView] = useState<View>(hallRoute?"hall":"home");
   useEffect(() => {
     const params = new URLSearchParams(window.location.search), target = params.get("view");
-    if (!["hall","support","reminder","market","wallet","profile","mycars","service","history","addresses","diagnostic","fines","license","inquiries","assistant","notifications"].includes(target || "")) return;
+    if (!["hall","support","reminder","market","store-orders","wallet","profile","mycars","service","history","addresses","diagnostic","fines","license","inquiries","assistant","notifications"].includes(target || "")) return;
     if (target!=='profile'&&target!=='diagnostic'&&!ensureProfile('/panel/home'+window.location.search)) return;
     const timer = window.setTimeout(() => {
       if(target==='assistant'){setChatOpen(true);setView('home');return;}
@@ -801,6 +804,7 @@ export default function Dashboard({hallRoute}:{hallRoute?:HallRoute}={}) {
     case "inquiries": content = <InquiryHistory onBack={() => navigate("home")} />; break;
     case "history": content = <HistoryView onBack={() => navigate("home")} onOpen={server => { const service = services.find(item => item.id === serviceForCode(server.service))!; setRequest({ service, car: server.vehicleName, problem: server.problem || "", lat: server.originLat, lng: server.originLng, server }); navigate("waiting"); }} />; break;
     case "market": content = <MarketView onBack={() => navigate("home")} onToast={notify} />; break;
+    case "store-orders": content = <StoreOrders onBack={() => navigate("home")} />; break;
     case "hall": content = <CarHall initialRoute={hallRoute} onBack={() => navigate("home")} />; break;
     case "profile": content = <CustomerProfile onBack={() => navigate("home")} />; break;
     case "mycars": content = <MyCarsView onBack={() => navigate("home")} onToast={notify} />; break;

@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
       // Repeat API exclusion in each explicit group; robots is not access control.
       ...["*", "Googlebot", "Googlebot-Image", "Bingbot", "YandexBot", "YandexImages", "PerplexityBot", "OAI-SearchBot", "Claude-SearchBot", "GPTBot", "Google-Extended", "ClaudeBot", "CCBot", "Bytespider"].map((userAgent) => ({ userAgent, allow: "/", disallow: ["/api/"] })),
     ],
-    sitemap: `${siteUrl}/sitemap.xml`,
+    sitemap: [`${siteUrl}/sitemap.xml`, `${siteUrl}/sitemap-products.xml`],
     host: siteUrl,
   };
 }

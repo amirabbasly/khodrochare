@@ -19,7 +19,7 @@ test("organization references supplied official social profiles without fabricat
   assert.ok(!("aggregateRating" in organizationSchema));
 });
 test("crawl and app discovery infrastructure uses real public destinations", async () => {
-  assert.equal(robots().sitemap, "https://khodrochare.ir/sitemap.xml");
+  assert.deepEqual(robots().sitemap, ["https://khodrochare.ir/sitemap.xml", "https://khodrochare.ir/sitemap-products.xml"]);
   assert.equal(manifest().dir, "rtl");
   const response = await GET();
   assert.ok(response.headers.get("content-type")?.includes("text/plain"));
