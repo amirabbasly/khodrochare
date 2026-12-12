@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 test("important application and company destinations appear in the upper navigation",async({page})=>{
- await page.goto("/");const nav=page.locator(".important-pages-bar");for(const href of ["/app","/safir","/about","/team"])await expect(nav.locator(`a[href="${href}"]`)).toBeVisible();
+ await page.goto("/");await page.getByRole("button",{name:"باز کردن منوی سایت"}).click();const nav=page.getByRole("dialog",{name:"صفحات اصلی سایت"});for(const href of ["/app","/safir","/about","/team"])await expect(nav.locator(`a[href="${href}"]`)).toBeVisible();
 });
 
 test("welcome reappears after refresh even with a previous session marker", async ({ page }) => {

@@ -1,8 +1,9 @@
 import { io } from "socket.io-client";
 import { APP_ROLE } from "./role";
 
-export const API_BASE_URL = (process.env.NEXT_PUBLIC_CUSTOMER_API_BASE_URL || "https://api.khodrochare.ir/api/v1").replace(/\/$/, "");
-export const SOCKET_URL = process.env.NEXT_PUBLIC_CUSTOMER_SOCKET_URL || new URL(API_BASE_URL).origin;
+// Customer REST requests stay on this origin; Next proxies them to the fixed API host.
+export const API_BASE_URL = "/api/customer/api/v1";
+export const SOCKET_URL = process.env.NEXT_PUBLIC_CUSTOMER_SOCKET_URL || "https://api.khodrochare.ir";
 const SESSION_KEY = `khodrochare_${APP_ROLE.toLowerCase()}_session_v2`;
 export type Place = { province?: string; id: string; label: string; city: string; street: string; latitude: number; longitude: number };
 export type VehicleModel = { id: string; name: string; groupId: string; group: { id: string; title: string; nissanBaseToman: number | null; nissanPerKmToman: number | null; flatbedBaseToman: number | null; flatbedPerKmToman: number | null } };

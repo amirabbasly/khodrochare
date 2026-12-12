@@ -6,5 +6,5 @@ test("mobile shortcuts and public service categories remain accessible",async({p
 });
 
 test("upper important-page links and the parts category stay available",async({page})=>{
- await page.setViewportSize({width:1366,height:900});await page.goto("/");const nav=page.locator(".important-pages-bar");for(const href of ["/app","/safir","/imports","/about"])await expect(nav.locator(`a[href="${href}"]`)).toBeVisible();await page.locator(".mega-services-trigger").click();await page.locator("#service-tab-parts").click();await expect(page.locator('.mega-service-title[href="/store"]')).toBeVisible();
+ await page.setViewportSize({width:1366,height:900});await page.goto("/");await page.getByRole("button",{name:"باز کردن منوی سایت"}).click();const nav=page.getByRole("dialog",{name:"صفحات اصلی سایت"});for(const href of ["/app","/safir","/imports","/about"])await expect(nav.locator(`a[href="${href}"]`)).toBeVisible();await nav.getByRole("button",{name:"بستن منو"}).click();await page.locator(".mega-services-trigger").click();await page.locator("#service-tab-parts").click();await expect(page.locator('.mega-service-title[href="/store"]')).toBeVisible();
 });

@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const customerApiOrigin = new URL(process.env.NEXT_PUBLIC_CUSTOMER_API_BASE_URL || "https://api.khodrochare.ir/api/v1").origin;
+const customerApiUpstream = new URL(process.env.CUSTOMER_API_ORIGIN || "https://api.khodrochare.ir");
+if (!/^https?:$/.test(customerApiUpstream.protocol) || customerApiUpstream.username || customerApiUpstream.password || customerApiUpstream.pathname !== "/" || customerApiUpstream.search || customerApiUpstream.hash) {
+  throw new Error("CUSTOMER_API_ORIGIN must be an HTTP(S) origin without a path, query, credentials or fragment.");
+}
 const customerSocketOrigin = new URL(process.env.NEXT_PUBLIC_CUSTOMER_SOCKET_URL || customerApiOrigin).origin;
 const customerConnections = [...new Set([customerApiOrigin, customerSocketOrigin, customerSocketOrigin.replace(/^http/, "ws")])].join(" ");
 
@@ -17,6 +21,11 @@ const nextConfig: NextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     qualities: [65, 75, 76, 78, 85],
     minimumCacheTTL: 31536000,
+  },
+  async rewrites() {
+    // Keep customer REST calls on the website origin. The browser no longer preflights
+    // api.khodrochare.ir; the fixed upstream means this cannot become an open proxy.
+    return [{ source: "/api/customer/api/v1/:path*", destination: `${customerApiUpstream.origin}/api/v1/:path*` }];
   },
   async headers() {
     return [

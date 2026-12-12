@@ -24,7 +24,7 @@ test("mobile preserves desktop section placements, two banners and three review 
 });
 test("image-based bottom navigation stays clear of support and works on temporary pages",async({page,isMobile,request})=>{
  for(const path of ["/friday-market","/car-market","/imports"]){const response=await request.get(path);expect(response.ok()).toBe(true);expect(await response.text()).not.toContain('name="robots" content="noindex');}
- await page.route("https://api.khodrochare.ir/**",route=>route.fulfill({status:401,contentType:"application/json",body:JSON.stringify({error:"Unauthorized"})}));
+ await page.route("**/api/customer/api/v1/**",route=>route.fulfill({status:401,contentType:"application/json",body:JSON.stringify({error:"Unauthorized"})}));
  await page.goto("/");const dock=page.getByRole("navigation",{name:"ناوبری پایین موبایل"});
  if(!isMobile){await expect(dock).not.toBeVisible();return;}
  await expect(dock).toBeVisible();await expect(dock.getByRole("link")).toHaveCount(3);await expect(dock.locator("img")).toHaveCount(3);await expect(dock.locator("svg")).toHaveCount(0);

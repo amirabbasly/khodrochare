@@ -2,7 +2,7 @@ import {test,expect} from "@playwright/test";
 import {load} from "cheerio";
 
 test("account entry is the leftmost mobile dock item and leads to local login",async({page,isMobile})=>{
-  await page.route("https://api.khodrochare.ir/**",route=>route.fulfill({status:401,contentType:"application/json",body:JSON.stringify({error:"Unauthorized"})}));
+  await page.route("**/api/customer/api/v1/**",route=>route.fulfill({status:401,contentType:"application/json",body:JSON.stringify({error:"Unauthorized"})}));
   await page.goto("/");
   if(!isMobile){await expect(page.locator('.mega-account-actions .mega-login')).toBeVisible();return;}
   const dock=page.getByRole("navigation",{name:"ناوبری پایین موبایل"});

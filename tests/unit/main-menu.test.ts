@@ -9,7 +9,8 @@ test("main navigation has the requested hierarchy and only local existing hubs",
   for (const item of mainMenu) for (const child of item.children ?? []) assert.ok(child.href.startsWith("/") && !child.href.includes("#"));
   const header = readFileSync("src/components/home/service-mega-menu.tsx", "utf8");
   assert.ok(header.includes('aria-expanded={open}'));
-  assert.ok(header.includes('open?1000:80'));
+  assert.ok(header.includes('open||drawerOpen?1000:80'));
+  assert.ok(header.includes('aria-controls="important-pages-drawer"'));
   const dock = readFileSync("src/components/site/mobile-bottom-nav.tsx", "utf8");
   assert.ok(dock.includes('href:"/panel",label:"سوپر اپلیکیشن خودرو چاره"'));
   assert.ok(dock.includes('href:"/safir",label:"عضویت سفیران"'));

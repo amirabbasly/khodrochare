@@ -17,7 +17,7 @@ test("online landing has useful intake guide, canonical and matching FAQ schema"
 });
 
 test("header application links and the public web entry remain available",async({page})=>{
- await page.goto("/app");const nav=page.locator(".important-pages-bar");await expect(nav.locator('a[href="/app"]')).toBeVisible();await expect(nav.locator('a[href="/safir"]')).toBeVisible();await expect(page.locator('.super-app-primary')).toHaveAttribute("href","/panel");expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+ await page.goto("/app");await page.getByRole("button",{name:"باز کردن منوی سایت"}).click();const nav=page.getByRole("dialog",{name:"صفحات اصلی سایت"});await expect(nav.locator('a[href="/app"]')).toBeVisible();await expect(nav.locator('a[href="/safir"]')).toBeVisible();await expect(page.locator('.super-app-primary')).toHaveAttribute("href","/panel");expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
 
 test("unverified copied reviews and rating schema are not published", async ({ page }) => {

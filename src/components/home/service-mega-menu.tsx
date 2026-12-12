@@ -9,43 +9,48 @@ import {ServiceMenuIcon} from "./service-menu-icon";
 import {importantPages,menuServices,serviceCategories,servicePreviewPath,serviceUsePath,type ServiceCategory} from "@/content/service-menu";
 
 export function ResponsiveSiteHeader(){
- const [open,setOpen]=useState(false),[category,setCategory]=useState<ServiceCategory>("payments");
- const trigger=useRef<HTMLButtonElement>(null),panel=useRef<HTMLDivElement>(null),header=useRef<HTMLElement>(null);
+ const [open,setOpen]=useState(false),[drawerOpen,setDrawerOpen]=useState(false),[category,setCategory]=useState<ServiceCategory>("payments");
+ const trigger=useRef<HTMLButtonElement>(null),panel=useRef<HTMLDivElement>(null),header=useRef<HTMLElement>(null),drawerTrigger=useRef<HTMLButtonElement>(null),drawer=useRef<HTMLElement>(null);
  const pathname=usePathname();
  const close=()=>setOpen(false);
  useEffect(()=>{
-  if(!open)return;
+  if(!open&&!drawerOpen)return;
   const previous=document.body.style.overflow;document.body.style.overflow="hidden";
   const resize=()=>panel.current?.style.setProperty("--available-menu-height",`${Math.max(80,window.innerHeight-(header.current?.getBoundingClientRect().bottom??150)-8)}px`);
-  resize();window.addEventListener("resize",resize);
-  panel.current?.querySelector<HTMLButtonElement>('[role="tab"][aria-selected="true"]')?.focus();
+  if(open){resize();window.addEventListener("resize",resize);panel.current?.querySelector<HTMLButtonElement>('[role="tab"][aria-selected="true"]')?.focus();}
+  else drawer.current?.querySelector<HTMLElement>('a[href],button:not([disabled])')?.focus();
   const key=(event:globalThis.KeyboardEvent)=>{
-   if(event.key==="Escape"){setOpen(false);trigger.current?.focus();}
+   if(event.key==="Escape"){setOpen(false);setDrawerOpen(false);(drawerOpen?drawerTrigger:trigger).current?.focus();}
    if(event.key==="Tab"){
-    const nodes=Array.from(panel.current?.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),[tabindex="0"]')??[]).filter((node):node is HTMLElement=>Boolean(node?.getClientRects().length)&&node!.tabIndex>=0&&!node?.closest('[inert]'));
+    const scope=drawerOpen?drawer.current:panel.current;
+    const nodes=Array.from(scope?.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),[tabindex="0"]')??[]).filter((node):node is HTMLElement=>Boolean(node?.getClientRects().length)&&node!.tabIndex>=0&&!node?.closest('[inert]'));
     const first=nodes[0],last=nodes.at(-1);
     if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}
     else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}
    }
   };
-  const outside=(event:PointerEvent)=>{if(!header.current?.contains(event.target as Node))setOpen(false);};
+  const outside=(event:PointerEvent)=>{if(!header.current?.contains(event.target as Node)){setOpen(false);setDrawerOpen(false);}};
   document.addEventListener("keydown",key);document.addEventListener("pointerdown",outside);
   return()=>{window.removeEventListener("resize",resize);document.body.style.overflow=previous;document.removeEventListener("keydown",key);document.removeEventListener("pointerdown",outside);};
- },[open]);
+ },[open,drawerOpen]);
  function changeTab(event:KeyboardEvent<HTMLButtonElement>,index:number){
   const direction=event.key==="ArrowDown"||event.key==="ArrowLeft"?1:event.key==="ArrowUp"||event.key==="ArrowRight"?-1:0;
   if(!direction&&event.key!=="Home"&&event.key!=="End")return;
   event.preventDefault();const next=event.key==="Home"?0:event.key==="End"?serviceCategories.length-1:(index+direction+serviceCategories.length)%serviceCategories.length;
   setCategory(serviceCategories[next].id);panel.current?.querySelector<HTMLButtonElement>(`#service-tab-${serviceCategories[next].id}`)?.focus();
  }
- return <header ref={header} className="site-header service-mega-header" style={{zIndex:open?1000:80}} dir="rtl">
-  <div className="important-pages-bar"><nav className="header-container" aria-label="صفحات مهم">{importantPages.map(page=><Link key={page.href} href={page.href} aria-current={pathname===page.href?"page":undefined} onClick={close}>{page.title}</Link>)}</nav></div>
+ return <header ref={header} className="site-header service-mega-header" style={{zIndex:open||drawerOpen?1000:80}} dir="rtl">
   <div className="header-container mega-header-main">
    <BrandMark/>
-   <nav className="mega-primary-nav" aria-label="منوی اصلی"><button ref={trigger} className="mega-services-trigger" aria-expanded={open} aria-controls="vehicle-service-mega" onClick={()=>setOpen(!open)} onKeyDown={event=>{if(event.key==="ArrowDown"){event.preventDefault();setOpen(true);requestAnimationFrame(()=>panel.current?.querySelector<HTMLButtonElement>('[role="tab"][aria-selected="true"]')?.focus());}}}>خدمات خودرو چاره <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={open?"mega-chevron-open":""} aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><Link className="mega-emergency-link" href="/امداد-خودرو" onClick={close}><Icon name="truck" size={21}/>خدمات امدادی</Link></nav>
-   <div className="mega-account-actions"><a href="tel:02182801043" className="mega-support"><Icon name="phone" size={21}/><span>پشتیبانی</span></a><Link href="/panel" prefetch={false} className="mega-login" onClick={close}>ورود / ثبت‌نام</Link></div>
+   <nav className="mega-primary-nav" aria-label="منوی اصلی"><button ref={trigger} className="mega-services-trigger" aria-expanded={open} aria-controls="vehicle-service-mega" onClick={()=>{setDrawerOpen(false);setOpen(!open);}} onKeyDown={event=>{if(event.key==="ArrowDown"){event.preventDefault();setOpen(true);requestAnimationFrame(()=>panel.current?.querySelector<HTMLButtonElement>('[role="tab"][aria-selected="true"]')?.focus());}}}>خدمات خودرو چاره <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={open?"mega-chevron-open":""} aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><Link className="mega-emergency-link" href="/امداد-خودرو" onClick={close}><Icon name="truck" size={21}/>خدمات امدادی</Link></nav>
+   <div className="mega-account-actions"><a href="tel:02182801043" className="mega-support"><Icon name="phone" size={21}/><span>پشتیبانی</span></a><Link href="/panel" prefetch={false} className="mega-login" onClick={close}>ورود / ثبت‌نام</Link><button ref={drawerTrigger} className="mega-hamburger" aria-label="باز کردن منوی سایت" aria-expanded={drawerOpen} aria-controls="important-pages-drawer" onClick={()=>{setOpen(false);setDrawerOpen(!drawerOpen);}}><span/><span/><span/></button></div>
   </div>
-  {open&&<button className="mega-menu-backdrop" type="button" tabIndex={-1} aria-label="بستن فهرست خدمات" onClick={close}/>}
+  {(open||drawerOpen)&&<button className="mega-menu-backdrop" type="button" tabIndex={-1} aria-label="بستن منو" onClick={()=>{setOpen(false);setDrawerOpen(false);}}/>}
+  <aside ref={drawer} id="important-pages-drawer" className="important-pages-drawer" data-open={drawerOpen} aria-hidden={!drawerOpen} inert={!drawerOpen} role="dialog" aria-modal={drawerOpen?true:undefined} aria-label="صفحات اصلی سایت">
+   <div className="drawer-heading"><strong>منوی خودرو چاره</strong><button type="button" aria-label="بستن منو" onClick={()=>{setDrawerOpen(false);drawerTrigger.current?.focus();}}>×</button></div>
+   <nav aria-label="صفحات مهم">{importantPages.map(page=><Link key={page.href} href={page.href} aria-current={pathname===page.href?"page":undefined} onClick={()=>setDrawerOpen(false)}>{page.title}<span aria-hidden="true">←</span></Link>)}</nav>
+   <div className="drawer-footer"><Link href="/panel" prefetch={false} onClick={()=>setDrawerOpen(false)}>ورود / ثبت‌نام</Link><a href="tel:02182801043">تماس با پشتیبانی</a></div>
+  </aside>
   <div ref={panel} id="vehicle-service-mega" className="vehicle-service-mega" data-open={open} aria-hidden={!open} inert={!open} role="dialog" aria-modal={open?true:undefined} aria-label="فهرست خدمات خودرو چاره">
    <button type="button" className="mega-close" aria-label="بستن منوی خدمات" onClick={()=>{close();trigger.current?.focus();}}>×</button>
    <div className="mega-category-list" role="tablist" aria-label="دسته‌بندی خدمات" aria-orientation="vertical">{serviceCategories.map((item,index)=><button key={item.id} id={`service-tab-${item.id}`} role="tab" aria-selected={category===item.id} aria-controls={`service-panel-${item.id}`} tabIndex={category===item.id?0:-1} onKeyDown={event=>changeTab(event,index)} onClick={()=>setCategory(item.id)}><ServiceMenuIcon kind={item.icon}/><span>{item.title}</span></button>)}</div>

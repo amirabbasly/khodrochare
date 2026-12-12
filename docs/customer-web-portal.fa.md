@@ -25,16 +25,15 @@
 
 ## اتصال به سرویس موجود
 
-پیش‌فرض API همان `https://api.khodrochare.ir/api/v1` و socket همان دامنه است. در صورت نیاز، فقط متغیرهای عمومی زیر در محیط انتشار همین سایت قابل تنظیم‌اند:
+درخواست‌های REST پنل وب از مسیر هم‌مبدأ `/api/customer/api/v1` عبور می‌کنند و Next.js آن‌ها را به API ثابت مشتری می‌فرستد. این مسیر، preflight مرورگر میان `khodrochare.ir` و `api.khodrochare.ir` را حذف می‌کند؛ socket بلادرنگ همچنان روی دامنه API می‌ماند و در صورت قطع آن، وضعیت درخواست با polling بازیابی می‌شود. برای میزبان API متفاوت، متغیر **فقط سمت سرور** `CUSTOMER_API_ORIGIN` را به origin معتبر (بدون path) تنظیم کنید. نشانی REST با `NEXT_PUBLIC_CUSTOMER_API_BASE_URL` تنظیم نمی‌شود.
 
 ```dotenv
-NEXT_PUBLIC_CUSTOMER_API_BASE_URL=https://api.khodrochare.ir/api/v1
 NEXT_PUBLIC_CUSTOMER_SOCKET_URL=https://api.khodrochare.ir
 ```
 
 شناسه سرویس عمومی با رمز، کلید پیامک، merchant ID یا کلید خصوصی متفاوت است؛ هیچ‌یک از اسرار سرور نباید وارد متغیر عمومی شود. CSP سایت، اتصال HTTP/socket به مبدأهای همین تنظیمات را مجاز می‌کند. درخواست‌ها با credentials و نقش CUSTOMER، مطابق کلاینت اصلی ارسال می‌شوند. کنترل دسترسی، موجودی، تعرفه و تأیید پرداخت در بک‌اند موجود باقی می‌ماند. سایت، دیتابیس یا سرور مالی مستقل ایجاد نمی‌کند.
 
-بک‌اند باید دامنه منتشرشده سایت را در CORS مجاز بداند. این مورد از کد قابل تعیین است اما وضعیت تنظیمات production در این اجرا بررسی یا تغییر نشده است. اگر مرورگر به دلیل CORS اتصال را رد کند، از داخل این فولدر نمی‌توان مجوز سرور را تغییر داد. خطا در UI نمایش داده می‌شود؛ موفقیت ساختگی جای پاسخ سرور قرار نمی‌گیرد.
+در بررسی زندهٔ ۱۲ دسامبر ۲۰۲۶، preflight همان endpoint برای `Origin: https://khodrochare.ir` پاسخ `204` داد اما `Access-Control-Allow-Origin` نداشت؛ بنابراین مرورگر حق دارد پاسخ را به‌عنوان CORS رد کند. همان preflight برای `https://app.khodrochare.ir` مقدار `Access-Control-Allow-Origin: https://app.khodrochare.ir` برگرداند. `Referrer-Policy: no-referrer` علت CORS نیست. مسیر REST هم‌مبدأ برای حذف preflight میان مرورگر و API اضافه شده است؛ استفادهٔ production از آن نیازمند انتشار همین نسخهٔ سایت روی میزبانی Next.js است. هیچ تنظیمی در سرور API تغییر نکرده است.
 
 ## محدودیت‌های قرارداد فعلی
 
