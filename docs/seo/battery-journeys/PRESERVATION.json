@@ -1,0 +1,6 @@
+{
+  "method": "SHA256 of isolated tested copy compared to remote 4419534",
+  "filesChecked": 504,
+  "changed": [],
+  "browserScope": "six new battery page tests; not homepage screenshot comparison"
+}

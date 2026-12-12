@@ -1,0 +1,506 @@
+{
+  "scope": "production HTTP; not Google indexing or field CWV",
+  "origin": "http://127.0.0.1:3217",
+  "rows": [
+    {
+      "path": "/battery/online-request",
+      "url": "https://khodrochare.ir/battery/online-request",
+      "status": 200,
+      "words": 1747,
+      "title": "درخواست آنلاین امداد باتری؛ ثبت و پیگیری خدمات در محل | خودرو چاره",
+      "description": "راهنمای درخواست آنلاین خدمات باتری خودرو چاره؛ اطلاعات خودرو و محل، انتخاب بررسی یا تعویض، پرداخت و پیگیری؛ ارسال رایگان در محدوده‌های تحت پوشش.",
+      "canonical": "https://khodrochare.ir/battery/online-request",
+      "robots": "index, follow;index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "درخواست آنلاین امداد باتری؛ ثبت و پیگیری خدمات در محل"
+        },
+        {
+          "level": "h2",
+          "text": "مسیر سریع انتخاب و هماهنگی"
+        },
+        {
+          "level": "h2",
+          "text": "از شرح نیاز تا انتخاب مسیر آنلاین"
+        },
+        {
+          "level": "h3",
+          "text": "این صفحه چه تفاوتی با راهنمای خرید دارد؟"
+        },
+        {
+          "level": "h2",
+          "text": "ورود به حساب و شروع درخواست مرتبط"
+        },
+        {
+          "level": "h3",
+          "text": "وقتی اینترنت در میانه کار قطع می‌شود"
+        },
+        {
+          "level": "h2",
+          "text": "اطلاعات خودرو، نشانه و دسترسی محل"
+        },
+        {
+          "level": "h3",
+          "text": "برای خودروهای هیبریدی و برقی"
+        },
+        {
+          "level": "h2",
+          "text": "هماهنگی اعزام، ارسال و دامنه خدمت"
+        },
+        {
+          "level": "h3",
+          "text": "تست، راه‌اندازی یا تعویض؟"
+        },
+        {
+          "level": "h2",
+          "text": "پرداخت، فاکتور و گارانتی باتری"
+        },
+        {
+          "level": "h3",
+          "text": "در پایان چه چیزی دریافت کنیم؟"
+        },
+        {
+          "level": "h2",
+          "text": "تست باتری، مدار شارژ و استارت؛ درخواست بررسی دقیق"
+        },
+        {
+          "level": "h3",
+          "text": "خدمت مناسب را با نام نشانه درخواست کنید"
+        },
+        {
+          "level": "h2",
+          "text": "باتری‌به‌باتری، نصب و ثبت باتری؛ مراحل یکسان نیستند"
+        },
+        {
+          "level": "h3",
+          "text": "پیگیری پس از مراجعه"
+        },
+        {
+          "level": "h2",
+          "text": "پرسش‌های متداول"
+        },
+        {
+          "level": "h2",
+          "text": "راهنماها و خدمات مرتبط"
+        }
+      ],
+      "links": [
+        {
+          "href": "/",
+          "anchor": "صفحه اصلی"
+        },
+        {
+          "href": "/battery",
+          "anchor": "برق و باتری"
+        },
+        {
+          "href": "/panel?next=%2Fpanel%2Fhome%3Fview%3Dservice%26service%3Droadside",
+          "anchor": "شروع درخواست بررسی باتری"
+        },
+        {
+          "href": "/app",
+          "anchor": "درخواست آنلاین در اپلیکیشن"
+        },
+        {
+          "href": "tel:02182801043",
+          "anchor": "تماس برای خدمات باتری: 02182801043"
+        },
+        {
+          "href": "/panel?next=%2Fpanel%2Fhome%3Fview%3Dservice%26service%3Droadside",
+          "anchor": "درخواست آنلاین بررسی و تعویض"
+        },
+        {
+          "href": "/panel?next=%2Fpanel%2Fhome%3Fview%3Dmarket",
+          "anchor": "مقایسه پیشنهادهای بازار قطعات"
+        },
+        {
+          "href": "/battery",
+          "anchor": "مرجع باتری خودرو و انتخاب مشخصات ←"
+        },
+        {
+          "href": "/battery/buying-guide",
+          "anchor": "خرید باتری خودرو؛ مقایسه مشخصات، قیمت و گارانتی ←"
+        },
+        {
+          "href": "/battery/repeated-discharge",
+          "anchor": "خالی شدن مکرر باتری خودرو؛ راهنمای بررسی علت و انتخاب خدمت ←"
+        },
+        {
+          "href": "/services/battery-replacement",
+          "anchor": "تست و تعویض باتری در محل ←"
+        },
+        {
+          "href": "/services/jump-start",
+          "anchor": "باتری‌به‌باتری و راه‌اندازی کمکی ←"
+        },
+        {
+          "href": "/guides/jump-start-or-battery-replacement",
+          "anchor": "انتخاب بین راه‌اندازی و تعویض ←"
+        },
+        {
+          "href": "/امداد-خودرو-آنلاین",
+          "anchor": "راهنمای امداد خودرو آنلاین ←"
+        },
+        {
+          "href": "/coverage",
+          "anchor": "پوشش و دسترسی محل ←"
+        },
+        {
+          "href": "/panel?next=%2Fpanel%2Fhome%3Fview%3Dservice%26service%3Droadside",
+          "anchor": "ورود و ادامه هماهنگی باتری"
+        }
+      ],
+      "schemaTypes": [
+        "AdministrativeArea",
+        "Answer",
+        "AutoRepair",
+        "Brand",
+        "BreadcrumbList",
+        "City",
+        "ContactPoint",
+        "FAQPage",
+        "ImageObject",
+        "ListItem",
+        "LocalBusiness",
+        "Offer",
+        "OfferCatalog",
+        "OpeningHoursSpecification",
+        "Person",
+        "PostalAddress",
+        "Question",
+        "Service",
+        "WebPage",
+        "WebSite"
+      ]
+    },
+    {
+      "path": "/battery/buying-guide",
+      "url": "https://khodrochare.ir/battery/buying-guide",
+      "status": 200,
+      "words": 1775,
+      "title": "خرید باتری خودرو؛ مقایسه مشخصات، قیمت و گارانتی | خودرو چاره",
+      "description": "راهنمای خرید باتری ماشین؛ انتخاب فناوری و مشخصات سازگار، مقایسه قیمت نهایی، گارانتی از ۱۲ ماه بسته به مدل، فاکتور سفارش و ارسال رایگان در محدوده پوشش.",
+      "canonical": "https://khodrochare.ir/battery/buying-guide",
+      "robots": "index, follow;index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "خرید باتری خودرو؛ مقایسه مشخصات، قیمت و گارانتی"
+        },
+        {
+          "level": "h2",
+          "text": "مسیر سریع انتخاب و هماهنگی"
+        },
+        {
+          "level": "h2",
+          "text": "پیش از خرید، نیاز خودرو را مشخص کنید"
+        },
+        {
+          "level": "h3",
+          "text": "بهترین باتری برای چه خودرویی؟"
+        },
+        {
+          "level": "h2",
+          "text": "فناوری، ظرفیت و توان استارت را جدا بخوانید"
+        },
+        {
+          "level": "h3",
+          "text": "اطلاعات برچسب را چگونه استفاده کنیم؟"
+        },
+        {
+          "level": "h2",
+          "text": "مقایسه قیمت خرید با دامنه یکسان"
+        },
+        {
+          "level": "h3",
+          "text": "نمونه آموزشی مقایسه دو پیشنهاد"
+        },
+        {
+          "level": "h2",
+          "text": "گارانتی از ۱۲ ماه و فاکتور تمام سفارش‌ها"
+        },
+        {
+          "level": "h3",
+          "text": "هنگام تحویل چه مواردی مرور شود؟"
+        },
+        {
+          "level": "h2",
+          "text": "از انتخاب تا خرید و نصب در محل"
+        },
+        {
+          "level": "h3",
+          "text": "جمع‌بندی انتخاب آگاهانه"
+        },
+        {
+          "level": "h2",
+          "text": "باتری وارداتی و خودروی وارداتی؛ دو موضوع متفاوت"
+        },
+        {
+          "level": "h3",
+          "text": "چه زمانی بررسی مدل اختصاصی منتشر می‌شود؟"
+        },
+        {
+          "level": "h2",
+          "text": "تاریخ تولید، انبارش و باتری قبلی را در مقایسه لحاظ کنید"
+        },
+        {
+          "level": "h3",
+          "text": "پرسش نهایی پیش از تأیید خرید"
+        },
+        {
+          "level": "h2",
+          "text": "پرسش‌های متداول"
+        },
+        {
+          "level": "h2",
+          "text": "راهنماها و خدمات مرتبط"
+        }
+      ],
+      "links": [
+        {
+          "href": "/",
+          "anchor": "صفحه اصلی"
+        },
+        {
+          "href": "/battery",
+          "anchor": "برق و باتری"
+        },
+        {
+          "href": "/panel?next=%2Fpanel%2Fhome%3Fview%3Dservice%26service%3Droadside",
+          "anchor": "شروع درخواست بررسی باتری"
+        },
+        {
+          "href": "/app",
+          "anchor": "درخواست آنلاین در اپلیکیشن"
+        },
+        {
+          "href": "tel:02182801043",
+          "anchor": "تماس برای خدمات باتری: 02182801043"
+        },
+        {
+          "href": "/panel?next=%2Fpanel%2Fhome%3Fview%3Dservice%26service%3Droadside",
+          "anchor": "درخواست آنلاین بررسی و تعویض"
+        },
+        {
+          "href": "/panel?next=%2Fpanel%2Fhome%3Fview%3Dmarket",
+          "anchor": "مقایسه پیشنهادهای بازار قطعات"
+        },
+        {
+          "href": "/battery",
+          "anchor": "مرجع باتری خودرو و انتخاب مشخصات ←"
+        },
+        {
+          "href": "/battery/online-request",
+          "anchor": "درخواست آنلاین امداد باتری؛ ثبت و پیگیری خدمات در محل ←"
+        },
+        {
+          "href": "/battery/repeated-discharge",
+          "anchor": "خالی شدن مکرر باتری خودرو؛ راهنمای بررسی علت و انتخاب خدمت ←"
+        },
+        {
+          "href": "/services/battery-replacement",
+          "anchor": "تست و تعویض باتری در محل ←"
+        },
+        {
+          "href": "/services/jump-start",
+          "anchor": "باتری‌به‌باتری و راه‌اندازی کمکی ←"
+        },
+        {
+          "href": "/guides/jump-start-or-battery-replacement",
+          "anchor": "انتخاب بین راه‌اندازی و تعویض ←"
+        },
+        {
+          "href": "/امداد-خودرو-آنلاین",
+          "anchor": "راهنمای امداد خودرو آنلاین ←"
+        },
+        {
+          "href": "/coverage",
+          "anchor": "پوشش و دسترسی محل ←"
+        },
+        {
+          "href": "/panel?next=%2Fpanel%2Fhome%3Fview%3Dservice%26service%3Droadside",
+          "anchor": "ورود و ادامه هماهنگی باتری"
+        }
+      ],
+      "schemaTypes": [
+        "AdministrativeArea",
+        "Answer",
+        "AutoRepair",
+        "Brand",
+        "BreadcrumbList",
+        "City",
+        "ContactPoint",
+        "FAQPage",
+        "ImageObject",
+        "ListItem",
+        "LocalBusiness",
+        "Offer",
+        "OfferCatalog",
+        "OpeningHoursSpecification",
+        "Person",
+        "PostalAddress",
+        "Question",
+        "Service",
+        "WebPage",
+        "WebSite"
+      ]
+    },
+    {
+      "path": "/battery/repeated-discharge",
+      "url": "https://khodrochare.ir/battery/repeated-discharge",
+      "status": 200,
+      "words": 1416,
+      "title": "خالی شدن مکرر باتری خودرو؛ راهنمای بررسی علت و انتخاب خدمت | خودرو چاره",
+      "description": "چرا باتری خودرو پس از توقف دوباره خالی می‌شود؟ راهنمای ثبت نشانه‌ها، بررسی باتری، مدار شارژ و مصرف خاموش توسط متخصص و انتخاب مسیر مناسب خدمت.",
+      "canonical": "https://khodrochare.ir/battery/repeated-discharge",
+      "robots": "index, follow;index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1",
+      "headings": [
+        {
+          "level": "h1",
+          "text": "خالی شدن مکرر باتری خودرو؛ راهنمای بررسی علت و انتخاب خدمت"
+        },
+        {
+          "level": "h2",
+          "text": "مسیر سریع انتخاب و هماهنگی"
+        },
+        {
+          "level": "h2",
+          "text": "خالی‌شدن دوباره باتری را به یک شرح مشخص تبدیل کنید"
+        },
+        {
+          "level": "h3",
+          "text": "مراجعه فوری یا بررسی برنامه‌ریزی‌شده؟"
+        },
+        {
+          "level": "h2",
+          "text": "باتری، شارژ و مصرف خاموش را از هم تفکیک کنید"
+        },
+        {
+          "level": "h3",
+          "text": "چه چیزی را از نتیجه آزمون بپرسیم؟"
+        },
+        {
+          "level": "h2",
+          "text": "تجهیزات افزوده و الگوی استفاده را به سابقه اضافه کنید"
+        },
+        {
+          "level": "h3",
+          "text": "یک یادداشت کاربردی برای متخصص"
+        },
+        {
+          "level": "h2",
+          "text": "باتری تازه هم به تطبیق و نصب مناسب نیاز دارد"
+        },
+        {
+          "level": "h3",
+          "text": "پیش از خرید دوباره"
+        },
+        {
+          "level": "h2",
+          "text": "انتخاب خدمت و پیگیری نتیجه بررسی"
+        },
+        {
+          "level": "h3",
+          "text": "جمع‌بندی تصمیم آگاهانه"
+        },
+        {
+          "level": "h2",
+          "text": "پرسش‌های متداول"
+        },
+        {
+          "level": "h2",
+          "text": "راهنماها و خدمات مرتبط"
+        }
+      ],
+      "links": [
+        {
+          "href": "/",
+          "anchor": "صفحه اصلی"
+        },
+        {
+          "href": "/battery",
+          "anchor": "برق و باتری"
+        },
+        {
+          "href": "/panel?next=%2Fpanel%2Fhome%3Fview%3Dservice%26service%3Droadside",
+          "anchor": "شروع درخواست بررسی باتری"
+        },
+        {
+          "href": "/app",
+          "anchor": "درخواست آنلاین در اپلیکیشن"
+        },
+        {
+          "href": "tel:02182801043",
+          "anchor": "تماس برای خدمات باتری: 02182801043"
+        },
+        {
+          "href": "/panel?next=%2Fpanel%2Fhome%3Fview%3Dservice%26service%3Droadside",
+          "anchor": "درخواست آنلاین بررسی و تعویض"
+        },
+        {
+          "href": "/panel?next=%2Fpanel%2Fhome%3Fview%3Dmarket",
+          "anchor": "مقایسه پیشنهادهای بازار قطعات"
+        },
+        {
+          "href": "/battery",
+          "anchor": "مرجع باتری خودرو و انتخاب مشخصات ←"
+        },
+        {
+          "href": "/battery/online-request",
+          "anchor": "درخواست آنلاین امداد باتری؛ ثبت و پیگیری خدمات در محل ←"
+        },
+        {
+          "href": "/battery/buying-guide",
+          "anchor": "خرید باتری خودرو؛ مقایسه مشخصات، قیمت و گارانتی ←"
+        },
+        {
+          "href": "/services/battery-replacement",
+          "anchor": "تست و تعویض باتری در محل ←"
+        },
+        {
+          "href": "/services/jump-start",
+          "anchor": "باتری‌به‌باتری و راه‌اندازی کمکی ←"
+        },
+        {
+          "href": "/guides/jump-start-or-battery-replacement",
+          "anchor": "انتخاب بین راه‌اندازی و تعویض ←"
+        },
+        {
+          "href": "/امداد-خودرو-آنلاین",
+          "anchor": "راهنمای امداد خودرو آنلاین ←"
+        },
+        {
+          "href": "/coverage",
+          "anchor": "پوشش و دسترسی محل ←"
+        },
+        {
+          "href": "/panel?next=%2Fpanel%2Fhome%3Fview%3Dservice%26service%3Droadside",
+          "anchor": "ورود و ادامه هماهنگی باتری"
+        }
+      ],
+      "schemaTypes": [
+        "AdministrativeArea",
+        "Answer",
+        "AutoRepair",
+        "Brand",
+        "BreadcrumbList",
+        "City",
+        "ContactPoint",
+        "FAQPage",
+        "ImageObject",
+        "ListItem",
+        "LocalBusiness",
+        "Offer",
+        "OfferCatalog",
+        "OpeningHoursSpecification",
+        "Person",
+        "PostalAddress",
+        "Question",
+        "Service",
+        "WebPage",
+        "WebSite"
+      ]
+    }
+  ]
+}
