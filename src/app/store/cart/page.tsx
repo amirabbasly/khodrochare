@@ -10,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function StoreCartPage() {
-  return <SubpageShell showGeneralFaq={false}><PartsStorefront cartOnly /></SubpageShell>;
+  return <SubpageShell showGeneralFaq={false} showWebServiceEntry={false}><PartsStorefront cartOnly /></SubpageShell>;
 }
