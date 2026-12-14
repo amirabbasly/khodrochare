@@ -9,6 +9,9 @@ import { cityServicePath, persianServiceRoutes } from "@/seo/internal-links";
 import type { SeoLocation } from "@/seo/locations";
 import { getService } from "@/content/services";
 
+
+
+
 function serviceLinks(citySlug: string) {
   return persianServiceRoutes.map((route) => ({ ...route, href: cityServicePath(citySlug, route.slug), service: getService(route.serviceSlug) })).filter((route) => route.service);
 }
