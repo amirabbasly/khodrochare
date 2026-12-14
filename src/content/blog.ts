@@ -34,6 +34,7 @@ import { expansionSectionsA, expansionFaqsA } from "./blog-expansion-a";
 import { expansionSectionsB } from "./blog-expansion-b";
 import { expansionSectionsC } from "./blog-expansion-c";
 import { expansionSectionsD } from "./blog-expansion-d";
+import { superAppGuides } from "./blog-superapp-guides";
 
 export const blogContentUpdatedAtIso = "2026-09-07";
 
@@ -704,6 +705,7 @@ export const blogPosts: BlogPost[] = [
   ...originalBlogPosts.map((post) => blogUpdates[post.slug]
     ? { ...post, ...blogUpdates[post.slug], updatedAtIso: blogUpdates[post.slug].updatedAtIso ?? blogContentUpdatedAtIso }
     : post),
+  ...superAppGuides,
   ...newBlogGuides,
   ...seoBoostGuides,
   ...modelGuides,
