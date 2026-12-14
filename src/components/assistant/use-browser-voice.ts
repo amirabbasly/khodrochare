@@ -107,54 +107,89 @@ export function useBrowserVoice(onTranscript: (transcript: string) => void) {
 export function useBrowserSpeechOutput() {
   const [supported, setSupported] = useState(false);
   const [speaking, setSpeaking] = useState(false);
-  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const contextRef = useRef<AudioContext | null>(null);
+  const sourceRef = useRef<AudioBufferSourceNode | null>(null);
+  const requestRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
-    setSupported("speechSynthesis" in window && "SpeechSynthesisUtterance" in window);
-    if (!("speechSynthesis" in window)) return;
-    const loadVoices = () => setVoices(window.speechSynthesis.getVoices());
-    loadVoices();
-    window.speechSynthesis.addEventListener("voiceschanged", loadVoices);
+    setSupported("AudioContext" in window || "webkitAudioContext" in window);
     return () => {
-      window.speechSynthesis.removeEventListener("voiceschanged", loadVoices);
-      window.speechSynthesis.cancel();
+      requestRef.current?.abort();
+      sourceRef.current?.stop();
+      void contextRef.current?.close();
     };
   }, []);
 
+  const prepare = useCallback(async () => {
+    const Context = window.AudioContext || (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!Context) {
+      setSupported(false);
+      setError("پخش صدای این مرورگر پشتیبانی نمی‌شود.");
+      return false;
+    }
+    contextRef.current ??= new Context();
+    if (contextRef.current.state === "suspended") await contextRef.current.resume();
+    return true;
+  }, []);
+
   const stopSpeaking = useCallback(() => {
-    window.speechSynthesis?.cancel();
+    requestRef.current?.abort();
+    requestRef.current = null;
+    try { sourceRef.current?.stop(); } catch { /* The audio may already have ended. */ }
+    sourceRef.current = null;
+    setLoading(false);
     setSpeaking(false);
   }, []);
 
   const speak = useCallback((text: string) => {
-    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
-      setSupported(false);
-      return false;
-    }
-    const availableVoices = window.speechSynthesis.getVoices();
-    const persianVoice = [...voices, ...availableVoices].find((voice) =>
-      /^(fa|per)([-_]|$)/i.test(voice.lang) || /persian|farsi/i.test(voice.name),
-    );
-    if (!persianVoice) {
-      setError("صدای فارسی روی این دستگاه فعال نیست. یک صدای فارسی به گفتار دستگاه اضافه کنید و دوباره تلاش کنید.");
-      return false;
-    }
-    window.speechSynthesis.cancel();
-    setError("");
-    const persianDigits = "۰۱۲۳۴۵۶۷۸۹";
-    const spokenText = text.replace(/[0-9]/g, (digit) => persianDigits[Number(digit)] ?? digit);
-    const utterance = new SpeechSynthesisUtterance(spokenText);
-    utterance.voice = persianVoice;
-    utterance.lang = persianVoice.lang || "fa-IR";
-    utterance.rate = 0.9;
-    utterance.pitch = 1;
-    utterance.onstart = () => setSpeaking(true);
-    utterance.onend = () => setSpeaking(false);
-    utterance.onerror = () => setSpeaking(false);
-    window.speechSynthesis.speak(utterance);
+    const run = async () => {
+      stopSpeaking();
+      setError("");
+      setLoading(true);
+      try {
+        if (!(await prepare())) return;
+        const controller = new AbortController();
+        requestRef.current = controller;
+        const response = await fetch("/api/tts", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text }),
+          signal: controller.signal,
+        });
+        if (!response.ok) {
+          const payload = await response.json().catch(() => ({})) as { error?: string };
+          throw new Error(payload.error || "تبدیل پاسخ به صدای فارسی انجام نشد.");
+        }
+        const audioBuffer = await response.arrayBuffer();
+        const audioContext = contextRef.current;
+        if (!audioContext || controller.signal.aborted) return;
+        const decoded = await audioContext.decodeAudioData(audioBuffer);
+        if (controller.signal.aborted) return;
+        const source = audioContext.createBufferSource();
+        source.buffer = decoded;
+        source.connect(audioContext.destination);
+        source.onended = () => {
+          if (sourceRef.current === source) {
+            sourceRef.current = null;
+            setSpeaking(false);
+          }
+        };
+        sourceRef.current = source;
+        source.start();
+        setSpeaking(true);
+      } catch (caught) {
+        if (caught instanceof Error && caught.name === "AbortError") return;
+        setError(caught instanceof Error ? caught.message : "پخش صدای فارسی انجام نشد.");
+      } finally {
+        setLoading(false);
+        requestRef.current = null;
+      }
+    };
+    void run();
     return true;
-  }, [voices]);
+  }, [prepare, stopSpeaking]);
 
-  return { supported, speaking, error, speak, stopSpeaking };
+  return { supported, speaking, loading, error, speak, stopSpeaking, prepare };
 }
