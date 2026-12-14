@@ -66,3 +66,9 @@
 .ps-category-button b{font-size:15px}
 @media(max-width:720px){.ps-category-cards{grid-template-columns:1fr;gap:12px}.ps-category-card,.ps-category-overlay{min-height:170px}.ps-category-overlay{padding:18px 18px 18px 22%}.ps-category-overlay>strong{font-size:15px}.ps-category-grid>.ps-section-title>p{display:none}}
 @media(prefers-reduced-motion:reduce){.ps-category-banner-image{transition:none}}
+.ps-category-card{aspect-ratio:2.45/1;min-height:150px}
+.ps-category-banner-image{object-position:left center}
+.ps-category-overlay{min-height:100%;gap:8px;padding:14px 18px 14px 31%}
+.ps-category-overlay>strong{max-width:300px;font-size:clamp(13px,1.2vw,16px);line-height:1.65}
+.ps-category-button{min-height:33px;padding:6px 13px}
+@media(max-width:720px){.ps-category-card{aspect-ratio:2.35/1;min-height:140px}.ps-category-overlay{min-height:100%;padding:12px 14px 12px 28%}.ps-category-overlay>strong{font-size:14px}.ps-category-chip{font-size:9px}.ps-category-button{min-height:31px;font-size:10px}}
