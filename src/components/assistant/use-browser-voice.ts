@@ -107,10 +107,19 @@ export function useBrowserVoice(onTranscript: (transcript: string) => void) {
 export function useBrowserSpeechOutput() {
   const [supported, setSupported] = useState(false);
   const [speaking, setSpeaking] = useState(false);
+  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     setSupported("speechSynthesis" in window && "SpeechSynthesisUtterance" in window);
-    return () => window.speechSynthesis?.cancel();
+    if (!("speechSynthesis" in window)) return;
+    const loadVoices = () => setVoices(window.speechSynthesis.getVoices());
+    loadVoices();
+    window.speechSynthesis.addEventListener("voiceschanged", loadVoices);
+    return () => {
+      window.speechSynthesis.removeEventListener("voiceschanged", loadVoices);
+      window.speechSynthesis.cancel();
+    };
   }, []);
 
   const stopSpeaking = useCallback(() => {
@@ -123,16 +132,29 @@ export function useBrowserSpeechOutput() {
       setSupported(false);
       return false;
     }
+    const availableVoices = window.speechSynthesis.getVoices();
+    const persianVoice = [...voices, ...availableVoices].find((voice) =>
+      /^(fa|per)([-_]|$)/i.test(voice.lang) || /persian|farsi/i.test(voice.name),
+    );
+    if (!persianVoice) {
+      setError("صدای فارسی روی این دستگاه فعال نیست. یک صدای فارسی به گفتار دستگاه اضافه کنید و دوباره تلاش کنید.");
+      return false;
+    }
     window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = "fa-IR";
-    utterance.rate = 0.95;
+    setError("");
+    const persianDigits = "۰۱۲۳۴۵۶۷۸۹";
+    const spokenText = text.replace(/[0-9]/g, (digit) => persianDigits[Number(digit)] ?? digit);
+    const utterance = new SpeechSynthesisUtterance(spokenText);
+    utterance.voice = persianVoice;
+    utterance.lang = persianVoice.lang || "fa-IR";
+    utterance.rate = 0.9;
+    utterance.pitch = 1;
     utterance.onstart = () => setSpeaking(true);
     utterance.onend = () => setSpeaking(false);
     utterance.onerror = () => setSpeaking(false);
     window.speechSynthesis.speak(utterance);
     return true;
-  }, []);
+  }, [voices]);
 
-  return { supported, speaking, speak, stopSpeaking };
+  return { supported, speaking, error, speak, stopSpeaking };
 }
