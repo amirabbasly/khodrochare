@@ -25,7 +25,7 @@ export function ContactForm() {
       </div>
       <label className="text-xs font-bold text-slate-600">موضوع<select name="subject" required defaultValue="" className="form-control mt-2"><option value="" disabled>موضوع پیام را انتخاب کنید</option><option>درخواست راهنمایی</option><option>پیگیری خدمت</option><option>پیشنهاد همکاری</option><option>انتقاد یا شکایت</option><option>سایر موارد</option></select></label>
       <label className="text-xs font-bold text-slate-600">متن پیام<textarea name="message" required rows={6} className="form-control mt-2 min-h-36 py-3" placeholder="لطفاً توضیحات لازم را بنویسید." /></label>
-      <div className="flex flex-wrap items-center gap-4"><button type="submit" className="inline-flex min-h-12 items-center justify-center rounded-lg bg-brand-orange px-6 text-sm font-black text-white shadow-orange">ارسال از طریق ایمیل</button><p className="text-xs leading-6 text-slate-500">برای امداد فوری از فرم استفاده نکنید؛ با 02182801043 تماس بگیرید.</p></div>
+      <div className="flex flex-wrap items-center gap-4"><button type="submit" className="landing-action-primary">ارسال از طریق ایمیل</button><p className="text-xs leading-6 text-slate-500">برای امداد فوری از فرم استفاده نکنید؛ با 02182801043 تماس بگیرید.</p></div>
       {notice ? <p role="status" className="rounded-lg bg-emerald-50 p-3 text-xs leading-6 text-emerald-800">{notice}</p> : null}
     </form>
   );

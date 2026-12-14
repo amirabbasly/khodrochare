@@ -143,7 +143,7 @@ export function itemListSchema({ name, path, items }: { name: string; path: stri
   };
 }
 
-export function articleSchema({ title, description, path, image, publishedAt, modifiedAt, section, keywords, timeRequired, wordCount, citations }: { title: string; description: string; path: string; image: string; publishedAt: string; modifiedAt?: string; section?: string; keywords?: string[]; timeRequired?: string; wordCount?: number; citations?: { title: string; url: string }[] }) {
+export function articleSchema({ title, description, path, image, publishedAt, modifiedAt, section, keywords, timeRequired, wordCount, citations, author }: { title: string; description: string; path: string; image: string; publishedAt: string; modifiedAt?: string; section?: string; keywords?: string[]; timeRequired?: string; wordCount?: number; citations?: { title: string; url: string }[]; author?: { name: string; role: string; path: string } }) {
   const url = `${siteUrl}${encodeURI(path)}`;
   return {
     "@context": "https://schema.org",
@@ -163,7 +163,7 @@ export function articleSchema({ title, description, path, image, publishedAt, mo
     ...(timeRequired ? { timeRequired } : {}),
     ...(wordCount ? { wordCount } : {}),
     ...(citations?.length ? { citation: citations.map((source) => ({ "@type": "WebPage", name: source.title, url: source.url })) } : {}),
-    author: { "@id": `${siteUrl}/#organization` },
+    author: author ? { "@type": "Person", "@id": `${siteUrl}${encodeURI(author.path)}#${encodeURIComponent(author.name)}`, name: author.name, jobTitle: author.role, url: `${siteUrl}${encodeURI(author.path)}`, worksFor: { "@id": `${siteUrl}/#organization` } } : { "@id": `${siteUrl}/#organization` },
     publisher: { "@id": `${siteUrl}/#organization` },
     inLanguage: "fa-IR",
   };
@@ -188,6 +188,7 @@ export function personSchema({ name, role, bio, image, path }: { name: string; r
   return {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": `${siteUrl}${encodeURI(path)}#${encodeURIComponent(name)}`,
     name,
     jobTitle: role,
     description: bio,
