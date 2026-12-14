@@ -2,35 +2,16 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-type RecognitionAlternative = { transcript: string };
-type RecognitionResult = ArrayLike<RecognitionAlternative> & { isFinal: boolean };
-type RecognitionEvent = { resultIndex: number; results: ArrayLike<RecognitionResult> };
-type RecognitionErrorEvent = { error: string };
-type BrowserRecognition = {
-  lang: string;
-  continuous: boolean;
-  interimResults: boolean;
-  onresult: ((event: RecognitionEvent) => void) | null;
-  onerror: ((event: RecognitionErrorEvent) => void) | null;
-  onend: (() => void) | null;
-  start(): void;
-  stop(): void;
-  abort(): void;
-};
-type BrowserRecognitionConstructor = new () => BrowserRecognition;
-
-declare global {
-  interface Window {
-    SpeechRecognition?: BrowserRecognitionConstructor;
-    webkitSpeechRecognition?: BrowserRecognitionConstructor;
-  }
-}
-
 export function useBrowserVoice(onTranscript: (transcript: string) => void) {
-  const recognitionRef = useRef<BrowserRecognition | null>(null);
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const chunksRef = useRef<Blob[]>([]);
+  const abortRef = useRef<AbortController | null>(null);
+  const stopTimerRef = useRef<number | null>(null);
   const transcriptHandlerRef = useRef(onTranscript);
   const [supported, setSupported] = useState(false);
   const [listening, setListening] = useState(false);
+  const [processing, setProcessing] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -38,16 +19,18 @@ export function useBrowserVoice(onTranscript: (transcript: string) => void) {
   }, [onTranscript]);
 
   useEffect(() => {
-    setSupported(Boolean(window.SpeechRecognition || window.webkitSpeechRecognition));
+    setSupported("MediaRecorder" in window && Boolean(navigator.mediaDevices?.getUserMedia));
     return () => {
-      recognitionRef.current?.abort();
-      recognitionRef.current = null;
+      abortRef.current?.abort();
+      if (stopTimerRef.current !== null) window.clearTimeout(stopTimerRef.current);
+      if (recorderRef.current && recorderRef.current.state !== "inactive") recorderRef.current.stop();
+      streamRef.current?.getTracks().forEach((track) => track.stop());
     };
   }, []);
 
   const stopListening = useCallback(() => {
-    recognitionRef.current?.stop();
-    setListening(false);
+    if (stopTimerRef.current !== null) { window.clearTimeout(stopTimerRef.current); stopTimerRef.current = null; }
+    if (recorderRef.current && recorderRef.current.state !== "inactive") recorderRef.current.stop();
   }, []);
 
   const toggleListening = useCallback(() => {
@@ -55,53 +38,79 @@ export function useBrowserVoice(onTranscript: (transcript: string) => void) {
       stopListening();
       return;
     }
-
-    const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!Recognition) {
+    if (!("MediaRecorder" in window) || !navigator.mediaDevices?.getUserMedia) {
       setSupported(false);
-      setError("تشخیص گفتار در این مرورگر پشتیبانی نمی‌شود. لطفاً متن را تایپ کنید.");
+      setError("ضبط صدا در این مرورگر پشتیبانی نمی‌شود. لطفاً متن را تایپ کنید.");
       return;
     }
 
     setError("");
-    const recognition = new Recognition();
-    recognition.lang = "fa-IR";
-    recognition.continuous = false;
-    recognition.interimResults = false;
-    recognition.onresult = (event) => {
-      const transcript = Array.from({ length: event.results.length }, (_, index) => {
-        const result = event.results[index];
-        return result?.isFinal ? result[0]?.transcript ?? "" : "";
-      }).join(" ").trim();
-      if (transcript) transcriptHandlerRef.current(transcript);
-    };
-    recognition.onerror = (event) => {
-      const messages: Record<string, string> = {
-        "not-allowed": "اجازهٔ میکروفون داده نشد. دسترسی میکروفون را در تنظیمات مرورگر فعال کنید.",
-        "service-not-allowed": "سرویس تشخیص گفتار در مرورگر مجاز نیست.",
-        "no-speech": "صدایی دریافت نشد؛ دوباره تلاش کنید.",
-        "audio-capture": "میکروفونی پیدا نشد یا میکروفون در دسترس نیست.",
-        network: "ارتباط سرویس تشخیص گفتار برقرار نشد؛ اتصال اینترنت را بررسی کنید.",
+    void navigator.mediaDevices.getUserMedia({ audio: true }).then((stream) => {
+      streamRef.current = stream;
+      chunksRef.current = [];
+      const candidates = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"];
+      const mimeType = candidates.find((candidate) => MediaRecorder.isTypeSupported(candidate));
+      const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+      recorderRef.current = recorder;
+      recorder.ondataavailable = (event) => { if (event.data.size) chunksRef.current.push(event.data); };
+      recorder.onerror = () => {
+        setError("ضبط صدا ناموفق بود؛ دوباره تلاش کنید.");
+        setListening(false);
+        setProcessing(false);
+        stream.getTracks().forEach((track) => track.stop());
       };
-      setError(messages[event.error] ?? "تشخیص گفتار با خطا روبه‌رو شد؛ دوباره تلاش کنید.");
-      setListening(false);
-    };
-    recognition.onend = () => {
-      setListening(false);
-      recognitionRef.current = null;
-    };
-    recognitionRef.current = recognition;
-    try {
-      recognition.start();
+      recorder.onstop = () => {
+        if (stopTimerRef.current !== null) { window.clearTimeout(stopTimerRef.current); stopTimerRef.current = null; }
+        const blob = new Blob(chunksRef.current, { type: recorder.mimeType || "audio/webm" });
+        stream.getTracks().forEach((track) => track.stop());
+        streamRef.current = null;
+        recorderRef.current = null;
+        setListening(false);
+        if (!blob.size) {
+          setError("صدایی ضبط نشد؛ دوباره تلاش کنید.");
+          return;
+        }
+        if (blob.size > 10_000_000) {
+          setError("فایل صوتی بزرگ است؛ کوتاه‌تر صحبت کنید و دوباره تلاش کنید.");
+          return;
+        }
+        void transcribe(blob);
+      };
+      recorder.start();
       setListening(true);
-    } catch {
-      recognitionRef.current = null;
+      stopTimerRef.current = window.setTimeout(() => {
+        if (recorder.state !== "inactive") recorder.stop();
+      }, 60_000);
+    }).catch((caught: unknown) => {
       setListening(false);
-      setError("شروع میکروفون ممکن نشد. دسترسی مرورگر را بررسی و دوباره تلاش کنید.");
+      const denied = caught instanceof DOMException && (caught.name === "NotAllowedError" || caught.name === "SecurityError");
+      setError(denied ? "اجازهٔ میکروفون داده نشد. دسترسی میکروفون را در مرورگر فعال کنید." : "میکروفون در دسترس نیست؛ اتصال و اجازهٔ دسترسی آن را بررسی کنید.");
+    });
+
+    async function transcribe(blob: Blob) {
+      setProcessing(true);
+      setError("");
+      const controller = new AbortController();
+      abortRef.current = controller;
+      try {
+        const extension = blob.type.includes("mp4") ? "m4a" : "webm";
+        const form = new FormData();
+        form.append("audio", blob, `voice-question.${extension}`);
+        const response = await fetch("/api/transcribe", { method: "POST", body: form, signal: controller.signal });
+        const payload = await response.json() as { text?: string; error?: string };
+        if (!response.ok || !payload.text?.trim()) throw new Error(payload.error || "متن گفتار از سرویس دریافت نشد.");
+        transcriptHandlerRef.current(payload.text.trim());
+      } catch (caught) {
+        if (caught instanceof Error && caught.name === "AbortError") return;
+        setError(caught instanceof Error ? caught.message : "تبدیل گفتار به متن ناموفق بود.");
+      } finally {
+        abortRef.current = null;
+        setProcessing(false);
+      }
     }
   }, [listening, stopListening]);
 
-  return { supported, listening, error, setError, toggleListening, stopListening };
+  return { supported, listening, processing, error, setError, toggleListening, stopListening };
 }
 
 export function useBrowserSpeechOutput() {
