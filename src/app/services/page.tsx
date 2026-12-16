@@ -36,22 +36,22 @@ export default function ServicesPage() {
           </Link>
         ))}
       </section>
-      <section id="service-modules" className="site-container mt-12 rounded-2xl border border-slate-200 bg-white p-6 shadow-card md:p-9" dir="rtl" aria-labelledby="service-modules-title">
+      <section id="service-modules" className="site-container mt-12 min-w-0 rounded-2xl border border-slate-200 bg-white p-3 shadow-card sm:p-5 md:p-9" dir="rtl" aria-labelledby="service-modules-title">
         <div className="max-w-3xl">
           <p className="text-xs font-black text-brand-orange">خدمات اپلیکیشن و مسیرهای آنلاین</p>
-          <h2 id="service-modules-title" className="mt-2 text-2xl font-black md:text-3xl">همه ماژول‌های خدمات خودرو چاره</h2>
+          <h2 id="service-modules-title" className="mt-2 text-xl font-black leading-tight sm:text-2xl md:text-3xl">همه ماژول‌های خدمات خودرو چاره</h2>
           <p className="mt-3 text-sm leading-8 text-slate-600">از استعلام‌های خودرویی و پرداخت‌ها تا امداد و نگهداری، خریدوفروش، واردات و قطعات؛ فهرست زیر ماژول‌های ارائه‌شده در تجربه دیجیتال خودرو چاره را بر اساس موضوع نشان می‌دهد. برای جزئیات هر موضوع، راهنمای مرتبط را ببینید؛ فعال‌بودن ثبت نهایی هر درخواست در پنل و شرایط همان خدمت مشخص می‌شود.</p>
         </div>
-        <div className="mt-7 grid gap-6 lg:grid-cols-2">
+        <div className="mt-5 grid min-w-0 gap-3 sm:mt-7 sm:gap-5 lg:grid-cols-2">
           {serviceCategories.map((category) => {
             const categoryPath = category.id === "payments" || category.id === "documents" ? "/vehicle-inquiries" : category.id === "trade" ? "/car-market" : category.id === "parts" ? "/store" : category.id === "motor" ? "/services" : category.id === "insurance" ? "/app" : "/services";
-            return <section key={category.id} id={`module-${category.id}`} className="min-w-0 rounded-xl border border-slate-200 p-5">
-              <h3 className="text-lg font-extrabold">{category.title}</h3>
-              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                {menuServices.filter((service) => service.category === category.id).map((service) => <li key={service.id} className="rounded-lg bg-slate-50 p-3">
-                  <h4 className="font-bold text-ink">{service.title}</h4>
-                  <p className="mt-1 text-xs leading-6 text-slate-600">{service.description}</p>
-                  <Link href={service.guide ?? categoryPath} className="mt-2 inline-flex min-h-9 items-center text-xs font-bold text-brand-orange">{service.guide ? "راهنمای این خدمت ←" : `جزئیات ${category.title} ←`}</Link>
+            return <section key={category.id} id={`module-${category.id}`} className="min-w-0 rounded-xl border border-slate-200 p-3 sm:p-5">
+              <h3 className="truncate text-sm font-extrabold sm:text-lg">{category.title}</h3>
+              <ul className="mt-3 grid min-w-0 grid-cols-2 gap-2 sm:mt-4 sm:gap-3">
+                {menuServices.filter((service) => service.category === category.id).map((service) => <li key={service.id} className="min-w-0 overflow-hidden rounded-lg bg-slate-50 p-2 sm:p-3">
+                  <h4 className="truncate text-[11px] font-bold leading-5 text-ink sm:text-sm">{service.title}</h4>
+                  <p className="mt-1 line-clamp-2 text-[10px] leading-4 text-slate-600 sm:text-xs sm:leading-6">{service.description}</p>
+                  <Link href={service.guide ?? categoryPath} className="mt-1 inline-flex min-h-8 max-w-full items-center truncate text-[10px] font-bold leading-4 text-brand-orange sm:mt-2 sm:min-h-9 sm:text-xs">{service.guide ? "راهنمای این خدمت ←" : `جزئیات ${category.title} ←`}</Link>
                 </li>)}
               </ul>
             </section>;
