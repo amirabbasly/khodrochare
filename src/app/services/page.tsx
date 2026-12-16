@@ -3,6 +3,7 @@ import { BrandedImage as Image } from "@/components/site/branded-image";
 import { CompanyOverview } from "@/components/site/company-overview";
 import Link from "next/link";
 import { Icon } from "@/components/home/home-ui";
+import { ServiceMenuIcon } from "@/components/home/service-menu-icon";
 import { SubpageShell } from "@/components/site/subpage-shell";
 import { services } from "@/content/services";
 import { menuServices, serviceCategories } from "@/content/service-menu";
@@ -42,12 +43,15 @@ export default function ServicesPage() {
           <h2 id="service-modules-title" className="mt-2 text-xl font-black leading-tight sm:text-2xl md:text-3xl">همه ماژول‌های خدمات خودرو چاره</h2>
           <p className="mt-3 text-sm leading-8 text-slate-600">از استعلام‌های خودرویی و پرداخت‌ها تا امداد و نگهداری، خریدوفروش، واردات و قطعات؛ فهرست زیر ماژول‌های ارائه‌شده در تجربه دیجیتال خودرو چاره را بر اساس موضوع نشان می‌دهد. برای جزئیات هر موضوع، راهنمای مرتبط را ببینید؛ فعال‌بودن ثبت نهایی هر درخواست در پنل و شرایط همان خدمت مشخص می‌شود.</p>
         </div>
-        <div className="mt-5 grid min-w-0 gap-3 sm:mt-7 sm:gap-5 lg:grid-cols-2">
+        <div className="mt-5 grid min-w-0 grid-cols-3 gap-2 sm:mt-7 sm:gap-3 lg:grid-cols-2 lg:gap-5">
           {serviceCategories.map((category) => {
             const categoryPath = category.id === "payments" || category.id === "documents" ? "/vehicle-inquiries" : category.id === "trade" ? "/car-market" : category.id === "parts" ? "/store" : category.id === "motor" ? "/services" : category.id === "insurance" ? "/app" : "/services";
-            return <section key={category.id} id={`module-${category.id}`} className="min-w-0 rounded-xl border border-slate-200 p-3 sm:p-5">
-              <h3 className="truncate text-sm font-extrabold sm:text-lg">{category.title}</h3>
-              <ul className="mt-3 grid min-w-0 grid-cols-2 gap-2 sm:mt-4 sm:gap-3">
+            return <section key={category.id} id={`module-${category.id}`} className="min-w-0 rounded-xl border border-slate-200 p-2 sm:p-3 lg:p-5">
+              <div className="flex min-h-[76px] flex-col items-center justify-center gap-1 text-center lg:min-h-0 lg:flex-row lg:justify-start lg:gap-2 lg:text-right">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-orange-50 text-brand-orange sm:h-8 sm:w-8"><ServiceMenuIcon kind={category.icon} /></span>
+                <h3 className="line-clamp-2 min-w-0 text-[10px] font-extrabold leading-4 sm:text-xs lg:text-lg">{category.title}</h3>
+              </div>
+              <ul className="mt-4 hidden min-w-0 grid-cols-2 gap-3 lg:grid">
                 {menuServices.filter((service) => service.category === category.id).map((service) => <li key={service.id} className="min-w-0 overflow-hidden rounded-lg bg-slate-50 p-2 sm:p-3">
                   <h4 className="truncate text-[11px] font-bold leading-5 text-ink sm:text-sm">{service.title}</h4>
                   <p className="mt-1 line-clamp-2 text-[10px] leading-4 text-slate-600 sm:text-xs sm:leading-6">{service.description}</p>
