@@ -3,10 +3,10 @@
 
 
 import { BrandedImage as Image } from "@/components/site/branded-image";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/home/home-ui";
 import { businessFacts } from "@/content/business";
+import { customerBazaarUrl } from "@/content/app-links";
 
 // Show once per document load, including refresh; client navigation does not repeat.
 const showAfterMs = 1500;
@@ -95,14 +95,16 @@ export function WelcomeModal() {
             <span className="inline-flex items-center gap-2"><Icon name="phone" size={18} /> تماس سریع</span>
             <bdi>{businessFacts.emergencyPhone}</bdi>
           </a>
-          <Link
-            href="/app"
+          <a
+            href={customerBazaarUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             onClick={dismiss}
             className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/5 px-3 py-3 text-center text-xs font-bold leading-6 text-white transition hover:border-orange-300/60 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange"
           >
-            <Icon name="download" size={16} className="shrink-0" />
-            ادامه برای نصب اپلیکیشن و مراجعه به سایت
-          </Link>
+            <Image src="/images/social/cafebazaar.svg" alt="" aria-hidden="true" width={20} height={20} className="shrink-0" />
+            نصب اپلیکیشن از بازار
+          </a>
         </div>
       </div>
     </aside>
