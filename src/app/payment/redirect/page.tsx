@@ -33,5 +33,8 @@ export default async function PaymentRedirectPage({ searchParams }: { searchPara
     </main>;
   }
 
-  return <ContinuePayment target={target} />;
+  return <>
+    <meta httpEquiv="refresh" content={`0;url=${target}`} />
+    <ContinuePayment target={target} />
+  </>;
 }

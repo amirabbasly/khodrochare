@@ -8,10 +8,11 @@ export function ContinuePayment({ target }: { target: string }) {
   }, [target]);
 
   return (
-    <main dir="rtl" className="mx-auto flex min-h-screen max-w-xl flex-col items-center justify-center gap-4 px-6 text-center">
-      <h1 className="text-2xl font-black">در حال انتقال به درگاه پرداخت</h1>
-      <p>لطفاً چند لحظه صبر کنید و این صفحه را نبندید.</p>
-      <a className="font-bold underline" href={target}>اگر انتقال انجام نشد، ادامه پرداخت را انتخاب کنید.</a>
+    <main dir="rtl" aria-busy="true" className="payment-redirect-screen">
+      <span className="payment-redirect-spinner" role="status" aria-label="در حال انتقال به درگاه پرداخت" />
+      <h1>در حال انتقال به درگاه پرداخت</h1>
+      <p>لطفاً چند لحظه صبر کنید؛ در حال اتصال امن به درگاه هستیم.</p>
+      <a href={target}>اگر انتقال انجام نشد، برای ادامه پرداخت اینجا بزنید.</a>
     </main>
   );
 }

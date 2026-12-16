@@ -1,7 +1,7 @@
 import { persianServiceRoutes } from "@/seo/internal-links";
 import type { ContentLink, Question } from "@/components/seo/landing-ui";
 
-export const tehranRevision = { iso: "2026-10-17", label: "۲۵ مهر ۱۴۰۵" };
+export const tehranRevision = { iso: "2026-12-16", label: "۲۵ آذر ۱۴۰۵" };
 export type TehranServiceGuide = {
   title: string; description: string; intent: string;
   sections: { title: string; paragraphs: string[] }[];

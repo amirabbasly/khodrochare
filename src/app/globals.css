@@ -1515,3 +1515,10 @@ html[data-theme="dark"] :is(.brand-showcase-card, .landing-glass-link, .service-
   .feedback-story-card { align-items: stretch; flex-direction: column; gap: 14px; margin: 18px 0; padding: 18px; }
   .feedback-story-card h3 { font-size: 16px; }
 }
+ .payment-redirect-screen{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:#091321;color:#f5f7fa;text-align:center;font-family:inherit}
+.payment-redirect-screen h1{margin:8px 0 0;font-size:clamp(20px,5vw,28px);font-weight:800}
+.payment-redirect-screen p{margin:0;color:#b9c4d2;font-size:14px;line-height:1.9}
+.payment-redirect-screen a{margin-top:8px;color:#f2b544;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.payment-redirect-spinner{width:54px;height:54px;border:4px solid #435064;border-top-color:#f2b544;border-radius:50%;animation:payment-redirect-spin .8s linear infinite}
+@keyframes payment-redirect-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.payment-redirect-spinner{animation-duration:1.8s}}

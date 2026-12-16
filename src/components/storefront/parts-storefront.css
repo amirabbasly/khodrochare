@@ -72,3 +72,4 @@
 .ps-category-overlay>strong{max-width:300px;font-size:clamp(13px,1.2vw,16px);line-height:1.65}
 .ps-category-button{min-height:33px;padding:6px 13px}
 @media(max-width:720px){.ps-category-card{aspect-ratio:2.35/1;min-height:140px}.ps-category-overlay{min-height:100%;padding:12px 14px 12px 28%}.ps-category-overlay>strong{font-size:14px}.ps-category-chip{font-size:9px}.ps-category-button{min-height:31px;font-size:10px}}
+.ps-payment-method{display:grid;gap:10px;margin:14px 0;padding:14px;border:1px solid rgba(147,169,197,.25);border-radius:14px;background:rgba(10,25,44,.5)}.ps-payment-method legend{padding-inline:6px;font-weight:700}.ps-payment-method label{display:flex;align-items:center;gap:8px}.ps-payment-method input{accent-color:#63d7b2}.ps-payment-method a{width:max-content;color:#8ddbc0;text-decoration:underline}

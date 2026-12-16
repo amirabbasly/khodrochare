@@ -10,7 +10,7 @@ export type Banner={id:string;title:string;subtitle:string;imageUrl:string;linkU
 export type Catalog={featuredAvailability?:import('./FeaturedCapacity').Capacity;walletPaymentAvailable?:boolean;plans:Plan[];banners:Banner[];paymentMode:string;tariffNotice:string};
 export type Page={items:Listing[];featured?:Listing[];total:number;page:number;limit:number};
 export type Estimate={sampleCount:number;isEstimate:boolean;min:number|null;max:number|null;average:number|null;median:number|null;suggested:number|null;notice?:string;source:string;criteria:string;checkedAt:string};
-export type Order={paymentMethod?:string;id:string;listingId:string;status:string;mode:string;amountToman:number;refId?:string;planName:string;errorCode?:string;url?:string};
+export type Order={walletCredited?:boolean;paymentMethod?:string;id:string;listingId:string;status:string;mode:string;amountToman:number;refId?:string;planName:string;errorCode?:string;url?:string};
 export const money=(n?:number|null)=>n==null?'قیمت ثبت نشده':n===0?'رایگان':n.toLocaleString('fa-IR')+' تومان';
 export const number=(n?:number)=>n==null?'—':n.toLocaleString('fa-IR');
-export const states:Record<string,string>={DRAFT:'پیش‌نویس',PENDING_REVIEW:'در صف بررسی',REJECTED:'ردشده؛ نیازمند اصلاح',PUBLISHED:'منتشرشده',BLOCKED:'متوقف‌شده',SOLD:'فروخته‌شده',VERIFIED:'پرداخت تأییدشده',PENDING:'در انتظار پرداخت',CREATING:'در حال اتصال به درگاه',FAILED:'ناموفق',CANCELLED:'انصراف از پرداخت',REVIEW_REQUIRED:'نیازمند بررسی پشتیبانی'};
+export const states:Record<string,string>={DRAFT:'پیش‌نویس',PENDING_REVIEW:'در صف بررسی',REJECTED:'ردشده؛ نیازمند اصلاح',PUBLISHED:'منتشرشده',BLOCKED:'متوقف‌شده',SOLD:'فروخته‌شده',VERIFIED:'پرداخت تأییدشده',PENDING:'در انتظار پرداخت',CREATING:'در حال اتصال به درگاه',FAILED:'ناموفق',CANCELLED:'انصراف از پرداخت',WALLET_REFUNDED:'بازپرداخت به کیف پول',REVIEW_REQUIRED:'نیازمند بررسی پشتیبانی'};

@@ -1615,6 +1615,36 @@
   line-height: 1.4;
 }
 
+.customer-portal .service-card--parts-import {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.customer-portal .service-partner-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: -4px;
+  color: #728397;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.customer-portal .service-partner-mark > span {
+  display: grid;
+  width: 14px;
+  height: 14px;
+  place-items: center;
+  border: 1.5px solid #71849a;
+  border-radius: 50%;
+  color: #526a83;
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+}
+
 /* ───── main services (4 hero services in one line) ───── */
 .customer-portal .main-services-grid {
   display: grid;

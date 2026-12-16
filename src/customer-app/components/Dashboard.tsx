@@ -6,6 +6,7 @@ import {WalletPanel} from "./WalletPanel";
 import {useWallet} from "@/customer-app/lib/use-wallet";
 
 import Image from "next/image";
+import Link from "next/link";
 import { usePendingFeature } from "./PendingFeature";
 import { SupportTickets } from "./SupportTickets";
 import { ServiceReminders } from "./ServiceReminders";
@@ -357,10 +358,16 @@ function HomeView({
         <SectionTitle
           title="بقیه خدمات"
           caption="هر نیازی، فقط با چند لمس فاصله دارد."
-          action={<span className="service-count"><Icon name="sparkles" size={12} /> {moreServices.length + 1} خدمت دیگر</span>}
+          action={<span className="service-count"><Icon name="sparkles" size={12} /> {moreServices.length + 2} خدمت دیگر</span>}
         />
         <div className="services-grid">
           {moreServices.map((service, index) => <ServiceCard key={service.id} service={service} onClick={() => onService(service)} delay={index * 0.18} />)}
+          <Link className="service-card service-card--parts-import" href="/panel/imports/parts" aria-label="ثبت درخواست واردات قطعات خاص">
+            <ServiceIllustration type="parts-import" size="md" delay={moreServices.length * 0.18} />
+            <span className="service-partner-mark" aria-label="شریک تجاری: اوکیان"><span aria-hidden="true">O</span> اوکیان</span>
+            <span className="service-name">واردات قطعات خاص</span>
+            <span className="service-note">ثبت درخواست تأمین قطعه</span>
+          </Link>
           <button className="service-card service-card--more" aria-haspopup="dialog" type="button" onClick={showPendingFeature}>
             <MoreDots3D delay={0.4} />
             <span className="service-name">بیشتر</span>
