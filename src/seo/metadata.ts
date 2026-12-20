@@ -22,9 +22,19 @@ export function absoluteUrl(path: string) {
  * always get a JPEG. Run `npm run og:images` after adding new artwork.
  */
 export function ogImagePath(image: string) {
-  if (!image.startsWith("/images/") || image.startsWith("/images/og/")) return image;
-  const fileName = image.split("/").pop() ?? "";
-  const baseName = fileName.replace(/\.[^.]+$/, "");
+  let pathname: string;
+  try {
+    const url = new URL(image, siteUrl);
+    if (url.origin !== siteUrl) return image;
+    pathname = url.pathname;
+  } catch {
+    return image;
+  }
+  if (!pathname.startsWith("/images/") || pathname.startsWith("/images/og/")) return image;
+  const fileName = pathname.split("/").pop() ?? "";
+  // Branded product packshots do not have a social-JPEG twin; use the matching
+  // category artwork for Open Graph while keeping the branded image in-page.
+  const baseName = fileName.replace(/\.[^.]+$/, "").replace(/-branded$/, "");
   return baseName ? `/images/og/${baseName}.jpg` : image;
 }
 

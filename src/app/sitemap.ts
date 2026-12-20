@@ -43,7 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/team"), changeFrequency: "monthly", priority: 0.5 },
     { url: absoluteUrl("/safir"), changeFrequency: "monthly", priority: 0.7 },
     { url: absoluteUrl("/battery"), changeFrequency: "monthly", priority: 0.8 },
-    { url: absoluteUrl("/"), changeFrequency: "daily", priority: 1, images: [absoluteUrl("/images/company/roadside.webp")] },
+    { url: absoluteUrl("/"), changeFrequency: "daily", priority: 1, images: [absoluteUrl("/images/hero-roadside.webp")] },
     { url: absoluteUrl("/services"), changeFrequency: "weekly", priority: 0.9 },
     { url: absoluteUrl("/coverage"), changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/blog"), changeFrequency: "weekly", priority: 0.8 },

@@ -22,7 +22,7 @@ export default function manifest(): MetadataRoute.Manifest {
       { src: "/app-icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
     ],
     shortcuts: [
-      { name: "درخواست امداد خودرو", short_name: "درخواست امداد", url: "/#request", icons: [{ src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }] },
+      { name: "درخواست امداد خودرو", short_name: "درخواست امداد", url: "/امداد-خودرو-آنلاین#request", icons: [{ src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }] },
       { name: "خدمات خودرو", short_name: "خدمات", url: "/services", icons: [{ src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }] },
       { name: "دستیار هوشمند", short_name: "دستیار", url: "/assistant", icons: [{ src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }] },
     ],

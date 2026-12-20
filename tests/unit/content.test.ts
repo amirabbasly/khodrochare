@@ -80,7 +80,7 @@ test("unverified competitor-matching testimonials and self-serving aggregate are
 
 test("every article has decision depth without a word-count padding target", () => {
   assert.ok(blogPosts.length >= 67);
-  assert.equal(Object.keys(supplementalArticleSections).length, 61);
+  assert.equal(Object.keys(supplementalArticleSections).length, 69);
   for (const post of blogPosts) {
     const sectionWords = [...post.sections, ...(supplementalArticleSections[post.slug] ?? [])].map(sectionText).join(" ").trim().split(/\s+/u).length;
     const faqWords = (post.faqs ?? []).map((faq) => `${faq.question} ${faq.answer}`.trim().split(/\s+/u).length).reduce((a, b) => a + b, 0);
@@ -90,7 +90,7 @@ test("every article has decision depth without a word-count padding target", () 
 test("blog internal linking is extensive: 90+ contextual rules, cap 18, full commercial coverage", async () => {
   const page = await readFile(new URL("../../src/app/blog/[slug]/page.tsx", import.meta.url), "utf8");
   assert.ok((page.match(/\{ phrase:/g) ?? []).length >= 90, "contextual rules below 90");
-  assert.ok(page.includes("used.size < 18"), "contextual cap is not 18");
+  assert.match(page, /const MAX_ARTICLE_INTERNAL_LINKS = 5;/, "contextual cap no longer matches the five-link editorial limit");
   for (const post of blogPosts) {
     if (!post.links?.length) assert.ok(page.includes(`"${post.slug}": [`), `${post.slug}: no commercial links fallback`);
   }
