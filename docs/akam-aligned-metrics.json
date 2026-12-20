@@ -1,0 +1,344 @@
+[
+  {
+    "width": 390,
+    ".chareh-reference-header-inner": {
+      "x": 18,
+      "y": 0,
+      "width": 354,
+      "height": 72,
+      "columns": "none",
+      "gap": "5px",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "display": "flex"
+    },
+    ".chareh-hero": {
+      "x": 0,
+      "y": 72,
+      "width": 390,
+      "height": 390,
+      "columns": "none",
+      "gap": "normal",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "display": "block"
+    },
+    ".chareh-hero-inner": {
+      "x": 12,
+      "y": 72,
+      "width": 366,
+      "height": 390,
+      "columns": "1fr 1.05fr",
+      "gap": "0px",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "display": "flex"
+    },
+    ".chareh-hero-copy": {
+      "x": 12,
+      "y": 72,
+      "width": 366,
+      "height": 157.1875,
+      "columns": "none",
+      "gap": "normal",
+      "padding": "17px 0px 0px",
+      "borderRadius": "0px",
+      "display": "block"
+    },
+    ".chareh-specialist": {
+      "x": 100,
+      "y": 233.1875,
+      "width": 190,
+      "height": 228.8125,
+      "columns": "none",
+      "gap": "normal",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "display": "block"
+    },
+    ".chareh-pills": {
+      "x": 20,
+      "y": 466,
+      "width": 350,
+      "height": 42.390625,
+      "columns": "none",
+      "gap": "3px",
+      "padding": "7px",
+      "borderRadius": "16px",
+      "display": "flex"
+    },
+    ".chareh-shortcuts": {
+      "x": 10,
+      "y": 568.390625,
+      "width": 370,
+      "height": 347.5,
+      "columns": "87.25px 87.25px 87.25px 87.25px",
+      "gap": "7px",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "display": "grid"
+    },
+    ".chareh-shortcut": {
+      "x": 292.75,
+      "y": 568.390625,
+      "width": 87.25,
+      "height": 79,
+      "columns": "none",
+      "gap": "5px",
+      "padding": "7px 2px",
+      "borderRadius": "13px",
+      "display": "flex"
+    },
+    ".chareh-shortcut-icon": {
+      "x": 319.375,
+      "y": 582.390625,
+      "width": 34,
+      "height": 34,
+      "columns": "34px",
+      "gap": "normal",
+      "padding": "0px",
+      "borderRadius": "11px",
+      "display": "grid"
+    },
+    ".chareh-reference-bottom": {
+      "x": 10,
+      "y": 935,
+      "width": 370,
+      "height": 57,
+      "columns": "repeat(5, minmax(0px, 1fr))",
+      "gap": "normal",
+      "padding": "6px 5px",
+      "borderRadius": "28px",
+      "display": "flex"
+    },
+    "overflow": false
+  },
+  {
+    "width": 768,
+    ".chareh-reference-header-inner": {
+      "x": 18,
+      "y": 0,
+      "width": 732,
+      "height": 72,
+      "columns": "none",
+      "gap": "12px",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "display": "flex"
+    },
+    ".chareh-hero": {
+      "x": 0,
+      "y": 72,
+      "width": 768,
+      "height": 440,
+      "columns": "none",
+      "gap": "normal",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "display": "block"
+    },
+    ".chareh-hero-inner": {
+      "x": 30,
+      "y": 72,
+      "width": 708,
+      "height": 440,
+      "columns": "1fr 1.05fr",
+      "gap": "0px",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "display": "block"
+    },
+    ".chareh-hero-copy": {
+      "x": 51.234375,
+      "y": 138,
+      "width": 247.796875,
+      "height": 273.5625,
+      "columns": "none",
+      "gap": "normal",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "display": "block"
+    },
+    ".chareh-specialist": {
+      "x": 244,
+      "y": 154,
+      "width": 280,
+      "height": 340,
+      "columns": "none",
+      "gap": "normal",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "display": "block"
+    },
+    ".chareh-pills": {
+      "x": 12,
+      "y": 1056.1875,
+      "width": 728,
+      "height": 50.890625,
+      "columns": "none",
+      "gap": "3px",
+      "padding": "6px",
+      "borderRadius": "20px",
+      "display": "flex"
+    },
+    ".chareh-shortcuts": {
+      "x": 24,
+      "y": 1315.359375,
+      "width": 720,
+      "height": 572.875,
+      "columns": "169.5px 169.5px 169.5px 169.5px",
+      "gap": "14px",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "display": "grid"
+    },
+    ".chareh-shortcut": {
+      "x": 574.5,
+      "y": 1315.359375,
+      "width": 169.5,
+      "height": 128,
+      "columns": "none",
+      "gap": "10px",
+      "padding": "14px 8px",
+      "borderRadius": "16px",
+      "display": "flex"
+    },
+    ".chareh-shortcut-icon": {
+      "x": 635.25,
+      "y": 1339.90625,
+      "width": 48,
+      "height": 48,
+      "columns": "48px",
+      "gap": "normal",
+      "padding": "0px",
+      "borderRadius": "14px",
+      "display": "grid"
+    },
+    ".chareh-reference-bottom": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "columns": "repeat(5, minmax(0px, 1fr))",
+      "gap": "normal",
+      "padding": "5px",
+      "borderRadius": "32px",
+      "display": "none"
+    },
+    "overflow": false
+  },
+  {
+    "width": 1440,
+    ".chareh-reference-header-inner": {
+      "x": 80,
+      "y": 0,
+      "width": 1280,
+      "height": 82,
+      "columns": "none",
+      "gap": "18px",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "display": "flex"
+    },
+    ".chareh-hero": {
+      "x": 0,
+      "y": 82,
+      "width": 1440,
+      "height": 515,
+      "columns": "none",
+      "gap": "normal",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "display": "block"
+    },
+    ".chareh-hero-inner": {
+      "x": 130,
+      "y": 82,
+      "width": 1180,
+      "height": 515,
+      "columns": "1fr 1.05fr",
+      "gap": "15px",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "display": "block"
+    },
+    ".chareh-hero-copy": {
+      "x": 130,
+      "y": 195.296875,
+      "width": 389.390625,
+      "height": 300.765625,
+      "columns": "none",
+      "gap": "normal",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "display": "block"
+    },
+    ".chareh-specialist": {
+      "x": 550,
+      "y": 166,
+      "width": 340,
+      "height": 408,
+      "columns": "none",
+      "gap": "normal",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "display": "block"
+    },
+    ".chareh-pills": {
+      "x": 500,
+      "y": 1084.1875,
+      "width": 820,
+      "height": 50.890625,
+      "columns": "none",
+      "gap": "3px",
+      "padding": "6px",
+      "borderRadius": "20px",
+      "display": "flex"
+    },
+    ".chareh-shortcuts": {
+      "x": 120,
+      "y": 1359.359375,
+      "width": 1200,
+      "height": 412,
+      "columns": "188.328px 188.328px 188.328px 188.344px 188.328px 188.328px",
+      "gap": "14px",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "display": "grid"
+    },
+    ".chareh-shortcut": {
+      "x": 1131.671875,
+      "y": 1359.359375,
+      "width": 188.328125,
+      "height": 128,
+      "columns": "none",
+      "gap": "10px",
+      "padding": "14px 8px",
+      "borderRadius": "16px",
+      "display": "flex"
+    },
+    ".chareh-shortcut-icon": {
+      "x": 1201.84375,
+      "y": 1383.90625,
+      "width": 48,
+      "height": 48,
+      "columns": "48px",
+      "gap": "normal",
+      "padding": "0px",
+      "borderRadius": "14px",
+      "display": "grid"
+    },
+    ".chareh-reference-bottom": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "columns": "none",
+      "gap": "normal",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "display": "none"
+    },
+    "overflow": false
+  }
+]
