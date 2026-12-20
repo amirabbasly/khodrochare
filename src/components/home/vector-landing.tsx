@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import "./vector-landing.css";
 import "./akam-source-alignment.css";
+import "./home-light-theme.css";
 import { ServiceSelector } from "./service-selector";
 
 export function VectorHero() {

@@ -4,3 +4,6 @@ html .chareh-feature-art img{object-fit:cover;object-position:center 26%}html .c
 @media(max-width:560px){html .chareh-feature-art img{object-position:48% center}}
 /* Keep the entire portrait visible on wide banners rather than cover-cropping it. */
 html .chareh-feature-art img{object-fit:contain;object-position:center center}
+/* Light salmon palette: retain the complete carousel and its controls. */
+html .chareh-feature-panel{background:linear-gradient(115deg,#fff7ee,#f8d5c4);color:#57362e;border:1px solid #eac6b5;box-shadow:0 7px 24px #8d50340d}
+html .chareh-feature-copy>span{color:#995542}html .chareh-feature-copy h2{color:#57362e}html .chareh-feature-copy p{color:#6d5149}html .chareh-feature-copy>a{background:#fffaf6;color:#743f32;border:1px solid #dfb09a;box-shadow:0 4px 12px #9e5a3e12}html .chareh-feature-art{background:#fff3ec}html .chareh-feature-art::after{background:linear-gradient(270deg,#f9dece,transparent 25%)}html .chareh-feature-next{background:#fffaf6;color:#8e4a39;border:1px solid #e5bcaa}html .chareh-feature-controls{color:#8e4a39}html .chareh-feature-dot{background:#e5c8bb}html .chareh-feature-dot[aria-current]{background:#b6654d}

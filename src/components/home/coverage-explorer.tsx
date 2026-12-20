@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { coverageNetworkAverage, coverageNetworkNote, mapRegions, mapServices, normalizeCitySearch, type MapCity } from "@/content/coverage-explorer";
 
-export function CoverageExplorer({ cities, children }: { cities: MapCity[]; children: ReactNode }) {
+export function CoverageExplorer({ cities, children, lightMap = false }: { cities: MapCity[]; children: ReactNode; lightMap?: boolean }) {
   const section = useRef<HTMLElement>(null);
   useEffect(() => {
     const root = section.current;
@@ -61,7 +61,7 @@ export function CoverageExplorer({ cities, children }: { cities: MapCity[]; chil
           <div className="coverage-map-geography">
           {/* Static local SVG keeps the map independent of tile servers, GPS, tokens and third-party requests. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/coverage-iran-provinces.svg" alt="نقشه ایران؛ تهران، البرز، گیلان، مازندران و گلستان با رنگ متمایز" width="654" height="593" loading="lazy" />
+          <img src={lightMap ? "/images/coverage-iran-provinces-light.svg" : "/images/coverage-iran-provinces.svg"} alt="نقشه ایران؛ تهران، البرز، گیلان، مازندران و گلستان با رنگ متمایز" width="654" height="593" loading="lazy" />
           <svg className="coverage-map-leaders" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{mapRegions.map(region => <g key={region.name}><line x1={region.x} y1={region.y} x2={region.labelX} y2={region.labelY} className={city.province === region.name ? "is-selected" : ""} /><circle cx={region.x} cy={region.y} r="0.8" /></g>)}</svg>
           {mapRegions.map((region, index) => <button key={region.name} type="button" className="coverage-map-pin" style={{ left: `${region.labelX}%`, top: `${region.labelY}%`, animationDelay: `${index * 140}ms` }} aria-label={`انتخاب استان ${region.name}`} aria-pressed={city.province === region.name} onClick={() => { setSearch(""); choose(region.city); }}><span className="coverage-pin-dot" aria-hidden="true" /><span>{region.name === "البرز" ? "کرج / البرز" : region.name}</span></button>)}
           </div>

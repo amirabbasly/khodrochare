@@ -37,7 +37,7 @@ function CoverageProcess() {
 }
 
 export function SeoServiceHub() {
-  return <CoverageExplorer cities={allCities.map(({ slug, name, province }) => ({ slug, name, province }))}>
+  return <CoverageExplorer lightMap cities={allCities.map(({ slug, name, province }) => ({ slug, name, province }))}>
     <SeoServiceDirectory />
     <CoverageProcess />
     <nav className="coverage-complete-cities" aria-label="صفحه همه شهرهای تحت پوشش">{allCities.map(city => <Link prefetch={false} key={city.slug} href={`/${city.slug}`}>امداد خودرو {city.name}</Link>)}</nav>
