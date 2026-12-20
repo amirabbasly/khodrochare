@@ -53,3 +53,14 @@ html .chareh-pills{width:min(820px,100%)}
 html .chareh-shortcut-icon img{width:22px;height:22px;object-fit:contain}
 html .chareh-typewriter-visual{min-height:3.4em}
 @media(max-width:560px){html .chareh-shortcut-icon img{width:17px;height:17px}html .chareh-typewriter-visual{min-height:3.3em}}
+/* Soft raised icon buttons, with movement confined to the icon itself. */
+html .chareh-shortcut-icon{background:linear-gradient(145deg,#ffffff,#e3eaf1);border:1px solid #ffffffb3;box-shadow:5px 5px 10px #b8c5d477,-5px -5px 10px #ffffff,inset 1px 1px 2px #ffffff;border-radius:15px;transition:box-shadow .25s,transform .25s}
+html .chareh-shortcut-icon img{border-radius:0;animation:chareh-service-float 4s ease-in-out infinite;transform-origin:center}
+html .chareh-shortcut:nth-child(3n+2) .chareh-shortcut-icon img{animation-delay:-1.3s}html .chareh-shortcut:nth-child(3n) .chareh-shortcut-icon img{animation-delay:-2.6s}
+html .chareh-shortcut:hover .chareh-shortcut-icon,html .chareh-shortcut:focus-visible .chareh-shortcut-icon{transform:translateY(-2px);box-shadow:inset 3px 3px 6px #bac8d47a,inset -3px -3px 6px #fff}
+@keyframes chareh-service-float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(-4deg)}}
+html .chareh-hero h1 .chareh-typewriter-visual{display:block;min-height:3.4em;direction:rtl;text-align:inherit;unicode-bidi:plaintext;white-space:normal}
+html .chareh-hero h1 .chareh-typewriter-cursor{display:inline-block;vertical-align:baseline;direction:rtl;unicode-bidi:normal;margin:0 2px 0 0;font-weight:400;animation:chareh-live-cursor 1s steps(1,end) infinite}
+@keyframes chareh-live-cursor{0%,49%{opacity:1}50%,100%{opacity:0}}
+@media(max-width:560px){html .chareh-shortcut-icon{border-radius:11px}html .chareh-hero h1 .chareh-typewriter-visual{min-height:3.3em}}
+@media(prefers-reduced-motion:reduce){html .chareh-shortcut-icon img{animation:none}html .chareh-shortcut-icon{transition:none}html .chareh-hero h1 .chareh-typewriter-cursor{animation:none}}

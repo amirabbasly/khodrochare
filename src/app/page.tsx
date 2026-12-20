@@ -1,5 +1,5 @@
 import { LatestCarListings } from "@/components/home/latest-car-listings";
-import { CompanyOverview } from "@/components/site/company-overview";
+import { SafirBanner } from "@/components/home/safir-banner";
 import { HomeFeedback } from "@/components/home/home-feedback";
 import { AssistanceComparisonSection, RequestJourneySection } from "@/components/home/service-promise";
 import type { Metadata } from "next";
@@ -56,7 +56,7 @@ export default function Home() {
       <ServiceStrip />
       <LatestCarListings />
       <FeatureBanners />
-      <CompanyOverview />
+      <SafirBanner />
       <SeoServiceHub />
       <RequestJourneySection />
       <AssistanceComparisonSection />

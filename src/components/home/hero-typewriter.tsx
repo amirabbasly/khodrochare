@@ -11,7 +11,7 @@ export function HeroTypewriter(){
    if(media.matches){setFrame({index:0,length:messages[0].length});return;}
    length+=deleting?-1:1;setFrame({index,length});
    let delay=deleting?35:75;
-   if(!deleting&&length===messages[index].length){deleting=true;delay=2000;}
+   if(!deleting&&length===messages[index].length){if(!window.matchMedia('(max-width: 560px)').matches)return;deleting=true;delay=2000;}
    else if(deleting&&length===0){deleting=false;index=(index+1)%messages.length;delay=350;}
    timer=setTimeout(tick,delay);
   };
@@ -19,5 +19,5 @@ export function HeroTypewriter(){
   return()=>clearTimeout(timer);
  },[]);
  const typed=messages[frame.index].slice(0,frame.length),split=typed.indexOf("؛");
- return <span className="chareh-typewriter" dir="rtl"><span className="sr-only">{messages[0]}</span><span aria-hidden="true" className="chareh-typewriter-visual"><span>{split<0?typed:<>{typed.slice(0,split+1)}{" "}<br/>{typed.slice(split+1).trimStart()}</>}</span><span className="chareh-typewriter-cursor">|</span></span></span>;
+ return <span className="chareh-typewriter" dir="rtl"><span className="sr-only">{messages[0]}</span><span aria-hidden="true" className="chareh-typewriter-visual"><span>{split<0?typed:<>{typed.slice(0,split+1)}{" "}<br/>{typed.slice(split+1).trimStart()}</>}<span className="chareh-typewriter-cursor">|</span></span></span></span>;
 }
