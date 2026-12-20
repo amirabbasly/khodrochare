@@ -5,9 +5,6 @@
 
 import { BrandedImage as Image } from "@/components/site/branded-image";
 import { useEffect, useState } from "react";
-import { HeroStats } from "./hero-stats";
-import { HeroAtmosphere } from "./hero-atmosphere";
-import { TowTruckStage } from "./home-illustrations";
 import { ButtonLink, Icon } from "./home-ui";
 
 const slides = [
@@ -48,83 +45,44 @@ const slides = [
 
 export function HeroCarousel() {
   const [active, setActive] = useState(0);
-  // Only slides that have actually been shown are mounted, so the first paint downloads
-  // one hero image instead of three (large LCP/bandwidth win on mobile connections).
-  const [loadedSlides, setLoadedSlides] = useState(1);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
       if (document.hidden) return;
-      setActive((current) => {
-        const next = (current + 1) % slides.length;
-        setLoadedSlides((count) => Math.max(count, next + 1));
-        return next;
-      });
+      setActive((current) => (current + 1) % slides.length);
     }, 3000);
     return () => window.clearInterval(timer);
   }, []);
 
   return (
-    <section id="top" className="premium-hero relative isolate overflow-hidden bg-[#07152f] text-white" aria-roledescription="carousel" aria-label="معرفی خدمات خودرو چاره">
-      <div className="hero-image-layer absolute inset-0 -z-20">
-        {slides.slice(0, loadedSlides).map((slide, index) => (
-          <Image
-            key={slide.image}
-            src={slide.image}
-            alt={index === active ? slide.alt : ""}
-            fill
-            priority={index === 0}
-            fetchPriority={index === 0 ? "high" : "low"}
-            quality={index === 0 ? 78 : 65}
-            sizes="100vw"
-            style={{ objectPosition: slide.objectPosition }}
-            className={`object-cover transition-[opacity,transform] duration-[1800ms] ease-[cubic-bezier(.22,.61,.36,1)] ${index === 0 ? "brightness-[.78] saturate-[.9]" : "brightness-[.46] saturate-[.78] contrast-[1.08]"} ${index === active ? "scale-100 opacity-100" : "scale-[1.075] opacity-0"}`}
-          />
-        ))}
-      </div>
-      <div className="hero-shade absolute inset-0 -z-10 bg-[radial-gradient(circle_at_30%_45%,rgba(16,76,126,.14),transparent_34%),linear-gradient(90deg,rgba(4,15,29,.2)_0%,rgba(4,15,29,.3)_42%,rgba(4,15,29,.94)_76%,#061426_100%)] max-lg:bg-[linear-gradient(180deg,rgba(4,15,29,.28)_0%,rgba(4,15,29,.76)_43%,#061426_82%)]" />
-
-      <HeroAtmosphere />
-      <div className="site-container relative min-h-[620px] pb-10 pt-8 sm:min-h-[660px] lg:min-h-[720px] lg:pb-32 lg:pt-10">
-        <div className="grid items-start gap-8 md:grid-cols-[minmax(0,.8fr)_minmax(0,1.15fr)]" dir="ltr">
-          <div className="order-2 flex items-start justify-center md:order-none md:justify-start" dir="rtl"><TechnicianMapCard /></div>
-          <div key={`hero-copy-${active}`} className="hero-slide-copy order-1 min-w-0 md:order-none max-w-full px-2 pt-4 text-right sm:max-w-xl sm:px-0 lg:justify-self-end lg:pt-0" dir="rtl">
-            <span className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-white/35 bg-black/20 px-3 text-xs font-bold"><Icon name={slides[active].icon} size={16} /> {slides[active].eyebrow}</span>
-            <h1 className="mt-5 max-w-[16ch] text-3xl font-black leading-[1.5] text-white sm:text-4xl md:text-5xl">{slides[active].title}</h1>
-            <p className="mt-4 max-w-md text-sm leading-7 text-slate-200 md:text-base">{slides[active].desc}</p>
-            <p className="mt-3 max-w-xl text-sm leading-7 text-amber-200 md:text-base"><strong>ارائهٔ گارانتی، تضمین ۱۰۰٪ تعهدات اعلام‌شده و صدور فاکتور در تمامی خدمات</strong></p>
-            <div className="mt-6 flex flex-wrap gap-3">
+    <section id="top" className="premium-hero relative isolate overflow-hidden" aria-roledescription="carousel" aria-label="معرفی خدمات خودرو چاره">
+      <div className="hero-background-layer absolute inset-0 -z-20"><Image src="/images/khodrochare-hero-background.png" alt="" fill priority fetchPriority="high" sizes="100vw" className="hero-background-image" /></div>
+      <div className="hero-background-wash absolute inset-0 -z-10" />
+      <div className="site-container relative min-h-[680px] pb-8 pt-7 sm:min-h-[740px] lg:min-h-[690px] lg:pb-12 lg:pt-8">
+        <div className="grid min-h-[620px] items-center gap-0 md:min-h-[650px] md:grid-cols-[minmax(0,1fr)_minmax(0,.95fr)]" dir="ltr">
+          <div key={`hero-copy-${active}`} className="hero-slide-copy order-1 min-w-0 px-2 pt-3 text-center sm:px-0 md:text-right lg:justify-self-start" dir="rtl">
+            <span className="hero-eyebrow inline-flex min-h-9 items-center gap-2 rounded-full border px-4 text-xs font-bold"><Icon name={slides[active].icon} size={16} />{slides[active].eyebrow}</span>
+            <h1 className="hero-title mt-4 text-3xl font-black leading-[1.45] sm:text-4xl md:text-5xl">{slides[active].title}</h1>
+            <p className="hero-description mx-auto mt-3 max-w-lg text-sm leading-7 md:mx-0 md:text-base">{slides[active].desc}</p>
+            <p className="hero-guarantee mx-auto mt-3 max-w-xl text-xs leading-6 md:mx-0 md:text-sm"><strong>ارائهٔ گارانتی، تضمین ۱۰۰٪ تعهدات اعلام‌شده و صدور فاکتور در تمامی خدمات</strong></p>
+            <div className="mt-5 flex flex-wrap justify-center gap-3 md:justify-start">
               <ButtonLink href={slides[active].href}><Icon name="user" size={17} /> {slides[active].cta}</ButtonLink>
-              <a href="tel:02182801043" className="inline-flex min-h-11 items-center gap-3 rounded-lg border border-white/50 bg-black/20 px-5 text-sm font-extrabold" dir="ltr">02182801043 <Icon name="phone" size={17} /></a>
+              <a href="tel:02182801043" className="hero-call-button inline-flex min-h-11 items-center gap-3 rounded-xl border px-5 text-sm font-extrabold" dir="ltr">02182801043 <Icon name="phone" size={17} /></a>
             </div>
-            <div className="mt-3 flex flex-wrap items-center gap-3">
-              <ButtonLink href="/app" variant="outline"><Icon name="download" size={17} /> نصب اپلیکیشن</ButtonLink>
-              <span className="inline-flex items-center gap-2 text-xs font-black text-amber-300"><Image src="/images/quality-guarantee.svg" alt="نشان دارای مجوز یکتا اتحادیه کشوری" width={38} height={44} className="h-10 w-9 drop-shadow-[0_4px_10px_rgba(245,158,11,.45)]" /> دارای مجوز یکتا اتحادیه کشوری</span>
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-3 md:justify-start">
+              <ButtonLink href="/app" variant="light" className="hero-app-button"><Icon name="download" size={17} /> نصب اپلیکیشن</ButtonLink>
+              <span className="hero-license inline-flex items-center gap-2 text-xs font-black"><Image src="/images/quality-guarantee.svg" alt="نشان دارای مجوز یکتا اتحادیه کشوری" width={38} height={44} className="h-10 w-9" /> دارای مجوز یکتا اتحادیه کشوری</span>
             </div>
-
-            <HeroStats />
+            <div className="hero-scene-controls mt-5 flex flex-wrap justify-center gap-2 md:justify-start" aria-label="انتخاب نمای خدمات">
+              {slides.map((slide, index) => <button type="button" key={slide.image} aria-pressed={active === index} onClick={() => setActive(index)} className={`hero-scene-button ${active === index ? "is-active" : ""}`}><Icon name={slide.icon} size={16} /><span>{["امداد و حمل", "کارواش سیار", "مکانیک و برق"][index]}</span></button>)}
+            </div>
           </div>
-        </div>
-
-        <div className="hero-scene-controls mt-6 flex flex-wrap justify-end gap-2" aria-label="انتخاب نمای خدمات">
-          {slides.map((slide, index) => <button type="button" key={slide.image} aria-pressed={active === index} onClick={() => { setLoadedSlides(count => Math.max(count, index + 1)); setActive(index); }} className={`hero-scene-button ${active === index ? "is-active" : ""}`}>
-            <Icon name={slide.icon} size={16} /><span>{["امداد و حمل", "کارواش سیار", "مکانیک و برق"][index]}</span><span className="scene-indicator" aria-hidden="true" />
-          </button>)}
+          <div className="hero-mechanic-wrap order-2 relative mx-auto mt-[-8px] h-[340px] w-[227px] sm:h-[420px] sm:w-[280px] md:mt-0 md:h-[560px] md:w-[373px] lg:h-[600px] lg:w-[400px]" dir="ltr">
+            <Image src="/images/khodrochare-mechanic-hero.png" alt="مکانیک خودرو چاره با لباس کار و آچار" fill priority sizes="(min-width:1024px) 400px,(min-width:768px) 373px,280px" className="mechanic-hero-image object-contain" />
+            <Image src="/images/khodrochare-brand-wordmark-dark.webp" alt="" aria-hidden="true" width={72} height={25} className="mechanic-chest-mark" />
+          </div>
         </div>
       </div>
     </section>
-  );
-}
-
-function TechnicianMapCard() {
-  return (
-    <div className="hero-dispatch-card mt-2 w-full max-w-[410px] overflow-hidden rounded-2xl border border-white/60 bg-white/80 text-ink shadow-2xl backdrop-blur-xl">
-      <div className="flex flex-wrap items-center gap-3 px-4 py-4 xl:px-5">
-        <div className="relative h-14 w-14 overflow-hidden rounded-xl bg-slate-900 xl:h-16 xl:w-16"><Image src="/images/technician.webp" alt="تصویر انتخاب تجهیز متناسب" fill sizes="64px" className="object-cover object-[18%_28%]" /></div>
-        <div><p className="text-xs font-bold text-slate-500 xl:text-sm">هماهنگی با اپراتور</p><p className="text-sm font-black xl:text-lg">انتخاب تجهیز متناسب</p><p className="mt-1 text-sm font-black text-amber-500 xl:text-base">یک تماس، یک چاره</p></div>
-      </div>
-      <TowTruckStage compact />
-      <div className="flex items-center justify-between gap-3 px-4 py-3 text-xs xl:text-sm"><span>اعزام پس از تأیید</span><strong className="text-emerald-600">کمتر از ۱۰ دقیقه</strong></div>
-    </div>
   );
 }

@@ -28,9 +28,11 @@ export const menuServices: MenuService[] = [
   {id:"driving-license",title:"گواهینامه رانندگی",category:"documents",description:"مشاهده خدمات مرتبط با گواهینامه؛ استعلام نمره منفی از بخش استعلام‌ها در دسترس است."},
   {id:"vehicle-plate",title:"پلاک و تعویض پلاک",category:"documents",description:"معرفی خدمات پلاک خودرو و وضعیت دسترسی آنلاین آن."},
   {id:"technical-inspection",title:"معاینه فنی خودرو",category:"documents",description:"معرفی خدمت معاینه فنی و وضعیت ارائه آن در پنل."},
+  {id:"roadside-assistance",title:"امداد خودرو",category:"maintenance",description:"ثبت درخواست امداد و تعمیر در محل از پنل مشتریان.",guide:"/services/roadside-assistance",destination:"/panel/home?view=service&service=roadside"},
+  {id:"vehicle-transport",title:"حمل خودرو",category:"maintenance",description:"ثبت درخواست حمل خودرو و بررسی مسیر در حساب مشتری.",guide:"/services/flatbed-carrier",destination:"/panel/home?view=service&service=transport"},
   {id:"mobile-mechanic",title:"مکانیک سیار",category:"maintenance",description:"ثبت درخواست تعمیر در محل و پیگیری وضعیت خدمت.",guide:"/services/mobile-mechanic",destination:"/panel/home?view=service&service=roadside"},
   {id:"mobile-carwash",title:"کارواش سیار",category:"maintenance",description:"انتخاب مشخصات خودرو و خدمات شست‌وشو برای ثبت درخواست.",guide:"/services/mobile-carwash",destination:"/panel/home?view=service&service=carwash"},
-  {id:"periodic-service",title:"سرویس دوره‌ای خودرو",category:"maintenance",description:"انتخاب خدمات نگهداری و ثبت درخواست سرویس دوره‌ای.",destination:"/panel/home?view=service&service=maintenance"},
+  {id:"periodic-service",title:"سرویس دوره‌ای خودرو در محل",category:"maintenance",description:"انتخاب خدمات نگهداری و ثبت درخواست سرویس دوره‌ای.",destination:"/panel/home?view=service&service=maintenance"},
   {id:"battery",title:"باتری و برق خودرو",category:"maintenance",description:"ثبت درخواست بررسی خرابی و مشکل برق خودرو در بخش تعمیر در محل.",guide:"/battery",destination:"/panel/home?view=service&service=roadside"},
   {id:"service-reminders",title:"یادآور سرویس خودرو",category:"maintenance",description:"مدیریت خودروها، سابقه نگهداری و یادآورهای سرویس.",destination:"/panel/home?view=reminder"},
   {id:"car-market",title:"خرید و فروش خودرو",category:"trade",description:"مشاهده تالار، آگهی‌های خودرو و امکانات حساب معامله.",guide:"/car-market",destination:"/panel/home?view=hall"},
@@ -46,6 +48,15 @@ export const menuServices: MenuService[] = [
   {id:"motor-insurance",title:"بیمه موتور سیکلت",category:"motor",description:"مشاهده وضعیت ارائه خدمت بیمه موتور سیکلت."},
   {id:"motor-maintenance",title:"تعمیر و نگهداری موتور",category:"motor",description:"معرفی خدمات نگهداری موتور سیکلت و وضعیت دسترسی آن."},
 ];
+export const mobileServiceGroups = [
+  {id:"rescue",title:"امداد خودرو",icon:"repair",serviceIds:["roadside-assistance","vehicle-transport","mobile-carwash","periodic-service","mobile-mechanic"]},
+  {id:"payments",title:"استعلام و پرداخت",icon:"payment",serviceIds:["traffic-fines","payment-platform","freeway-tolls","license-points","municipal-tolls","traffic-plan","transfer-tax","notification-subscription"]},
+  {id:"insurance",title:"خدمات بیمه",icon:"shield",serviceIds:["third-party-insurance","body-insurance","roadside-insurance"]},
+  {id:"documents",title:"مدارک و اسناد",icon:"document",serviceIds:["vehicle-card","fuel-card","driving-license","vehicle-plate","technical-inspection"]},
+  {id:"trade",title:"خرید و فروش خودرو",icon:"car",serviceIds:["car-market","create-listing","vehicle-inspection","showrooms","car-imports"]},
+  {id:"parts",title:"قطعات و لوازم یدکی",icon:"parts",serviceIds:["parts-store","friday-market","special-parts","electronics"]},
+  {id:"motor",title:"خدمات موتور",icon:"motor",serviceIds:["motor-fines","motor-insurance","motor-maintenance"]},
+] as const;
 export const importantPages = [
   {title:"صفحه اصلی",href:"/"},{title:"خرید و فروش خودرو",href:"/car-market"},
   {title:"واردات خودرو و قطعات",href:"/imports"},{title:"فروشگاه قطعات",href:"/store"},
