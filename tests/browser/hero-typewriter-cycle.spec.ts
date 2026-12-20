@@ -13,7 +13,4 @@ test('hero types with trailing cursor, stays on desktop and cycles on phone',asy
   await page.waitForTimeout(3000);
   await expect(text).toHaveText('هزار مشکل، یک چاره؛ خودرو چاره|');
  }
- await expect(page.locator('.chareh-feature-art img')).toHaveAttribute('src',/slider-advisor/);
- await expect(page.locator('.chareh-feature-art img')).toHaveCSS('object-fit','contain');
- await expect(page.locator('.chareh-feature-next svg path')).toHaveAttribute('d','m9 18 6-6-6-6');
 });

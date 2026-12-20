@@ -3,7 +3,6 @@ test('neutral surfaces, logo orange accents and clearly ruled comparison columns
  await page.route('**/api/customer/api/v1/hall/listings?**',r=>r.fulfill({json:{items:[],total:0}}));
  await page.goto('/');await expect(page.locator('.chareh-hero')).toBeVisible();await page.waitForLoadState('networkidle');
  await expect(page.locator('.chareh-primary')).toHaveCSS('background-color','rgb(255, 122, 0)');
- await expect(page.locator('.chareh-feature-copy h2')).toHaveCSS('color','rgb(32, 32, 32)');
  const table=page.locator('.comparison-reference');
  await table.scrollIntoViewIfNeeded();
  await expect(table).toHaveCSS('border-collapse','collapse');

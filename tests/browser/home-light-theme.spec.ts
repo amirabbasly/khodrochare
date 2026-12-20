@@ -1,18 +1,14 @@
 import {test,expect} from '@playwright/test';
-test('light surfaces and complete salmon carousel',async({page})=>{
+test('light surfaces without removed feature carousel',async({page})=>{
  await page.route('**/api/customer/api/v1/hall/listings?**',r=>r.fulfill({json:{items:[],total:0}}));
  await page.goto('/');
  await expect(page.locator('.chareh-hero')).toBeVisible();
  await page.waitForLoadState('networkidle');
- await expect(page.locator('.chareh-feature-art img')).toHaveAttribute('src',/slider-advisor-light/);
  await expect(page.locator('.coverage-map-geography>img')).toHaveAttribute('src','/images/coverage-iran-provinces-light.svg');
  for(const selector of ['.coverage-explorer','.assistance-comparison','.home-feedback','.trust-showcase','.app-showcase-panel','.contact-rescue-banner']){
   const bg=await page.locator(selector).evaluate(e=>getComputedStyle(e).backgroundImage);
   expect(bg).toContain('255');
  }
- await page.locator('.chareh-feature-slider').scrollIntoViewIfNeeded();
- await page.getByRole('button',{name:'اسلاید بعدی',exact:true}).click();
- await expect(page.locator('.chareh-feature-copy h2')).toHaveText('خودروی تمیز، در محل شما');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
 });
 test('same bottom navigation and menu on public pages',async({page})=>{

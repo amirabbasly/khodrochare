@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('service tabs fit without scrolling; phone, slider and shared fixed header', async ({ page }) => {
+test('service tabs fit without scrolling; phone and shared fixed header', async ({ page }) => {
  await page.emulateMedia({reducedMotion:'reduce'});
  await page.route('**/api/customer/api/v1/hall/listings?**', r => r.fulfill({json:{items:[],total:0}}));
  await page.goto('/');
@@ -14,11 +14,8 @@ test('service tabs fit without scrolling; phone, slider and shared fixed header'
  expect(new Set(fit.children.map(x=>x.y)).size).toBe(1);
  expect(Math.abs(fit.center-page.viewportSize()!.width/2)).toBeLessThan(2);
  await expect(page.locator('.chareh-hero-phone')).toHaveAttribute('href','tel:02182801043');
- const slider=page.locator('.chareh-feature-slider');
- await slider.scrollIntoViewIfNeeded();
- await slider.getByRole('button',{name:'اسلاید بعدی',exact:true}).click();
- await expect(slider.getByRole('heading')).toHaveText('خودروی تمیز، در محل شما');
- await expect(slider.getByRole('link')).toHaveAttribute('href','/services/mobile-carwash');
+ await expect(page.locator('.chareh-feature-slider')).toHaveCount(0);
+ await page.locator('.chareh-safir-banner').scrollIntoViewIfNeeded();
  expect(await page.locator('.chareh-reference-header').evaluate(e=>e.getBoundingClientRect().top)).toBe(0);
  await page.goto('/about');
  await expect(page.locator('.chareh-reference-header')).toBeVisible();

@@ -16,7 +16,6 @@ import { services } from "@/content/services";
 import {
   AppSection,
   ContactCta,
-  FeatureBanners,
   HeroSection,
   MagazineSection,
   SeoServiceHub,
@@ -55,7 +54,6 @@ export default function Home() {
       <HeroSection />
       <ServiceStrip />
       <LatestCarListings />
-      <FeatureBanners />
       <SafirBanner />
       <SeoServiceHub />
       <RequestJourneySection />
