@@ -4,22 +4,18 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("khodrochare:welcome-seen:v2", "1"));
 });
 
-test("owner figures finish counting, license copy and responsive request card", async ({ page }, testInfo) => {
+test("home presents the brand hero and eight service shortcuts", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  await expect(page.getByText("دارای مجوز یکتا اتحادیه کشوری", { exact: true })).toBeVisible();
-  await page.locator(".hero-stats").scrollIntoViewIfNeeded();
-  const values = page.locator("[data-stat-value]");
-  await expect(values).toHaveText(["4.8", "50,000+", "1,000+"]);
-  const request = page.getByTestId("home-request-card");
-  if (testInfo.project.name === "mobile") await expect(request).toBeHidden();
-  else await expect(request).toBeVisible();
-  await page.getByRole("button", { name: "کارواش سیار", exact: true }).click();
-  await expect(values).toHaveText(["4.8", "50,000+", "1,000+"]);
+  await expect(page.locator("#top h1")).toHaveText("برای هر مسیر، یک چاره");
+  await expect(page.locator("#top .hero-primary-cta")).toBeVisible();
+  await expect(page.getByTestId("home-request-card")).toHaveCount(0);
+  await expect(page.getByTestId("service-categories").getByRole("link")).toHaveCount(8);
 });
 
-test("reduced motion shows final figures without a count animation", async ({ page }) => {
+test("about page figures finish counting and reduced motion shows the final values", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
-  await expect(page.locator("[data-stat-value]")).toHaveText(["4.8", "50,000+", "1,000+"]);
+  await page.goto("/about");
+  const values = page.locator("[data-stat-value]");
+  await expect(values).toHaveText(["4.8", "50,000+", "1,000+"]);
 });

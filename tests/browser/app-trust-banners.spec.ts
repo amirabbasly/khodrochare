@@ -38,8 +38,9 @@ test("trust banner uses the actual image wordmark and dedicated vehicle art, ret
   await expect(trust).toHaveCSS("opacity","1");
   await expect(trust.locator(".trust-showcase-wordmark")).toHaveAttribute("alt","خودرو چاره");
   await expect(trust.locator(".trust-showcase-wordmark")).toHaveAttribute("src",/khodrochare-wordmark/);
-  await expect(trust.locator("li")).toHaveCount(4);
-  for(const phrase of ["خدمات مطمئن","اعلام هزینه پیش از شروع","هماهنگی رسید و شرایط ضمانت","پاسخ‌گویی شبانه‌روزی"]) await expect(trust).toContainText(phrase);
+  await expect(trust.locator("li")).toHaveCount(3);
+  for(const phrase of ["خدمات مطمئن","اعلام هزینه پیش از شروع","هماهنگی رسید و شرایط ضمانت"]) await expect(trust).toContainText(phrase);
+  await expect(trust).not.toContainText(/۲۴\s*\/\s*۷|شبانه‌روزی/);
   await expect(trust.getByRole("link",{name:/آشنایی با مجموعه/})).toHaveAttribute("href","/about");
   await trust.screenshot({path:`coverage/browser/trust-ribbon-${isMobile?"mobile":"desktop"}.png`});
   if(isMobile) {

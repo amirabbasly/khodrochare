@@ -58,7 +58,7 @@ export const mobileServiceGroups = [
   {id:"motor",title:"خدمات موتور",icon:"motor",serviceIds:["motor-fines","motor-insurance","motor-maintenance"]},
 ] as const;
 export const importantPages = [
-  {title:"صفحه اصلی",href:"/"},{title:"خرید و فروش خودرو",href:"/car-market"},
+  {title:"صفحه اصلی",href:"/"},{title:"همه خدمات خودرو",href:"/services"},{title:"خرید و فروش خودرو",href:"/car-market"},
   {title:"واردات خودرو و قطعات",href:"/imports"},{title:"فروشگاه قطعات",href:"/store"},
   {title:"مجله خودرو",href:"/blog"},{title:"درباره ما",href:"/about"},{title:"تیم ما",href:"/team"},{title:"تماس با ما",href:"/contact"},
   {title:"اپلیکیشن",href:"/app"},{title:"عضویت سفیران",href:"/safir"},

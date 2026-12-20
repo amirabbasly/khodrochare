@@ -5,7 +5,7 @@ export const towHighlights = [
   { text: "بازدید و عیب‌یابی پیش از تعمیر", icon: "shield" },
   { text: "کارشناس مجرب", icon: "user" },
   { text: "پوشش تهران، کرج و شمال", icon: "map" },
-  { text: "پاسخ‌گویی ۲۴ ساعته، ۷ روز هفته", icon: "clock" },
+  { text: "پشتیبانی برای پیگیری خدمت", icon: "headset" },
   { text: "سیستم پیگیری شکایات ایمن", icon: "lock" },
 ] as const;
 

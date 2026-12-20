@@ -44,15 +44,14 @@ test("home communicates full company scope and preserves a single H1", async ({ 
   await page.screenshot({ path: `coverage/browser/home-company-${info.project.name}.png`, fullPage: false });
 });
 
-test("the initial hero stays stable until a scene is explicitly selected", async ({ page }) => {
+test("the reference hero stays static and directs visitors to service discovery", async ({ page }) => {
   await page.clock.install();
   await page.goto("/");
-  await expect(page.locator(".hero-image-layer img")).toHaveCount(1);
+  const heading = page.locator("#top h1");
+  await expect(heading).toHaveText("برای هر مسیر، یک چاره");
   await page.clock.fastForward(10000);
-  await expect(page.locator(".hero-image-layer img")).toHaveCount(1);
-  const dismiss = page.getByRole("button", { name: "بستن پیام خوش‌آمدگویی" });
-  if (await dismiss.isVisible()) await dismiss.click();
-  await page.getByRole("button", { name: "کارواش سیار", exact: true }).click();
-  await expect(page.locator(".hero-image-layer img")).toHaveCount(2);
-  await expect(page.getByRole("button", { name: "کارواش سیار", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(heading).toHaveText("برای هر مسیر، یک چاره");
+  await expect(page.locator('#top img[alt="متخصص خودرو چاره آماده همراهی شما در مسیر"]')).toHaveCount(1);
+  await expect(page.locator("#top .hero-primary-cta")).toHaveAttribute("href", "#service-discovery");
+  await expect(page.locator("#top .hero-scene-controls, #top .hero-guarantee")).toHaveCount(0);
 });

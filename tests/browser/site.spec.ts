@@ -38,10 +38,14 @@ test("responsive service navigation reaches a public trade guide and supports Es
  await page.goto("/");const trigger=page.locator(".mega-services-trigger");await trigger.click();await expect(trigger).toHaveAttribute("aria-expanded","true");await page.keyboard.press("Escape");await expect(trigger).toHaveAttribute("aria-expanded","false");await trigger.click();await page.locator("#service-tab-trade").click();await page.locator('.mega-service-title[href="/car-market"]').first().click();await expect(page).toHaveURL(/\/car-market$/);await expect(page.locator("h1")).toHaveCount(1);
 });
 
-test("main heading remains when the carousel advances", async ({ page }) => {
-  await page.goto("/"); const heading = await page.locator("h1").textContent();
-  await expect.poll(() => page.locator("#top").textContent(), { timeout: 15000 }).toContain("شست‌وشوی حرفه‌ای");
-  await expect(page.locator("h1")).toHaveText(heading!);
+test("the static homepage hero keeps its message and service-discovery action", async ({ page }) => {
+  await page.clock.install();
+  await page.goto("/");
+  const heading = page.locator("#top h1");
+  await expect(heading).toHaveText("برای هر مسیر، یک چاره");
+  await page.clock.fastForward(10000);
+  await expect(heading).toHaveText("برای هر مسیر، یک چاره");
+  await expect(page.locator("#top .hero-primary-cta")).toHaveAttribute("href", "#service-discovery");
   await expect(page.getByRole("button", { name: "توقف نمایش خودکار" })).toHaveCount(0);
 });
 

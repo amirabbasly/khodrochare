@@ -40,12 +40,12 @@ test("app downloads are direct when released, explicitly disabled otherwise, and
   }
 });
 
-test("dark theme is present in server HTML without JavaScript", async ({ browser, baseURL }) => {
+test("light theme is present in server HTML without JavaScript", async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   try {
     const page = await context.newPage();
     await page.goto(baseURL!);
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    await expect(page.locator("html")).toHaveCSS("color-scheme", "dark");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await expect(page.locator("html")).toHaveCSS("color-scheme", "light");
   } finally { await context.close(); }
 });

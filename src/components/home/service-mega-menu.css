@@ -75,3 +75,23 @@
   .mega-mobile-service-list a { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:38px; padding:6px 9px; border-top:1px solid #adc5e51c; color:#d5e3f4; font-size:11px; }
   .mega-mobile-service-list a span { color:#ffbd85; }
 }
+
+/* The mobile header follows the compact one-row reference layout. */
+@media(max-width:800px) {
+  .mega-header-main { display:flex; min-height:70px; gap:8px; padding-block:7px; }
+  .service-mega-header .brand-lockup { width:clamp(104px,32vw,150px); height:48px; }
+  .mega-primary-nav { display:none; }
+  .mega-account-actions { display:flex; align-items:center; gap:6px; margin-inline-start:auto; }
+  .mega-support { display:none; }
+  .mega-theme-toggle { width:38px; height:38px; flex:none; }
+  .mega-login { min-height:38px; padding:7px 10px; border-radius:13px; font-size:10px; white-space:nowrap; }
+  .mega-hamburger { width:38px; height:38px; flex:none; }
+}
+@media(max-width:420px) {
+  .mega-header-main { gap:4px; }
+  .service-mega-header .brand-lockup { width:clamp(96px,30vw,124px); height:44px; }
+  .mega-account-actions { gap:4px; }
+  .mega-theme-toggle { width:34px; height:34px; }
+  .mega-login { min-height:36px; padding-inline:7px; font-size:9px; }
+  .mega-hamburger { width:36px; height:36px; }
+}

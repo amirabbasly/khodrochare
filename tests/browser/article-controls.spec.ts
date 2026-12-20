@@ -4,11 +4,10 @@ test.beforeEach(async ({page}) => {
   await page.addInitScript(() => sessionStorage.setItem("khodrochare:welcome-seen:v2", "1"));
 });
 
-test("home request card has no app entry, magazine bullets navigate", async ({page}) => {
+test("home keeps the old request panel removed while magazine bullets navigate", async ({page}) => {
   await page.goto("/");
-  const card = page.getByTestId("home-request-card");
-  await expect(card.locator('[data-app-entry="customer"]')).toHaveCount(0);
-  await expect(card.getByRole("link", {name:"امداد خودرو آنلاین؛ انتخاب خدمت و شروع درخواست"})).toBeVisible();
+  await expect(page.getByTestId("home-request-card")).toHaveCount(0);
+  await expect(page.getByTestId("service-categories").getByRole("link")).toHaveCount(8);
   const magazine = page.getByTestId("home-latest-articles");
   await magazine.getByRole("button", {name:"صفحه 2 مقالات", exact:true}).click();
   await expect(magazine.getByRole("button", {name:"صفحه 2 مقالات", exact:true})).toHaveAttribute("aria-current","page");
@@ -32,12 +31,17 @@ test("archive keeps featured images but latest guides are text-only with paginat
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1)).toBe(true);
 });
 
-test("theme uses neutral text and app actions align right on desktop", async ({page}, info) => {
+test("home hero and service cards use the forest-and-gold neo style", async ({page}, info) => {
   await page.goto("/");
-  await expect(page.locator("#home-request-title")).toHaveCSS("color","rgb(240, 241, 243)");
+  await expect(page.locator("#top h1")).toHaveCSS("color", "rgb(23, 63, 53)");
+  await expect(page.locator("#top h1 strong")).toHaveCSS("color", "rgb(168, 141, 85)");
+  const firstCard = page.getByTestId("service-categories").getByRole("link").first();
+  await expect(firstCard).not.toHaveCSS("border-radius", "0px");
+  await expect(firstCard.locator("img")).toHaveAttribute("src", /service-icons/);
   if (info.project.name === "desktop") {
-    const nav = page.getByRole("navigation", {name:"اپلیکیشن‌های خودرو چاره",exact:true});
-    await expect(nav).toHaveCSS("justify-content","flex-start");
-    await expect(nav).toHaveCSS("direction","rtl");
+    await expect(page.locator(".mega-primary-nav")).toHaveCSS("display", "flex");
+  } else {
+    await expect(page.locator(".mega-primary-nav")).toHaveCSS("display", "none");
+    await expect(page.locator(".mobile-bottom-nav a")).toHaveCount(5);
   }
 });

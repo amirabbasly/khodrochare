@@ -1,22 +1,15 @@
 "use client";
 
-
-
-import { BrandedImage as Image } from "@/components/site/branded-image";
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { BrandedImage as Image } from "@/components/site/branded-image";
 import { Icon } from "@/components/home/home-ui";
-import { businessFacts } from "@/content/business";
-import { customerBazaarUrl } from "@/content/app-links";
 
 // Show once per document load, including refresh; client navigation does not repeat.
 const showAfterMs = 1500;
-// If storage is blocked, still avoid repeating the message on client-side navigation.
 let seenInThisDocument = false;
 
-/**
- * Small, non-blocking welcome dialog: no full-screen overlay, scroll lock or focus
- * stealing. Display once per document load, after a delay, without interrupting forms.
- */
+/** A small, non-blocking welcome card with useful routes instead of a call prompt. */
 export function WelcomeModal() {
   const [open, setOpen] = useState(false);
 
@@ -73,38 +66,26 @@ export function WelcomeModal() {
         </button>
 
         <div className="flex items-center gap-3 pl-10">
-          <div className="relative h-12 w-14 shrink-0 rounded-xl border border-white/15 bg-white/10">
-            <Image src="/images/khodrochare-brand-symbol-dark.webp" alt="" fill sizes="56px" className="object-contain p-1" />
+          <div className="welcome-modal-logo relative h-12 w-14 shrink-0 rounded-xl">
+            <Image unbranded src="/images/khodrochare-brand-symbol-dark.webp" alt="" fill sizes="56px" className="object-contain p-1" />
           </div>
           <div className="min-w-0">
-            <p className="text-[10px] font-bold text-orange-300">به خودرو چاره خوش آمدید</p>
-            <h2 id="welcome-title" className="mt-1 text-base font-black leading-7">برای کمک، یک تماس کافی‌ست</h2>
+            <p className="welcome-modal-eyebrow text-[10px] font-bold">خدمات خودرویی خودرو چاره</p>
+            <h2 id="welcome-title" className="mt-1 text-base font-black leading-7">همراه شما در مسیر خودرو</h2>
           </div>
         </div>
 
-        <p id="welcome-description" className="mt-3 text-xs leading-7 text-slate-200">
-          خودرو چاره خدمات امداد خودرو، یدک‌کش، مکانیک سیار، باتری و کارواش ارائه می‌دهد. برای ارتباط سریع با ما تماس بگیرید.
+        <p id="welcome-description" className="welcome-modal-description mt-3 text-xs leading-7">
+          امداد و تعمیر در محل، قطعات و خدمات نگهداری را از دسته‌بندی‌های خودرو چاره پیدا کنید.
         </p>
 
         <div className="mt-4 grid gap-2">
-          <a
-            href={`tel:${businessFacts.emergencyPhone}`}
-            onClick={dismiss}
-            className="flex min-h-12 flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-xl bg-brand-orange px-4 py-3 text-sm font-black text-white shadow-orange transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
-            <span className="inline-flex items-center gap-2"><Icon name="phone" size={18} /> تماس سریع</span>
-            <bdi>{businessFacts.emergencyPhone}</bdi>
-          </a>
-          <a
-            href={customerBazaarUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={dismiss}
-            className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/5 px-3 py-3 text-center text-xs font-bold leading-6 text-white transition hover:border-orange-300/60 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange"
-          >
-            <Image src="/images/social/cafebazaar.svg" alt="" aria-hidden="true" width={20} height={20} className="shrink-0" />
-            نصب اپلیکیشن از بازار
-          </a>
+          <Link href="/services/catalog" onClick={dismiss} className="welcome-modal-primary">
+            <Icon name="grid" size={18} /> مشاهده همه خدمات
+          </Link>
+          <Link href="/about" onClick={dismiss} className="welcome-modal-secondary">
+            آشنایی با خودرو چاره <Icon name="arrowLeft" size={16} />
+          </Link>
         </div>
       </div>
     </aside>

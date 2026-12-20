@@ -22,15 +22,15 @@ test("mobile preserves desktop section placements, two banners and three review 
  if(isMobile){for(const section of [trust,feedback,contact])await section.screenshot({path:`coverage/browser/dock-${await section.getAttribute('id')}.png`});}
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
-test("image-based bottom navigation stays clear of support and works on temporary pages",async({page,isMobile,request})=>{
+test("icon-based mobile navigation stays clear of support and exposes the app",async({page,isMobile,request})=>{
  for(const path of ["/friday-market","/car-market","/imports"]){const response=await request.get(path);expect(response.ok()).toBe(true);expect(await response.text()).not.toContain('name="robots" content="noindex');}
- await page.route("**/api/customer/api/v1/**",route=>route.fulfill({status:401,contentType:"application/json",body:JSON.stringify({error:"Unauthorized"})}));
- await page.goto("/");const dock=page.getByRole("navigation",{name:"ناوبری پایین موبایل"});
+ await page.goto("/");const dock=page.getByRole("navigation",{name:"ناوبری سریع خودرو چاره"});
  if(!isMobile){await expect(dock).not.toBeVisible();return;}
- await expect(dock).toBeVisible();await expect(dock.getByRole("link")).toHaveCount(3);await expect(dock.locator("img")).toHaveCount(3);await expect(dock.locator("svg")).toHaveCount(0);
+ await expect(dock).toBeVisible();await expect(dock.getByRole("link")).toHaveCount(5);await expect(dock.locator("img")).toHaveCount(0);await expect(dock.locator("svg")).toHaveCount(5);
+ await expect(dock.getByRole("link",{name:"مشاهده اپلیکیشن خودرو چاره"})).toHaveAttribute("href","/app");
  await expect(page.locator(".floating-support")).toBeVisible();
  const support=(await page.locator(".floating-support").boundingBox())!,nav=(await dock.boundingBox())!;expect(support.y+support.height).toBeLessThan(nav.y);
- await dock.getByRole("link",{name:"سوپر اپلیکیشن خودرو چاره",exact:true}).click();await expect(page).toHaveURL(/\/panel$/);await expect(page.locator(".customer-portal")).toBeVisible();await expect(dock).toHaveCount(0);
+ await dock.getByRole("link",{name:"مشاهده اپلیکیشن خودرو چاره"}).click();await expect(page).toHaveURL(/\/app$/);await expect(page.locator("h1")).toHaveText("سوپر اپلیکیشن خودرو چاره");await expect(dock).toBeVisible();
  await page.setViewportSize({width:320,height:800});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
  await page.screenshot({path:"coverage/browser/mobile-dock-320.png"});
 });

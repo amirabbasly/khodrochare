@@ -3,6 +3,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 type IconName =
+  | "arrowLeft"
+  | "article"
+  | "assistant"
   | "award"
   | "battery"
   | "bot"
@@ -17,12 +20,14 @@ type IconName =
   | "filter"
   | "form"
   | "gear"
+  | "grid"
   | "headset"
   | "home"
   | "lock"
   | "location"
   | "mail"
   | "map"
+  | "menu"
   | "mic"
   | "oil"
   | "phone"
@@ -40,6 +45,9 @@ type IconName =
   | "wiper";
 
 const paths: Record<IconName, ReactNode> = {
+  arrowLeft: <path d="M19 12H5m7-7-7 7 7 7" />,
+  article: <><rect x="3.5" y="4" width="17" height="16" rx="2.5" /><path d="M7.5 8h9m-9 4h9m-9 4h5" /></>,
+  assistant: <><path d="M5 11a6 6 0 0 1 6-6h5a5 5 0 0 1 5 5v3a5 5 0 0 1-5 5h-3l-6 3v-5.2A6 6 0 0 1 5 11Z" /><path d="m13.5 7.5.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1Z" /></>,
   award: <><circle cx="12" cy="9" r="5" /><path d="m9 13-1 8 4-2 4 2-1-8" /></>,
   battery: <><rect x="3" y="6" width="18" height="13" rx="2" /><path d="M8 6V4h8v2M8 12h3m-1.5-1.5v3M14 12h3" /></>,
   bot: <><rect x="4" y="7" width="16" height="12" rx="4" /><path d="M12 3v4M8 12h.01M16 12h.01M8 16h8" /></>,
@@ -54,12 +62,15 @@ const paths: Record<IconName, ReactNode> = {
   filter: <><path d="M7 4h10l2 5-3 10H8L5 9l2-5Z" /><path d="M7 9h10" /></>,
   form: <><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M8 8h8m-8 4h8m-8 4h5" /></>,
   gear: <><circle cx="12" cy="12" r="3" /><path d="M19 12a7 7 0 0 0-.1-1l2-1-2-4-2 1a7 7 0 0 0-2-1l-.3-2h-5L9 6a7 7 0 0 0-2 1L5 6l-2 4 2 1a7 7 0 0 0 0 2l-2 1 2 4 2-1a7 7 0 0 0 2 1l.3 2h5l.5-2a7 7 0 0 0 2-1l2 1 2-4-2-1a7 7 0 0 0 .2-1Z" /></>,
+  grid: <><rect x="4" y="4" width="6" height="6" rx="1.5" /><rect x="14" y="4" width="6" height="6" rx="1.5" /><rect x="4" y="14" width="6" height="6" rx="1.5" /><rect x="14" y="14" width="6" height="6" rx="1.5" /></>,
+
   headset: <><path d="M4 13a8 8 0 0 1 16 0v5h-4v-6h4M4 12v6h4v-6H4Zm12 8c-1 1-2 1-4 1" /></>,
   home: <><path d="M4 11.5 12 5l8 6.5" /><path d="M6 10.5V20h12v-9.5" /></>,
   lock: <><rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V8a4 4 0 0 1 8 0v2" /></>,
   location: <><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2" /></>,
   mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></>,
   map: <><path d="M4 6 9 4l6 2 5-2v14l-5 2-6-2-5 2V6Z" /><path d="M9 4v14m6-12v14" /></>,
+  menu: <path d="M4 6h16M4 12h16M4 18h16" />,
   mic: <><rect x="9" y="3" width="6" height="12" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-4 0h8" /></>,
   oil: <><path d="M8 3h8v4l2 3v11H6V10l2-3V3Z" /><path d="M8 7h8m-6 7h4" /></>,
   phone: <><path d="M7 3h3l2 5-2 2a15 15 0 0 0 4 4l2-2 5 2v3c0 2-2 4-4 4C9 20 4 15 3 7c0-2 2-4 4-4Z" /></>,

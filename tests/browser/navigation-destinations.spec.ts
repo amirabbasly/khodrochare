@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 test("mobile shortcuts and public service categories remain accessible",async({page})=>{
- await page.setViewportSize({width:360,height:800});await page.goto("/");const dock=page.locator(".mobile-bottom-nav");await expect(dock.locator("a")).toHaveCount(3);await expect(dock.locator("a").first()).toHaveAttribute("href","/panel");
+ await page.setViewportSize({width:360,height:800});await page.goto("/");const dock=page.locator(".mobile-bottom-nav");await expect(dock.locator("a")).toHaveCount(5);await expect(dock.getByRole("link",{name:"مشاهده اپلیکیشن خودرو چاره"})).toHaveAttribute("href","/app");await expect(dock.getByRole("link",{name:"خانه"})).toHaveAttribute("href","/");
  const trigger=page.locator(".mega-services-trigger");await trigger.click();await expect(trigger).toHaveAttribute("aria-expanded","true");await page.locator("#service-tab-maintenance").click();await expect(page.locator('.mega-service-title[href="/services/mobile-carwash"]')).toBeVisible();await page.keyboard.press("Escape");await expect(trigger).toHaveAttribute("aria-expanded","false");expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
 

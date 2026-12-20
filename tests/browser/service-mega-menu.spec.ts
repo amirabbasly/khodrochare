@@ -10,7 +10,7 @@ test("important pages slide in from the left and compact services keep category 
  const services=page.getByRole("button",{name:"خدمات خودرو چاره",exact:true});await services.click();const menu=page.getByRole("dialog",{name:"فهرست خدمات خودرو چاره"});await expect(menu.getByRole("tab",{name:"استعلام و پرداخت"})).toBeVisible();await expect(menu.getByRole("link",{name:"خلافی خودرو",exact:true})).toBeVisible();
  if(isMobile){const box=await menu.boundingBox();expect(box).not.toBeNull();expect(box!.height).toBeLessThan(640);await expect(menu.getByRole("tab",{name:"قطعات و لوازم یدکی"})).toBeVisible();}
 });
-test("dark mega menu matches the seven-category structure and keyboard dismissal",async({page,isMobile})=>{
+test("service mega menu matches the seven-category structure and keyboard dismissal",async({page,isMobile})=>{
  await page.goto("/");await page.getByRole("button",{name:"خدمات خودرو چاره",exact:true}).click();
  const menu=page.getByRole("dialog",{name:"فهرست خدمات خودرو چاره"});await expect(menu).toBeVisible();await expect(menu.getByRole("tab")).toHaveCount(7);
  await expect(menu.getByRole("link",{name:"خلافی خودرو",exact:true})).toBeVisible();await expect(menu.getByRole("link",{name:"سکوی پرداخت",exact:true})).toBeVisible();

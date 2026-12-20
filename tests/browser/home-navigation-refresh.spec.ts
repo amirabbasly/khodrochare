@@ -4,31 +4,34 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("khodrochare:welcome-seen:v2", "1"));
 });
 
-test("service cards stay in one four-item row, use real images, and retain dark hover contrast", async ({ page }, info) => {
+test("service shortcuts use bespoke vector artwork and soft raised surfaces", async ({ page }, info) => {
   await page.goto("/");
   const cards = page.getByTestId("service-categories").getByRole("link");
-  await expect(cards).toHaveCount(4);
-  await expect(cards.locator("img")).toHaveCount(4);
+  await expect(cards).toHaveCount(8);
+  await expect(cards.locator("img")).toHaveCount(8);
   await expect(cards.locator("svg")).toHaveCount(0);
-  for (let index = 0; index < 4; index++) {
-    await expect(cards.nth(index)).toHaveAttribute("href", ["/services/tow-truck", "/services/jump-start", "/services/mobile-carwash", "/store"][index]);
+  const destinations = ["/services/tow-truck", "/services/mobile-mechanic", "/battery", "/store", "/services/mobile-carwash", "/car-market", "/vehicle-inquiries", "/services/catalog"];
+  for (let index = 0; index < destinations.length; index++) {
+    await expect(cards.nth(index)).toHaveAttribute("href", destinations[index]);
     await expect.poll(() => cards.nth(index).locator("img").evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+    await expect(cards.nth(index).locator("img")).toHaveAttribute("src", /service-icons/);
   }
-  const row = await cards.evaluateAll(items => items.map(el => el.getBoundingClientRect().top));
-  expect(Math.max(...row) - Math.min(...row)).toBeLessThan(2);
+  const rows = await cards.evaluateAll(items => items.map(el => el.getBoundingClientRect().top));
+  expect(Math.max(...rows.slice(0, 4)) - Math.min(...rows.slice(0, 4))).toBeLessThan(2);
+  expect(Math.max(...rows.slice(4)) - Math.min(...rows.slice(4))).toBeLessThan(2);
   await cards.first().hover();
-  await expect(cards.first().locator(".service-category-label")).toHaveCSS("color", "rgb(255, 225, 199)");
+  await expect(cards.first().locator(".service-category-label")).toHaveCSS("color", "rgb(23, 63, 53)");
   expect(await cards.first().evaluate(el => getComputedStyle(el).backgroundImage)).toContain("gradient");
   await page.screenshot({ path: `coverage/browser/service-refresh-${info.project.name}.png`, fullPage: true });
   if (info.project.name === "mobile") {
     await page.setViewportSize({ width:320, height:780 });
     const narrow = await cards.evaluateAll(items => items.map(el => el.getBoundingClientRect().top));
-    expect(Math.max(...narrow) - Math.min(...narrow)).toBeLessThan(2);
+    expect(Math.max(...narrow.slice(0, 4)) - Math.min(...narrow.slice(0, 4))).toBeLessThan(2);
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
 });
 
-test("brand logos sit on dark plinths with original links and moving ticker", async ({ page }) => {
+test("brand logos sit on soft raised plinths with original links and moving ticker", async ({ page }) => {
   await page.goto("/");
   const showcase = page.getByTestId("home-brand-carousel");
   await expect(showcase.locator(".brand-logo-plinth")).toHaveCount(16);
@@ -40,18 +43,17 @@ test("brand logos sit on dark plinths with original links and moving ticker", as
   await expect(showcase.locator('.brand-marquee-track')).toHaveCSS("animation-iteration-count", "infinite");
 });
 
-test("desktop glow animates with the updated marketplace navigation; reduced motion/mobile disable it", async ({ page }, info) => {
-  await page.emulateMedia({ reducedMotion:"no-preference" });
+test("mobile header stays in one row and exposes services from its menu", async ({ page }, info) => {
   await page.goto("/");
-  const light = page.locator(".nav-ambient-orb");
   if (info.project.name === "desktop") {
-    await expect(light).toBeVisible();
-    await expect.poll(() => light.evaluate(el => el.getAnimations().length)).toBe(1);
-    const transform = await light.evaluate(el => getComputedStyle(el).transform);
-    await expect.poll(() => light.evaluate(el => getComputedStyle(el).transform)).not.toBe(transform);
-    await expect(page.getByRole("navigation", {name:"منوی اصلی",exact:true}).getByRole("button",{name:"امداد خودرو",exact:true})).toHaveCount(0);
-    await expect(page.getByRole("navigation", {name:"منوی اصلی",exact:true}).getByRole("link",{name:"جمعه بازار لوازم یدکی",exact:true})).toHaveAttribute("href","/friday-market");
-    await page.emulateMedia({ reducedMotion:"reduce" });
+    await expect(page.locator(".mega-primary-nav")).toHaveCSS("display", "flex");
+    await expect(page.getByRole("navigation", { name: "منوی اصلی" }).getByRole("button", { name: /خدمات خودرو چاره/ })).toBeVisible();
+  } else {
+    await expect(page.locator(".mega-primary-nav")).toHaveCSS("display", "none");
+    const header = page.locator(".service-mega-header");
+    expect((await header.boundingBox())!.height).toBeLessThan(90);
+    await page.getByRole("button", { name: "باز کردن منوی سایت" }).click();
+    await expect(page.locator("#important-pages-drawer")).toBeVisible();
+    await expect(page.locator("#important-pages-drawer").getByRole("link", { name: "همه خدمات خودرو" })).toHaveAttribute("href", "/services");
   }
-  await expect.poll(() => light.evaluate(el => el.getAnimations().length)).toBe(0);
 });

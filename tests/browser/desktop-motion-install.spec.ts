@@ -6,7 +6,7 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-test("motion continues while hovered; ticker never creates a horizontal scroll area", async ({ page }) => {
+test("the brand ticker continues while hovered and never creates horizontal overflow", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   const slider = page.getByTestId("home-brand-carousel");
@@ -19,29 +19,19 @@ test("motion continues while hovered; ticker never creates a horizontal scroll a
   expect(overflow.scroll).toBeLessThanOrEqual(overflow.width + 1);
   expect(["hidden", "clip"]).toContain(overflow.viewport);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
-  const truck = page.locator(".tow-truck");
-  await page.getByTestId("tow-stage").hover();
-  const position = await truck.evaluate(element => getComputedStyle(element).translate);
-  await expect.poll(() => truck.evaluate(element => getComputedStyle(element).translate)).not.toBe(position);
 });
 
-test("both loops run by default even with reduced motion and an old saved off switch", async ({ page }) => {
+test("reduced motion keeps the reference hero still and home content available", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.addInitScript(() => localStorage.setItem("khodrochare:motion", "off"));
   await page.goto("/");
-  const slider = page.getByTestId("home-brand-carousel");
-  const truck = page.locator(".tow-truck");
-  await expect(page.getByRole("button", { name: /فعال کردن انیمیشن|کاهش حرکت انیمیشن/ })).toHaveCount(0);
-  await expect(truck).toHaveCSS("animation-name", "tow-bob, tow-drive");
-  const position = await truck.evaluate(element => getComputedStyle(element).translate);
-  await expect.poll(() => truck.evaluate(element => getComputedStyle(element).translate)).not.toBe(position);
-  const track = slider.locator(".brand-marquee-track");
-  await expect(track).toHaveCSS("animation-iteration-count", "infinite");
-  const first = await track.evaluate(element => getComputedStyle(element).transform);
-  await expect.poll(() => track.evaluate(element => getComputedStyle(element).transform)).not.toBe(first);
+  await expect(page.locator("#top h1")).toHaveText("برای هر مسیر، یک چاره");
+  await expect(page.locator("#top .hero-copy")).toHaveCSS("animation-name", "none");
+  await expect(page.locator("#top .hero-primary-cta")).toHaveAttribute("href", "#service-discovery");
+  await expect(page.locator(".tow-stage, .motion-toggle")).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   await page.reload();
-  await expect(truck).toHaveCSS("animation-name", "tow-bob, tow-drive");
+  await expect(page.locator("#top h1")).toHaveText("برای هر مسیر، یک چاره");
+  await expect(page.locator("#top .hero-copy")).toHaveCSS("animation-name", "none");
 });
 
 test("home app has one install action and no QR or add-to-home promotional cards", async ({ page }) => {

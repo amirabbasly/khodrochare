@@ -11,10 +11,14 @@ export const navLinks = [
 ] as const;
 
 export const serviceTiles = [
-  { title: "امداد و یدک‌کش", image: "/images/service-tiles/towing.webp" },
-  { title: "باتری و برق", image: "/images/service-tiles/battery.webp" },
-  { title: "کارواش سیار", image: "/images/service-tiles/carwash.webp" },
-  { title: "لوازم یدکی", image: "/images/service-tiles/parts.webp" },
+  { title: "امداد و یدک‌کش", image: "/images/service-icons/towing.svg", href: "/services/tow-truck" },
+  { title: "مکانیک سیار", image: "/images/service-icons/mechanic.svg", href: "/services/mobile-mechanic" },
+  { title: "باتری و برق", image: "/images/service-icons/battery.svg", href: "/battery" },
+  { title: "قطعات یدکی", image: "/images/service-icons/parts.svg", href: "/store" },
+  { title: "کارواش سیار", image: "/images/service-icons/carwash.svg", href: "/services/mobile-carwash" },
+  { title: "خرید و فروش خودرو", image: "/images/service-icons/market.svg", href: "/car-market" },
+  { title: "استعلام خودرو", image: "/images/service-icons/inquiry.svg", href: "/vehicle-inquiries" },
+  { title: "همه خدمات", image: "/images/service-icons/all-services.svg", href: "/services/catalog" },
 ] as const;
 
 export const miniServices = [
@@ -56,7 +60,6 @@ export const trustItems = [
   { title: "خدمات مطمئن", desc: "انتخاب خدمت متناسب", image: "/images/trust-safe.svg" },
   { title: "قیمت منصفانه", desc: "اعلام هزینه پیش از شروع", image: "/images/trust-price.svg" },
   { title: "پیگیری خدمت", desc: "هماهنگی رسید و شرایط ضمانت", image: "/images/quality-guarantee.svg" },
-  { title: "پشتیبانی ۲۴/۷", desc: "پاسخ‌گویی شبانه‌روزی", image: "/images/trust-247.svg" },
 ] as const;
 
 export const brands = [

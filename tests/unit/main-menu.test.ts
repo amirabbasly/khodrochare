@@ -12,6 +12,7 @@ test("main navigation has the requested hierarchy and only local existing hubs",
   assert.ok(header.includes('open||drawerOpen?1000:80'));
   assert.ok(header.includes('aria-controls="important-pages-drawer"'));
   const dock = readFileSync("src/components/site/mobile-bottom-nav.tsx", "utf8");
-  assert.ok(dock.includes('href:"/panel",label:"سوپر اپلیکیشن خودرو چاره"'));
-  assert.ok(dock.includes('href:"/safir",label:"عضویت سفیران"'));
+  for (const href of ["/services/catalog", "/blog", "/app", "/car-market", "/"]) assert.ok(dock.includes(`href: "${href}"`));
+  assert.ok(dock.includes("مشاهده اپلیکیشن خودرو چاره"));
+  assert.ok(!dock.includes('href: "/panel"'));
 });

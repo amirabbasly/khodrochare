@@ -4,14 +4,14 @@ test("important application and company destinations appear in the upper navigat
  await page.goto("/");await page.getByRole("button",{name:"باز کردن منوی سایت"}).click();const nav=page.getByRole("dialog",{name:"صفحات اصلی سایت"});for(const href of ["/app","/safir","/about","/team"])await expect(nav.locator(`a[href="${href}"]`)).toBeVisible();
 });
 
-test("welcome reappears after refresh even with a previous session marker", async ({ page }) => {
-  await page.addInitScript(() => sessionStorage.setItem("khodrochare:welcome-seen:v2", "1"));
+test("welcome card resets on page reload after being dismissed", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByTestId("welcome-dialog")).toBeVisible();
+  const welcome = page.getByTestId("welcome-dialog");
+  await expect(welcome).toBeVisible();
   await page.getByRole("button", { name: "بستن پیام خوش‌آمدگویی" }).click();
-  await expect(page.getByTestId("welcome-dialog")).toHaveCount(0);
+  await expect(welcome).toHaveCount(0);
   await page.reload();
-  await expect(page.getByTestId("welcome-dialog")).toBeVisible();
+  await expect(welcome).toBeVisible();
 });
 
 test("app, fleet and team pages show current content without overflow or broken images", async ({ page }) => {

@@ -3,7 +3,6 @@ import { CoverageExplorer } from "./coverage-explorer";
 import { allCities } from "@/content/coverage";
 import { BrandCarousel } from "./brand-carousel";
 import { BrandedImage as Image } from "@/components/site/branded-image";
-import { RequestPreviewCard } from "./request-preview-card";
 import Link from "next/link";
 import {
   processSteps,
@@ -22,30 +21,76 @@ export function HeroSection() {
 }
 
 export function ServiceStrip() {
-  const servicePaths = ["/services/tow-truck", "/services/jump-start", "/services/mobile-carwash", "/store"];
+  const serviceFilters = [
+    { label: "همه", href: "#service-categories", current: true },
+    { label: "امداد و حمل", href: "/services/tow-truck" },
+    { label: "تعمیر و نگهداری", href: "/services" },
+    { label: "قطعات", href: "/store" },
+    { label: "خرید و فروش", href: "/car-market" },
+    { label: "استعلام‌ها", href: "/vehicle-inquiries" },
+  ];
+
   return (
-    <section className="site-container relative z-20 -mt-5 lg:-mt-[120px]" aria-label="درخواست و دسته‌بندی خدمات" data-testid="service-strip" data-aos="fade-up">
-      <div className="grid items-start gap-3 lg:grid-cols-[minmax(0,1fr)_400px]" dir="ltr">
-        <div className="order-2 min-w-0 space-y-3 lg:order-1">
-        <div data-testid="service-categories" className="service-category-grid grid min-w-0 grid-cols-4 gap-1.5 sm:gap-3 lg:order-1" dir="rtl">
-          {serviceTiles.map((item, index) => (
-            <a
-              href={servicePaths[index]}
-              key={item.title}
-              className="service-category-card group flex min-w-0 flex-col items-center justify-center gap-2 rounded-2xl px-1 py-3 text-center sm:px-3 sm:py-4"
-              data-aos="zoom-in"
-              data-aos-delay={index * 60}
+    <>
+      <section
+        id="service-discovery"
+        className="service-discovery site-container relative z-20 -mt-8 sm:-mt-10"
+        aria-label="دسته‌بندی خدمات خودرو چاره"
+        data-testid="service-strip"
+        data-aos="fade-up"
+      >
+        <nav className="service-category-tabs" aria-label="دسته‌های خدمات خودرو چاره" dir="rtl">
+          {serviceFilters.map((filter) => (
+            <Link
+              key={filter.label}
+              href={filter.href}
+              className="service-category-tab"
+              aria-current={filter.current ? "page" : undefined}
             >
-              <span className="service-category-art"><Image src={item.image} alt="" width={160} height={160} sizes="(min-width: 1024px) 104px, (min-width: 640px) 96px, 64px" className="h-full w-full object-contain" /></span>
-              <span className="service-category-label text-[10px] font-black leading-5 sm:text-sm">{item.title}</span>
-            </a>
+              {filter.label}
+            </Link>
+          ))}
+        </nav>
+
+        <h2 className="sr-only">خدمات خودرو چاره را انتخاب کنید</h2>
+        <div
+          id="service-categories"
+          data-testid="service-categories"
+          className="service-category-grid grid min-w-0 grid-cols-4 gap-2 sm:gap-3"
+          dir="rtl"
+        >
+          {serviceTiles.map((item, index) => (
+            <Link
+              href={item.href}
+              key={item.title}
+              className="service-category-card group flex min-w-0 flex-col items-center justify-center gap-2 rounded-[22px] px-1 py-3 text-center sm:px-3 sm:py-4"
+              data-aos="zoom-in"
+              data-aos-delay={index * 45}
+            >
+              <span className="service-category-art">
+                <Image
+                  unbranded
+                  src={item.image}
+                  alt=""
+                  width={96}
+                  height={96}
+                  sizes="(min-width: 1024px) 68px, 56px"
+                  className="h-full w-full object-contain"
+                />
+              </span>
+              <span className="service-category-label text-[10px] font-black leading-5 sm:text-xs">{item.title}</span>
+            </Link>
           ))}
         </div>
+        <Link href="/services/catalog" className="service-category-more" aria-label="مشاهده همه خدمات خودرو چاره">
+          <span>نمایش همه خدمات</span>
+          <Icon name="arrowLeft" size={17} />
+        </Link>
+      </section>
+      <div className="site-container service-brand-row mt-10 sm:mt-12">
         <BrandCarousel />
-        </div>
-        <RequestPreviewCard />
       </div>
-    </section>
+    </>
   );
 }
 
@@ -168,7 +213,7 @@ export function LegacySiteFooter() {
   return (
     <footer className="mt-3 rounded-t-xl bg-[#040b19] text-white">
       <div className="site-container grid gap-8 py-8 sm:grid-cols-2 lg:grid-cols-5">
-        <div><BrandMark /><p className="mt-3 text-xs leading-6 text-slate-400">راه‌حل فوری برای هر مشکل خودرو؛ امداد و خدمات شبانه‌روزی در تهران و کرج.</p></div>
+        <div><BrandMark /><p className="mt-3 text-xs leading-6 text-slate-400">مسیر ساده‌تر برای پیگیری امداد و خدمات خودرو در تهران و کرج.</p></div>
         <div><h2 className="text-sm font-black">اطلاعات تماس</h2><div className="mt-3 space-y-2 text-xs text-slate-400"><p>۰۲۱۸۲۸۰۱۰۴۳</p><p>info@khodrochare.ir</p><p>تهران، خیابان آزادی</p></div></div>
         <div><h2 className="text-sm font-black">فروشگاه</h2><div className="mt-3 grid gap-2 text-xs text-slate-400"><a href="#products">قطعات یدکی</a><a href="#products">باتری خودرو</a><a href="#products">روغن و فیلتر</a></div></div>
         <div><h2 className="text-sm font-black">دسترسی سریع</h2><div className="mt-3 grid gap-2 text-xs text-slate-400"><a href="#services">خدمات</a><a href="#app">اپلیکیشن</a><Link href="/assistant">دستیار هوشمند</Link><a href="#trust">درباره ما</a></div></div>

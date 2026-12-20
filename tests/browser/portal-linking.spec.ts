@@ -1,23 +1,21 @@
 import {test,expect} from "@playwright/test";
 import {load} from "cheerio";
 
-test("account entry is the leftmost mobile dock item and leads to local login",async({page,isMobile})=>{
-  await page.route("**/api/customer/api/v1/**",route=>route.fulfill({status:401,contentType:"application/json",body:JSON.stringify({error:"Unauthorized"})}));
+test("the mobile dock centers the app shortcut and keeps it local",async({page,isMobile})=>{
   await page.goto("/");
   if(!isMobile){await expect(page.locator('.mega-account-actions .mega-login')).toBeVisible();return;}
-  const dock=page.getByRole("navigation",{name:"ناوبری پایین موبایل"});
-  await expect(dock.getByRole("link")).toHaveCount(3);
+  const dock=page.getByRole("navigation",{name:"ناوبری سریع خودرو چاره"});
+  await expect(dock.getByRole("link")).toHaveCount(5);
   for(const width of [360,320]){
     await page.setViewportSize({width,height:800});
-    const login=await dock.getByRole("link",{name:"ورود و ثبت‌نام",exact:true}).boundingBox();
-    const other=await dock.getByRole("link",{name:"عضویت سفیران",exact:true}).boundingBox();
-    expect(login!.x+login!.width).toBeLessThanOrEqual(other!.x+1);
+    const app=await dock.getByRole("link",{name:"مشاهده اپلیکیشن خودرو چاره"}).boundingBox();
+    expect(Math.abs(app!.x+app!.width/2-width/2)).toBeLessThan(3);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
   }
-  await dock.screenshot({path:"coverage/portal-account-nav-mobile.png"});
-  await dock.getByRole("link",{name:"ورود و ثبت‌نام",exact:true}).click();
-  await expect(page).toHaveURL(/\/panel\?next=/);
-  await expect(page.locator(".customer-portal")).toBeVisible();
+  await dock.screenshot({path:"coverage/mobile-app-nav-mobile.png"});
+  await dock.getByRole("link",{name:"مشاهده اپلیکیشن خودرو چاره"}).click();
+  await expect(page).toHaveURL(/\/app$/);
+  await expect(page.locator("h1")).toHaveText("سوپر اپلیکیشن خودرو چاره");
 });
 test("parts actions preserve the selected import journey and public guide",async({page})=>{
  await page.goto("/");await page.locator(".mega-services-trigger").click();await page.locator("#service-tab-parts").click();const link=page.locator('#service-panel-parts .mega-service-item').filter({has:page.locator('.mega-service-title[href="/imports"]')}).locator('.mega-service-use');expect(new URL((await link.getAttribute("href"))!,"https://khodrochare.ir").searchParams.get("next")).toBe("/panel/imports/parts");await expect(link).toBeVisible();
