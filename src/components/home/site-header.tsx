@@ -1,5 +1,3 @@
 "use client";
-import { usePathname } from "next/navigation";
-import { ResponsiveSiteHeader as ExistingSiteHeader } from "./service-mega-menu";
 import { ReferenceHeader } from "./reference-header";
-export function ResponsiveSiteHeader(){return usePathname()==="/"?<ReferenceHeader/>:<ExistingSiteHeader/>;}
+export function ResponsiveSiteHeader(){return <><div className="chareh-header-spacer" aria-hidden="true"/><ReferenceHeader/></>;}

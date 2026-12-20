@@ -5,7 +5,7 @@ test.beforeEach(async ({page})=>{
  await page.route('**/api/customer/api/v1/hall/listings?**',route=>route.fulfill({json:{items:[],total:0}}));
 });
 
-test('reference dimensions, responsive grid and inline vector icons',async({page})=>{
+test('reference dimensions, responsive grid and vector image icons',async({page})=>{
  await page.goto('/');
  await expect(page.locator('.chareh-hero')).toBeVisible();
  await page.waitForLoadState('networkidle');
@@ -25,7 +25,7 @@ test('reference dimensions, responsive grid and inline vector icons',async({page
  expect(metrics.iconWidth).toBe(mobile?34:48);
  expect(metrics.iconHeight).toBe(mobile?34:48);
  expect(metrics.radius).toBe(mobile?'13px':'16px');
- await expect(page.locator('.chareh-shortcut-icon svg')).toHaveCount(15);
+ await expect(page.locator('.chareh-shortcut-icon img')).toHaveCount(15);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
  await page.getByRole('tab',{name:'استعلام خلافی',exact:true}).click();
  await expect(page.locator('.chareh-shortcut')).toHaveCount(3);

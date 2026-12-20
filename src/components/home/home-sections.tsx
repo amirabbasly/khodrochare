@@ -18,31 +18,7 @@ export function HeroSection() { return <VectorHero />; }
 
 export function ServiceStrip() { return <VectorServices />; }
 
-export function FeatureBanners() {
-  return (
-    <section id="services" className="mt-4 w-full" data-aos="fade-up"><div className="site-container service-banner-pair interlocked-services grid grid-cols-2 gap-4">
-      <div className="interlocked-service interlocked-service-tow" data-aos="fade-left"><ServiceBanner href="/services/tow-truck" image="/images/service-tow.webp" title="امداد خودرو و یدک‌کش" desc="امداد سریع در محل، حمل ایمن خودرو و پشتیبانی تا رسیدن به مقصد" /></div>
-      <div className="interlocked-service interlocked-service-wash" data-aos="fade-right"><ServiceBanner href="/services/mobile-carwash" image="/images/company/carwash.webp" title="کارواش سیار" desc="شست‌وشوی حرفه‌ای خودرو در محل با تجهیزات کامل و مواد استاندارد" /></div>
-    <svg className="service-shape-definitions" aria-hidden="true" focusable="false" width="0" height="0"><defs>
-      <clipPath id="service-interlock-tow" clipPathUnits="objectBoundingBox"><path d="M .02 0 H .22 Q .24 0 .24 .035 V .42 Q .24 .45 .26 .45 H .74 Q .76 .45 .76 .48 V .965 Q .76 1 .74 1 H .02 Q 0 1 0 .965 V .035 Q 0 0 .02 0 Z" /></clipPath>
-      <clipPath id="service-interlock-wash" clipPathUnits="objectBoundingBox"><path d="M .28 0 H .98 Q 1 0 1 .035 V .965 Q 1 1 .98 1 H .80 Q .78 1 .78 .965 V .425 Q .78 .395 .76 .395 H .28 Q .26 .395 .26 .36 V .035 Q .26 0 .28 0 Z" /></clipPath>
-    </defs></svg></div></section>
-  );
-}
-
-function ServiceBanner({ href, image, title, desc }: { href: string; image: string; title: string; desc: string }) {
-  return (
-    <article className="relative isolate min-h-64 overflow-hidden rounded-2xl border border-white/30 bg-ink text-white shadow-card">
-      <Image src={image} alt={title} fill sizes="(min-width: 1024px) 50vw, 100vw" className="-z-20 object-cover object-center" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-l from-ink/90 via-ink/55 to-ink/10" />
-      <div className="relative flex min-h-64 w-full flex-col justify-center p-6 md:p-8" dir="rtl">
-        <h2 className="text-xl font-black md:text-2xl">{title}</h2>
-        <p className="mt-3 max-w-sm text-sm leading-7 text-slate-200">{desc}</p>
-            <Link href={href} className="mt-4 inline-flex min-h-10 w-fit items-center gap-2 rounded-lg border border-white/45 px-4 text-xs font-bold">جزئیات خدمت <span aria-hidden="true">←</span></Link>
-      </div>
-    </article>
-  );
-}
+export { FeatureBanners } from "./feature-slider";
 
 export function AppSection() {
   return <AppShowcaseBanner />;

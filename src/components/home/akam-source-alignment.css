@@ -39,3 +39,17 @@ html .chareh-reference-header{border-bottom:0}
 html .chareh-shortcut-copy{display:block;line-height:1.9}
 html .chareh-shortcut-copy b{display:block;font-size:11px;line-height:1.9;font-weight:700}
 @media(max-width:560px){html .chareh-shortcut-copy{line-height:1.5}html .chareh-shortcut-copy b{font-size:8px;line-height:1.5}html .chareh-coming small{display:block;font-size:7px;line-height:1.5}}
+/* Shared public header and compact, non-scrolling service categories. */
+html .chareh-reference-header{position:sticky;top:0;z-index:120;flex-shrink:0;box-shadow:0 3px 14px #0b2d6b0c}
+html .home-landing{overflow:clip}
+html .chareh-pills{margin-inline:auto;left:auto;right:auto;transform:none;justify-content:center;overflow:visible}
+html .chareh-pills button{flex:1 1 auto;text-align:center;white-space:nowrap}
+html .chareh-market-tabs a[aria-current]{position:relative;border-bottom:0;border-radius:50%;box-shadow:0 6px 9px #88714314}
+html .chareh-market-tabs a[aria-current]::after{content:'';position:absolute;bottom:0;left:15%;width:70%;height:15px;border-bottom:2px solid #bb985c;border-radius:0 0 50% 50%;transform:rotate(-9deg);filter:drop-shadow(0 3px 3px #96774633)}
+html .chareh-hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}html .chareh-hero-actions .chareh-primary{margin:0}html .chareh-hero-phone{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#0b2d6b;white-space:nowrap}
+@media(max-width:560px){html .chareh-pills{width:100%;padding:6px 3px;gap:0;display:grid;grid-template-columns:1.12fr 1.08fr 1.24fr 1.05fr 1fr .7fr .55fr}html .chareh-pills button{padding:8px 1px;font-size:clamp(7px,2.05vw,10px);letter-spacing:-.25px;min-width:0}html .chareh-hero-actions{justify-content:center;gap:10px;margin-top:8px}html .chareh-hero-phone{font-size:11px}html .chareh-market-tabs{gap:4px;justify-content:center}html .chareh-market-tabs a{padding:10px 9px}}
+html .chareh-reference-header{position:fixed;inset:0 0 auto;width:100%}html .chareh-header-spacer{height:82px;flex-shrink:0;order:-2}html{scroll-padding-top:90px}@media(max-width:800px){html .chareh-header-spacer{height:72px}html{scroll-padding-top:80px}}
+html .chareh-pills{width:min(820px,100%)}
+html .chareh-shortcut-icon img{width:22px;height:22px;object-fit:contain}
+html .chareh-typewriter-visual{min-height:3.4em}
+@media(max-width:560px){html .chareh-shortcut-icon img{width:17px;height:17px}html .chareh-typewriter-visual{min-height:3.3em}}
