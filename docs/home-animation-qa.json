@@ -1,0 +1,24 @@
+[
+  {
+    "width": 390,
+    "earlyText": "|",
+    "completeText": "هزار مشکل، یک چاره؛ خودرو چاره\n|",
+    "cursor": {
+      "cursorLeft": true,
+      "animation": "chareh-cursor-blink"
+    },
+    "modal": true,
+    "aos": "aos-init aos-animate"
+  },
+  {
+    "width": 1440,
+    "earlyText": "|",
+    "completeText": "هزار مشکل، یک چاره؛ خودرو چاره\n|",
+    "cursor": {
+      "cursorLeft": true,
+      "animation": "chareh-cursor-blink"
+    },
+    "modal": true,
+    "aos": "aos-init aos-animate"
+  }
+]

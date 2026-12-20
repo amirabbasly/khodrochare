@@ -1,0 +1,148 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "width": 320,
+      "category": "همه خدمات",
+      "count": 15
+    },
+    {
+      "width": 320,
+      "category": "امداد خودرو",
+      "count": 4
+    },
+    {
+      "width": 320,
+      "category": "استعلام خلافی",
+      "count": 3
+    },
+    {
+      "width": 320,
+      "category": "تالار خودرو",
+      "count": 3
+    },
+    {
+      "width": 320,
+      "category": "لوازم یدکی",
+      "count": 2
+    },
+    {
+      "width": 320,
+      "category": "واردات",
+      "count": 1
+    },
+    {
+      "width": 320,
+      "category": "بیمه",
+      "count": 2
+    },
+    {
+      "width": 390,
+      "category": "همه خدمات",
+      "count": 15
+    },
+    {
+      "width": 390,
+      "category": "امداد خودرو",
+      "count": 4
+    },
+    {
+      "width": 390,
+      "category": "استعلام خلافی",
+      "count": 3
+    },
+    {
+      "width": 390,
+      "category": "تالار خودرو",
+      "count": 3
+    },
+    {
+      "width": 390,
+      "category": "لوازم یدکی",
+      "count": 2
+    },
+    {
+      "width": 390,
+      "category": "واردات",
+      "count": 1
+    },
+    {
+      "width": 390,
+      "category": "بیمه",
+      "count": 2
+    },
+    {
+      "width": 768,
+      "category": "همه خدمات",
+      "count": 15
+    },
+    {
+      "width": 768,
+      "category": "امداد خودرو",
+      "count": 4
+    },
+    {
+      "width": 768,
+      "category": "استعلام خلافی",
+      "count": 3
+    },
+    {
+      "width": 768,
+      "category": "تالار خودرو",
+      "count": 3
+    },
+    {
+      "width": 768,
+      "category": "لوازم یدکی",
+      "count": 2
+    },
+    {
+      "width": 768,
+      "category": "واردات",
+      "count": 1
+    },
+    {
+      "width": 768,
+      "category": "بیمه",
+      "count": 2
+    },
+    {
+      "width": 1440,
+      "category": "همه خدمات",
+      "count": 15
+    },
+    {
+      "width": 1440,
+      "category": "امداد خودرو",
+      "count": 4
+    },
+    {
+      "width": 1440,
+      "category": "استعلام خلافی",
+      "count": 3
+    },
+    {
+      "width": 1440,
+      "category": "تالار خودرو",
+      "count": 3
+    },
+    {
+      "width": 1440,
+      "category": "لوازم یدکی",
+      "count": 2
+    },
+    {
+      "width": 1440,
+      "category": "واردات",
+      "count": 1
+    },
+    {
+      "width": 1440,
+      "category": "بیمه",
+      "count": 2
+    }
+  ],
+  "keyboard": true,
+  "chatOpens": true,
+  "horizontalOverflow": false
+}

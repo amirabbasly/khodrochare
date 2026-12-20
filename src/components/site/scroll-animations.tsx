@@ -9,6 +9,17 @@ import { usePathname } from "next/navigation";
 export function ScrollAnimations() {
   const pathname = usePathname();
   useEffect(() => {
+    if (pathname === "/") {
+      let disposed = false;
+      const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+      document.documentElement.dataset.scrollMotion = media.matches ? "off" : "on";
+      void import("aos").then(({default: AOS}) => {
+        if (disposed) return;
+        AOS.init({duration:650, easing:"ease-out-cubic", once:true, offset:40, disable:()=>media.matches});
+        AOS.refresh();
+      });
+      return () => { disposed = true; };
+    }
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     const observed = new WeakSet<Element>();
     let frame = 0;

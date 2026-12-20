@@ -3,6 +3,7 @@
 
 
 import { BrandedImage as Image } from "@/components/site/branded-image";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/home/home-ui";
 import { businessFacts } from "@/content/business";
@@ -18,6 +19,7 @@ let seenInThisDocument = false;
  * stealing. Display once per document load, after a delay, without interrupting forms.
  */
 export function WelcomeModal() {
+  const isHome = usePathname() === "/";
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -34,9 +36,9 @@ export function WelcomeModal() {
       setOpen(true);
     };
 
-    timer = window.setTimeout(revealWhenIdle, showAfterMs);
+    timer = window.setTimeout(revealWhenIdle, isHome ? 2000 : showAfterMs);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [isHome]);
 
   const dismiss = () => setOpen(false);
 
@@ -50,6 +52,13 @@ export function WelcomeModal() {
   }, [open]);
 
   if (!open) return null;
+
+  if (isHome) return <aside data-testid="welcome-dialog" className="chareh-install-card" dir="rtl" role="dialog" aria-modal="false" aria-labelledby="home-install-title">
+    <button type="button" className="chareh-install-close" aria-label="بستن پیام خوش‌آمدگویی" onClick={dismiss}>×</button>
+    <div className="chareh-install-heading"><Image src="/images/khodrochare-brand-symbol-dark.webp" alt="" width={48} height={48}/><div><h2 id="home-install-title">خودرو چاره، همیشه همراه شما</h2><p>دسترسی سریع به خدمات خودرو چاره</p></div></div>
+    <a className="chareh-install-button" href={customerBazaarUrl} target="_blank" rel="noopener noreferrer" onClick={dismiss}><Image src="/images/social/cafebazaar.svg" alt="بازار" width={26} height={26}/>نصب سوپراپلیکیشن خودرو چاره</a>
+    <a className="chareh-install-phone" href="tel:02182801043" onClick={dismiss}><Icon name="phone" size={18}/><bdi>02182801043</bdi></a>
+  </aside>;
 
   return (
     <aside

@@ -1,54 +1,22 @@
+import { VectorHero, VectorServices } from "./vector-landing";
 import { AppShowcaseBanner, TrustShowcaseBanner } from "./app-trust-banners";
 import { CoverageExplorer } from "./coverage-explorer";
 import { allCities } from "@/content/coverage";
-import { BrandCarousel } from "./brand-carousel";
 import { BrandedImage as Image } from "@/components/site/branded-image";
-import { RequestPreviewCard } from "./request-preview-card";
 import Link from "next/link";
 import {
   processSteps,
-  serviceTiles,
 } from "./home-content";
 import { latestHomeArticles } from "@/content/home-articles";
 import { blogPosts } from "@/content/blog";
 import { BlogSlider } from "./blog-slider";
 import { BrandMark, Icon } from "./home-ui";
-import { HeroCarousel } from "./hero-carousel";
 import { homeLocalLinkGroups } from "@/content/home-local-links";
 // The site-wide header and footer live in shared site components.
 
-export function HeroSection() {
-  return <HeroCarousel />;
-}
+export function HeroSection() { return <VectorHero />; }
 
-export function ServiceStrip() {
-  const servicePaths = ["/services/tow-truck", "/services/jump-start", "/services/mobile-carwash", "/store"];
-  return (
-    <section className="site-container relative z-20 -mt-5 lg:-mt-[120px]" aria-label="درخواست و دسته‌بندی خدمات" data-testid="service-strip" data-aos="fade-up">
-      <div className="grid items-start gap-3 lg:grid-cols-[minmax(0,1fr)_400px]" dir="ltr">
-        <div className="order-2 min-w-0 space-y-3 lg:order-1">
-        <div data-testid="service-categories" className="service-category-grid grid min-w-0 grid-cols-4 gap-1.5 sm:gap-3 lg:order-1" dir="rtl">
-          {serviceTiles.map((item, index) => (
-            <a
-              href={servicePaths[index]}
-              key={item.title}
-              className="service-category-card group flex min-w-0 flex-col items-center justify-center gap-2 rounded-2xl px-1 py-3 text-center sm:px-3 sm:py-4"
-              data-aos="zoom-in"
-              data-aos-delay={index * 60}
-            >
-              <span className="service-category-art"><Image src={item.image} alt="" width={160} height={160} sizes="(min-width: 1024px) 104px, (min-width: 640px) 96px, 64px" className="h-full w-full object-contain" /></span>
-              <span className="service-category-label text-[10px] font-black leading-5 sm:text-sm">{item.title}</span>
-            </a>
-          ))}
-        </div>
-        <BrandCarousel />
-        </div>
-        <RequestPreviewCard />
-      </div>
-    </section>
-  );
-}
-
+export function ServiceStrip() { return <VectorServices />; }
 
 export function FeatureBanners() {
   return (
