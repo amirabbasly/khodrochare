@@ -11,5 +11,7 @@ export function HeroTypewriter(){
   timer=setTimeout(tick,media.matches?0:400);
   return()=>clearTimeout(timer);
  },[]);
- return <span className="chareh-typewriter" dir="rtl"><span className="sr-only">{message}</span><span aria-hidden="true" className="chareh-typewriter-visual"><span>{message.slice(0,length)}</span><span className="chareh-typewriter-cursor">|</span></span></span>;
+ const typed=message.slice(0,length);
+ const split=typed.indexOf("؛");
+ return <span className="chareh-typewriter" dir="rtl"><span className="sr-only">{message}</span><span aria-hidden="true" className="chareh-typewriter-visual"><span>{split<0?typed:<>{typed.slice(0,split+1)}<br/>{typed.slice(split+1).trimStart()}</>}</span><span className="chareh-typewriter-cursor">|</span></span></span>;
 }

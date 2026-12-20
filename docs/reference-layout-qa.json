@@ -1,0 +1,22 @@
+[
+  {
+    "width": 390,
+    "gridColumns": 4,
+    "overflow": false,
+    "realApiState": [
+      "دریافت آگهی‌ها در این لحظه ممکن نیست؛ از تالار خودرو ادامه دهید."
+    ]
+  },
+  {
+    "width": 1440,
+    "gridColumns": 6,
+    "overflow": false,
+    "realApiState": [
+      "دریافت آگهی‌ها در این لحظه ممکن نیست؛ از تالار خودرو ادامه دهید."
+    ]
+  },
+  {
+    "mockedListingRendering": true,
+    "mockedSearchQuery": true
+  }
+]

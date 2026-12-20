@@ -1,3 +1,4 @@
+import { LatestCarListings } from "@/components/home/latest-car-listings";
 import { CompanyOverview } from "@/components/site/company-overview";
 import { HomeFeedback } from "@/components/home/home-feedback";
 import { AssistanceComparisonSection, RequestJourneySection } from "@/components/home/service-promise";
@@ -53,6 +54,7 @@ export default function Home() {
       <ResponsiveSiteHeader />
       <HeroSection />
       <ServiceStrip />
+      <LatestCarListings />
       <FeatureBanners />
       <CompanyOverview />
       <SeoServiceHub />
