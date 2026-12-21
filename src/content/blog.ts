@@ -23,6 +23,8 @@ export type BlogPost = {
   publishedAtIso: string;
   updatedAtIso?: string;
   image: string;
+  imageAlt?: string;
+  supportingImage?: { src: string; alt: string; caption: string };
   sections: EditorialSection[];
   sources?: ContentSource[];
   links?: EditorialLink[];
@@ -35,6 +37,7 @@ import { expansionSectionsB } from "./blog-expansion-b";
 import { expansionSectionsC } from "./blog-expansion-c";
 import { expansionSectionsD } from "./blog-expansion-d";
 import { superAppGuides } from "./blog-superapp-guides";
+import { missionArticleMedia, missionArticleSections, missionArticleSources } from "./blog-mission-revisions";
 
 export const blogContentUpdatedAtIso = "2026-09-07";
 
@@ -697,7 +700,7 @@ const expansionSections: Record<string, EditorialSection[]> = { ...expansionSect
 const expansionFaqs: Record<string, { question: string; answer: string }[]> = { ...expansionFaqsA };
 const baseSupplementalSections = Object.fromEntries(Object.entries(originalSupplementalSections).filter(([slug]) => !blogUpdates[slug]));
 export const supplementalArticleSections: Record<string, EditorialSection[]> = Object.fromEntries(
-  [...new Set([...Object.keys(baseSupplementalSections), ...Object.keys(expansionSections)])].map((slug): [string, EditorialSection[]] => [slug, [...(baseSupplementalSections[slug] ?? []), ...(expansionSections[slug] ?? [])]]),
+  [...new Set([...Object.keys(baseSupplementalSections), ...Object.keys(expansionSections), ...Object.keys(missionArticleSections)])].map((slug): [string, EditorialSection[]] => [slug, [...(baseSupplementalSections[slug] ?? []), ...(expansionSections[slug] ?? []), ...(missionArticleSections[slug] ?? [])]]),
 );
 
 // Keep the home magazine's existing order and artwork; append new guides to the collection.
@@ -722,9 +725,12 @@ export const blogPosts: BlogPost[] = [
   const extraFaqs = expansionFaqs[post.slug] ?? [];
   return {
     ...post,
+    ...(missionArticleMedia[post.slug] ? { ...missionArticleMedia[post.slug] } : {}),
+    ...(missionArticleSources[post.slug] ? { sources: missionArticleSources[post.slug] } : {}),
     readTime: `${minutes.toLocaleString("fa-IR")} دقیقه`,
     ...(extraFaqs.length ? { faqs: [...(post.faqs ?? []), ...extraFaqs] } : {}),
     ...(expansionSections[post.slug] && (!post.updatedAtIso || post.updatedAtIso < expansionUpdatedAtIso) ? { updatedAtIso: expansionUpdatedAtIso } : {}),
+    ...(missionArticleSections[post.slug] ? { updatedAtIso: "2026-12-20" } : {}),
   };
 });
 

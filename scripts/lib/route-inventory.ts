@@ -11,6 +11,7 @@ import { neighborhoods } from "../../src/content/neighborhoods";
 import { roadProfiles } from "../../src/content/roads";
 import { blogPosts } from "../../src/content/blog";
 import { services } from "../../src/content/services";
+import { partsStoreCategories } from "../../src/content/parts-store";
 import { persianServiceRoutes } from "../../src/seo/internal-links";
 import { seoRegions } from "../../src/seo/locations";
 export const indexablePaths = [
@@ -31,9 +32,11 @@ export const indexablePaths = [
   ...brandProfiles.map((brand) => `/brands/${brand.slug}`),
   ...roadProfiles.map((road) => `/roads/${road.slug}`),
   ...services.map((service) => `/services/${service.slug}`),
+  ...partsStoreCategories.map((category) => `/store/${category.slug}`),
   ...blogPosts.map((post) => `/blog/${post.slug}`),
 ].sort();
-export const nonindexablePaths: string[] = [];
+// The cart is useful to customers but should not appear as a search result.
+export const nonindexablePaths: string[] = ["/store/cart"];
 export const invalidPaths = [
   "/blog/page/0", "/blog/page/99999", "/blog/page/02", "/blog/page/not-a-page",
   "/tools/not-a-tool",

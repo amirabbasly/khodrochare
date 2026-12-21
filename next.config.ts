@@ -27,6 +27,13 @@ const nextConfig: NextConfig = {
     // api.khodrochare.ir; the fixed upstream means this cannot become an open proxy.
     return [{ source: "/api/customer/api/v1/:path*", destination: `${customerApiUpstream.origin}/api/v1/:path*` }];
   },
+  async redirects() {
+    // Legacy website portal URLs now continue in the separately deployed customer app.
+    return [
+      { source: "/panel", destination: "https://app.khodrochare.ir/home", permanent: true },
+      { source: "/panel/:path*", destination: "https://app.khodrochare.ir/:path*", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

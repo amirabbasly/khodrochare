@@ -1,11 +1,14 @@
 "use client";
 import Image from 'next/image';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { latinDigits } from '@/customer-app/lib/api';
 import './iran-plate.css';
 export function IranPlate({ value, onChange }: { value: string; onChange: (value: string) => void }) {
   const match = latinDigits(value).match(/^(\d{2})\s*([آ-ی])\s*(\d{3})\s*-?\s*(\d{2})$/);
   const [parts, setParts] = useState({ two: match?.[1] || '', letter: match?.[2] || 'ب', three: match?.[3] || '', code: match?.[4] || '' });
+  useEffect(() => {
+    if (match) setParts({ two: match[1], letter: match[2], three: match[3], code: match[4] });
+  }, [value]);
   function change(key: keyof typeof parts, raw: string) {
     const next = { ...parts, [key]: key === 'letter' ? raw : latinDigits(raw).replace(/\D/g, '').slice(0, key === 'three' ? 3 : 2) };
     setParts(next);

@@ -89,7 +89,12 @@ test("sitemap dates change only for substantively updated pages and each new URL
   for (const tool of tools) assert.ok(byUrl.has(absoluteUrl(`/tools/${tool.slug}`)));
   assert.equal(new Date(byUrl.get(absoluteUrl("/pricing"))!.lastModified!).toISOString().slice(0, 10), "2026-11-01");
   assert.equal(new Date(byUrl.get(absoluteUrl("/تهران/دیاگ-سیار"))!.lastModified!).toISOString().slice(0, 10), "2026-12-07");
-  assert.equal(new Date(byUrl.get(absoluteUrl("/رشت/یدک-کش"))!.lastModified!).toISOString().slice(0, 10), "2026-09-23");
+  const rAshtTow = byUrl.get(absoluteUrl("/رشت/یدک-کش"));
+  assert.ok(rAshtTow, "Rasht towing page remains in the sitemap");
+  assert.equal(rAshtTow.lastModified, undefined, "unchanged regional templates must not be stamped as revised");
+  for (const slug of ["north-car-carrier-handover", "mahmudabad-sand-tire-recovery", "karaj-mountain-trip-overheat", "tehran-basement-recovery", "north-villa-no-start-decision", "north-hybrid-warning-transport", "vehicle-inquiry-fines-tolls-license-points-app", "khodrochare-sensors-gps-diagnostics-remap"]) {
+    assert.equal(new Date(byUrl.get(absoluteUrl(`/blog/${slug}`))!.lastModified!).toISOString().slice(0, 10), "2026-12-20", slug);
+  }
 });
 test("article references in structured data describe the same visible sources", () => {
   const post = newBlogGuides[0];

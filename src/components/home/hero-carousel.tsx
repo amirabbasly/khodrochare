@@ -15,7 +15,7 @@ const slides = [
     title: "هزار مشکل، یک چاره؛ خودرو چاره",
     desc: "از واردات تا تعمیر و فروش خودرو؛ خدمات خودرویی را در یک مسیر هماهنگ دنبال کنید.",
     cta: "ثبت درخواست خدمت",
-    href: "/panel",
+    href: "/services/roadside-assistance",
     icon: "truck",
     objectPosition: "48% center",
   },
