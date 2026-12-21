@@ -1,0 +1,559 @@
+{
+  "checkedOn": "2026-10-17",
+  "repository": "amirabbasly/khodrochare-app",
+  "referenceBranch": "arena/c03e9ff9-khodrochare-app",
+  "referenceCommit": "eb9963aa336cf36632ed753fb6837a347058b5d4",
+  "scope": "All 45 website service catalog destinations; not a pixel-perfect audit of every public SEO or app account route",
+  "allPagesIdentical": false,
+  "sourceHashes": {
+    "Dashboard.tsx": "a5dc3d2b6f7d1c210171ec512d41a8c66654397fba346f1da414f71b7548ccca",
+    "DiagnosticOffer.tsx": "7f8aa5572c8e7af84278cd4742d54887002db32bff230b4499e1243a721ade23",
+    "DrivingScoreInquiry.tsx": "639a2c77da9a6a3ca8c54d8f9c9c250075a7cb53c84f90e578f744ea54f0e0fa",
+    "ImportRequestForm.tsx": "c8a8c5e2fc1986673d2dc5d2861cbb97338e590ad7a7297d6d4fd31d738f5338",
+    "ImportServices.tsx": "ba880561570d8b4be381fb1aa7d51099e3ed4247ed55042b57913dbfc8f19770",
+    "InspectionChoice.tsx": "de7c5ab862a0eadaa89a47a1a49dda19687b22f20030228040a50d4cb17974d7",
+    "IranPlate.tsx": "b06bc7df8209409e4ab75f8d8be285d85e9dff699d04270ba2ac8882d26f2900",
+    "MapAddressPicker.tsx": "08d7dfa0982673854036eb668097d786b25a8947a8de35d4c88b6237657bd442",
+    "Maps.tsx": "3eb6f43ffb0be5f1364c5f105401b64979436740897da5e56551247343872ebb",
+    "MarketStore.tsx": "a8cfae7542f8c2a94e2d03d0c1739860e2a262474a5ebe038c4e231d7dc099b8",
+    "OnsiteOptions.tsx": "aaac336a27e6b7c5e9f6b441fab2af0343bf137827aac9d6c1837dcfffad5579",
+    "PendingFeature.tsx": "113cd313a3fc3a720bcb062e9051baac95491425e1825c3ff95e486bc28bf0e5",
+    "SearchFields.tsx": "6deccb8c62a1bf3b7eb234faab2c5ef775a4855013667e708b176e69cd46f7e3",
+    "ServiceReminders.tsx": "f05ea11634f47fbcbca7f68717545ca0a6a7637ea5fc5da03881d9c73cabf257",
+    "StoreShop.tsx": "1b69e5fc8622682dba156dbb492e36692b63ca4da656a81f89d4aee9eb5be48d",
+    "VehicleViolationPurchase.tsx": "42de5eb8faca9c8ec9a343e987aa8436da63ce35f806c467cadc1ac95d7fa54a",
+    "VehicleViolationResults.tsx": "b22761abc0b7af9a16aab00eeae44e91d181cbe02d6481435b7b3010a3a67e3a",
+    "WalletDashboard.tsx": "e1a740916262ec6a1324f03bb8c0750b09e32330d9cce85887adec3971e83ba3",
+    "WalletPanel.tsx": "ae060cf4d724b8010636f06f2bbb0e917c891911c211fcc8e76557d7f0daedb0",
+    "WalletReceipts.tsx": "cdd8885367563694988adaff1e5d1492f5d0b67391357605c2226fc4adc8c590",
+    "hall/CarHall.tsx": "22e7f7cb58cc0d4c838f827409e01eb1ce8a9d4d2f99ca3fb2c9736de28b8b69",
+    "hall/HallCaptcha.tsx": "874e7c37bdb7021a0df9cf013e42ddba7e291286fd852869b6a6ccb80ebc7908",
+    "hall/HallWizard.tsx": "5d084108ef2335f7c2fbe9372b35a6f22614ec4597ef19b60c9d6c4118fc4a5c",
+    "showrooms/PublicListing.tsx": "f5a070a06556fb609516f2501871baf845d7cb21e7055ef4de2fdcd6a67d3c26",
+    "showrooms/ShowroomPublic.tsx": "302835c77d7a37eb739bd04edf3ffa7e99a01f90a16c7a87e711c89fe8979707"
+  },
+  "pages": [
+    {
+      "slug": "traffic-fines",
+      "title": "خلافی خودرو",
+      "path": "/online/traffic-fines",
+      "status": "partially-aligned",
+      "appSources": [
+        "VehicleViolationPurchase.tsx",
+        "VehicleViolationResults.tsx"
+      ],
+      "findings": "پلاک و اطلاعات صاحب خودرو/دو نوع استعلام موجود؛ وب مسیر مهمان و تأیید پرداخت مستقل دارد. کیف پول/نتایج کامل و ظاهر عین اپ نیست."
+    },
+    {
+      "slug": "payment-platform",
+      "title": "سکوی پرداخت",
+      "path": "/online/payment-platform",
+      "status": "partial-module",
+      "appSources": [
+        "WalletDashboard.tsx",
+        "WalletReceipts.tsx",
+        "WalletPanel.tsx"
+      ],
+      "findings": "کیف پول وب وجود دارد؛ تفکیک موجودی، رسیدها و تمام حالت‌های داشبورد اپ همسان نیست."
+    },
+    {
+      "slug": "traffic-plan",
+      "title": "طرح ترافیک",
+      "path": "/online/traffic-plan",
+      "status": "pending-equivalent",
+      "appSources": [
+        "PendingFeature.tsx",
+        "Dashboard.tsx"
+      ],
+      "findings": "در وب حالت در حال تکمیل است؛ فرم پشتیبانی جایگزین سفارش حذف شد. نگاشت یک‌به‌یک این عنوان در اپ لزوماً وجود ندارد."
+    },
+    {
+      "slug": "freeway-tolls",
+      "title": "عوارض آزادراهی",
+      "path": "/online/freeway-tolls",
+      "status": "pending-equivalent",
+      "appSources": [
+        "PendingFeature.tsx",
+        "Dashboard.tsx"
+      ],
+      "findings": "در وب حالت در حال تکمیل است؛ فرم پشتیبانی جایگزین سفارش حذف شد. نگاشت یک‌به‌یک این عنوان در اپ لزوماً وجود ندارد."
+    },
+    {
+      "slug": "municipal-tolls",
+      "title": "عوارض شهرداری خودرو",
+      "path": "/online/municipal-tolls",
+      "status": "pending-equivalent",
+      "appSources": [
+        "PendingFeature.tsx",
+        "Dashboard.tsx"
+      ],
+      "findings": "در وب حالت در حال تکمیل است؛ فرم پشتیبانی جایگزین سفارش حذف شد. نگاشت یک‌به‌یک این عنوان در اپ لزوماً وجود ندارد."
+    },
+    {
+      "slug": "transfer-tax",
+      "title": "پرداخت مالیات نقل و انتقال خودرو",
+      "path": "/online/transfer-tax",
+      "status": "pending-equivalent",
+      "appSources": [
+        "PendingFeature.tsx",
+        "Dashboard.tsx"
+      ],
+      "findings": "در وب حالت در حال تکمیل است؛ فرم پشتیبانی جایگزین سفارش حذف شد. نگاشت یک‌به‌یک این عنوان در اپ لزوماً وجود ندارد."
+    },
+    {
+      "slug": "notification-subscription",
+      "title": "اشتراک اطلاع‌رسانی خودرو چاره",
+      "path": "/online/notification-subscription",
+      "status": "pending-equivalent",
+      "appSources": [
+        "PendingFeature.tsx",
+        "Dashboard.tsx"
+      ],
+      "findings": "در وب حالت در حال تکمیل است؛ فرم پشتیبانی جایگزین سفارش حذف شد. نگاشت یک‌به‌یک این عنوان در اپ لزوماً وجود ندارد."
+    },
+    {
+      "slug": "license-points",
+      "title": "نمره منفی گواهینامه",
+      "path": "/online/license-points",
+      "status": "partially-aligned",
+      "appSources": [
+        "DrivingScoreInquiry.tsx"
+      ],
+      "findings": "سه فیلد و شرط تأیید پرداخت بررسی شد؛ متن اطلاعات دارنده اضافه شد. پرداخت کیف پول و همه جزئیات نتیجه/ظاهر اپ همسان نیست."
+    },
+    {
+      "slug": "third-party-insurance",
+      "title": "بیمه شخص ثالث خودرو",
+      "path": "/online/third-party-insurance",
+      "status": "pending-equivalent",
+      "appSources": [
+        "PendingFeature.tsx",
+        "Dashboard.tsx"
+      ],
+      "findings": "در وب حالت در حال تکمیل است؛ فرم پشتیبانی جایگزین سفارش حذف شد. نگاشت یک‌به‌یک این عنوان در اپ لزوماً وجود ندارد."
+    },
+    {
+      "slug": "body-insurance",
+      "title": "بیمه بدنه خودرو",
+      "path": "/online/body-insurance",
+      "status": "pending-equivalent",
+      "appSources": [
+        "PendingFeature.tsx",
+        "Dashboard.tsx"
+      ],
+      "findings": "در وب حالت در حال تکمیل است؛ فرم پشتیبانی جایگزین سفارش حذف شد. نگاشت یک‌به‌یک این عنوان در اپ لزوماً وجود ندارد."
+    },
+    {
+      "slug": "roadside-insurance",
+      "title": "بیمه امدادی خودرو",
+      "path": "/online/roadside-insurance",
+      "status": "pending-equivalent",
+      "appSources": [
+        "PendingFeature.tsx",
+        "Dashboard.tsx"
+      ],
+      "findings": "در وب حالت در حال تکمیل است؛ فرم پشتیبانی جایگزین سفارش حذف شد. نگاشت یک‌به‌یک این عنوان در اپ لزوماً وجود ندارد."
+    },
+    {
+      "slug": "vehicle-card",
+      "title": "کارت خودرو",
+      "path": "/online/vehicle-card",
+      "status": "pending-equivalent",
+      "appSources": [
+        "PendingFeature.tsx",
+        "Dashboard.tsx"
+      ],
+      "findings": "در وب حالت در حال تکمیل است؛ فرم پشتیبانی جایگزین سفارش حذف شد. نگاشت یک‌به‌یک این عنوان در اپ لزوماً وجود ندارد."
+    },
+    {
+      "slug": "fuel-card",
+      "title": "کارت سوخت",
+      "path": "/online/fuel-card",
+      "status": "pending-equivalent",
+      "appSources": [
+        "PendingFeature.tsx",
+        "Dashboard.tsx"
+      ],
+      "findings": "در وب حالت در حال تکمیل است؛ فرم پشتیبانی جایگزین سفارش حذف شد. نگاشت یک‌به‌یک این عنوان در اپ لزوماً وجود ندارد."
+    },
+    {
+      "slug": "driving-license",
+      "title": "گواهینامه رانندگی",
+      "path": "/online/driving-license",
+      "status": "pending-equivalent",
+      "appSources": [
+        "PendingFeature.tsx",
+        "Dashboard.tsx"
+      ],
+      "findings": "در وب حالت در حال تکمیل است؛ فرم پشتیبانی جایگزین سفارش حذف شد. نگاشت یک‌به‌یک این عنوان در اپ لزوماً وجود ندارد."
+    },
+    {
+      "slug": "vehicle-plate",
+      "title": "پلاک و تعویض پلاک",
+      "path": "/online/vehicle-plate",
+      "status": "pending-equivalent",
+      "appSources": [
+        "PendingFeature.tsx",
+        "Dashboard.tsx"
+      ],
+      "findings": "در وب حالت در حال تکمیل است؛ فرم پشتیبانی جایگزین سفارش حذف شد. نگاشت یک‌به‌یک این عنوان در اپ لزوماً وجود ندارد."
+    },
+    {
+      "slug": "technical-inspection",
+      "title": "معاینه فنی خودرو",
+      "path": "/online/technical-inspection",
+      "status": "pending-equivalent",
+      "appSources": [
+        "PendingFeature.tsx",
+        "Dashboard.tsx"
+      ],
+      "findings": "در وب حالت در حال تکمیل است؛ فرم پشتیبانی جایگزین سفارش حذف شد. نگاشت یک‌به‌یک این عنوان در اپ لزوماً وجود ندارد."
+    },
+    {
+      "slug": "roadside-assistance",
+      "title": "امداد خودرو",
+      "path": "/online/roadside-assistance",
+      "status": "partially-aligned",
+      "appSources": [
+        "Dashboard.tsx",
+        "IranPlate.tsx",
+        "Maps.tsx"
+      ],
+      "findings": "نقشه/خودرو/پلاک/هشدار امنیت همسان‌سازی شده؛ جستجو و مختصات دستی وب، رفتار برآورد و قالب صفحه هنوز عین اپ نیست."
+    },
+    {
+      "slug": "vehicle-transport",
+      "title": "حمل خودرو",
+      "path": "/online/vehicle-transport",
+      "status": "partially-aligned",
+      "appSources": [
+        "Dashboard.tsx",
+        "IranPlate.tsx",
+        "Maps.tsx",
+        "SearchFields.tsx",
+        "MapAddressPicker.tsx"
+      ],
+      "findings": "نقشه/خودرو/پلاک/هشدار امنیت همسان‌سازی شده؛ جستجو و مختصات دستی وب، رفتار برآورد و قالب صفحه هنوز عین اپ نیست. انتخاب مدل اضافه شد؛ نشانی معکوس و placeId، برآورد خودکار و توضیحات حمل هنوز تفاوت دارند."
+    },
+    {
+      "slug": "mobile-mechanic",
+      "title": "مکانیک سیار",
+      "path": "/online/mobile-mechanic",
+      "status": "partially-aligned",
+      "appSources": [
+        "Dashboard.tsx",
+        "IranPlate.tsx",
+        "Maps.tsx"
+      ],
+      "findings": "نقشه/خودرو/پلاک/هشدار امنیت همسان‌سازی شده؛ جستجو و مختصات دستی وب، رفتار برآورد و قالب صفحه هنوز عین اپ نیست."
+    },
+    {
+      "slug": "mobile-carwash",
+      "title": "کارواش سیار",
+      "path": "/online/mobile-carwash",
+      "status": "partially-aligned",
+      "appSources": [
+        "Dashboard.tsx",
+        "IranPlate.tsx",
+        "Maps.tsx",
+        "OnsiteOptions.tsx",
+        "InspectionChoice.tsx"
+      ],
+      "findings": "نقشه/خودرو/پلاک/هشدار امنیت همسان‌سازی شده؛ جستجو و مختصات دستی وب، رفتار برآورد و قالب صفحه هنوز عین اپ نیست. انتخاب بسته/اندازه/دیالوگ اصلاح شد؛ برآورد وب دستی است و همه جزئیات تخفیف نمایش داده نمی‌شود."
+    },
+    {
+      "slug": "periodic-service",
+      "title": "سرویس دوره‌ای خودرو در محل",
+      "path": "/online/periodic-service",
+      "status": "partially-aligned",
+      "appSources": [
+        "Dashboard.tsx",
+        "IranPlate.tsx",
+        "Maps.tsx",
+        "OnsiteOptions.tsx",
+        "InspectionChoice.tsx"
+      ],
+      "findings": "نقشه/خودرو/پلاک/هشدار امنیت همسان‌سازی شده؛ جستجو و مختصات دستی وب، رفتار برآورد و قالب صفحه هنوز عین اپ نیست. انتخاب بسته/اندازه/دیالوگ اصلاح شد؛ برآورد وب دستی است و همه جزئیات تخفیف نمایش داده نمی‌شود."
+    },
+    {
+      "slug": "battery",
+      "title": "باتری و برق خودرو",
+      "path": "/online/battery",
+      "status": "pending-equivalent",
+      "appSources": [
+        "PendingFeature.tsx",
+        "Dashboard.tsx"
+      ],
+      "findings": "در وب حالت در حال تکمیل است؛ فرم پشتیبانی جایگزین سفارش حذف شد. نگاشت یک‌به‌یک این عنوان در اپ لزوماً وجود ندارد."
+    },
+    {
+      "slug": "service-reminders",
+      "title": "یادآور سرویس خودرو",
+      "path": "/online/service-reminders",
+      "status": "missing-web-module",
+      "appSources": [
+        "ServiceReminders.tsx"
+      ],
+      "findings": "اپ ماژول فعال کیلومتر/تاریخ/ثبت سرویس دارد؛ وب هنوز در حال تکمیل است، همسان نیست."
+    },
+    {
+      "slug": "car-market",
+      "title": "خرید و فروش خودرو",
+      "path": "/online/car-market",
+      "status": "partial-module",
+      "appSources": [
+        "hall/CarHall.tsx",
+        "hall/HallWizard.tsx",
+        "hall/HallCaptcha.tsx"
+      ],
+      "findings": "فرم ثبت/تصاویر/پازل وب موجود؛ فیلترها، چت، مدیریت کامل و تمام حالت‌های اپ برابر نیست."
+    },
+    {
+      "slug": "create-listing",
+      "title": "ثبت آگهی خودرو",
+      "path": "/online/create-listing",
+      "status": "partial-module",
+      "appSources": [
+        "hall/CarHall.tsx",
+        "hall/HallWizard.tsx",
+        "hall/HallCaptcha.tsx"
+      ],
+      "findings": "فرم ثبت/تصاویر/پازل وب موجود؛ فیلترها، چت، مدیریت کامل و تمام حالت‌های اپ برابر نیست."
+    },
+    {
+      "slug": "vehicle-inspection",
+      "title": "کارشناسی خودرو",
+      "path": "/online/vehicle-inspection",
+      "status": "partially-aligned",
+      "appSources": [
+        "Dashboard.tsx",
+        "IranPlate.tsx",
+        "Maps.tsx",
+        "OnsiteOptions.tsx",
+        "InspectionChoice.tsx"
+      ],
+      "findings": "نقشه/خودرو/پلاک/هشدار امنیت همسان‌سازی شده؛ جستجو و مختصات دستی وب، رفتار برآورد و قالب صفحه هنوز عین اپ نیست. انتخاب بسته/اندازه/دیالوگ اصلاح شد؛ برآورد وب دستی است و همه جزئیات تخفیف نمایش داده نمی‌شود."
+    },
+    {
+      "slug": "showrooms",
+      "title": "نمایشگاه‌های خودرو",
+      "path": "/online/showrooms",
+      "status": "missing-web-module",
+      "appSources": [
+        "showrooms/PublicListing.tsx",
+        "showrooms/ShowroomPublic.tsx"
+      ],
+      "findings": "اپ صفحات نمایشگاه دارد؛ وب هنوز در حال تکمیل است، همسان نیست."
+    },
+    {
+      "slug": "car-imports",
+      "title": "واردات خودرو",
+      "path": "/online/car-imports",
+      "status": "partially-aligned",
+      "appSources": [
+        "ImportRequestForm.tsx",
+        "ImportServices.tsx"
+      ],
+      "findings": "ترتیب فیلدها و پازل واقعی بررسی شد؛ عنوان/placeholder توضیحات اصلاح شد. اطلاعات تماس، شریک تجاری، قالب صفحه و UI پازل هنوز یکسان نیست."
+    },
+    {
+      "slug": "parts-store",
+      "title": "قطعات و لوازم یدکی",
+      "path": "/online/parts-store",
+      "status": "partial-module",
+      "appSources": [
+        "StoreShop.tsx"
+      ],
+      "findings": "فروشگاه وب مستقل و مسیر پرداخت حفظ شد؛ دسته‌بندی، موجودی و سفارش وابسته سرور است و کل رابط عین اپ نیست."
+    },
+    {
+      "slug": "friday-market",
+      "title": "جمعه بازار لوازم یدکی",
+      "path": "/online/friday-market",
+      "status": "missing-web-module",
+      "appSources": [
+        "MarketStore.tsx"
+      ],
+      "findings": "اپ جستجو/فیلتر/مقایسه فروشنده و هشدار قیمت دارد؛ وب هنوز در حال تکمیل است، همسان نیست."
+    },
+    {
+      "slug": "special-parts",
+      "title": "واردات قطعات خاص",
+      "path": "/online/special-parts",
+      "status": "partially-aligned",
+      "appSources": [
+        "ImportRequestForm.tsx",
+        "ImportServices.tsx"
+      ],
+      "findings": "ترتیب فیلدها و پازل واقعی بررسی شد؛ عنوان/placeholder توضیحات اصلاح شد. اطلاعات تماس، شریک تجاری، قالب صفحه و UI پازل هنوز یکسان نیست."
+    },
+    {
+      "slug": "electronics",
+      "title": "دیاگ، GPS و ریمپ",
+      "path": "/online/electronics",
+      "status": "preview-aligned",
+      "appSources": [
+        "DiagnosticOffer.tsx",
+        "PendingFeature.tsx"
+      ],
+      "findings": "پیش‌نمایش دیاگ، تصویر اصلی و پیام عدم خرید اضافه شد؛ پوسته وب و دکمه بازگشت با اپ فرق دارد. هیچ پرداخت فعال نشده است."
+    },
+    {
+      "slug": "motor-fines",
+      "title": "خلافی موتور سیکلت",
+      "path": "/online/motor-fines",
+      "status": "pending-equivalent",
+      "appSources": [
+        "PendingFeature.tsx",
+        "Dashboard.tsx"
+      ],
+      "findings": "در وب حالت در حال تکمیل است؛ فرم پشتیبانی جایگزین سفارش حذف شد. نگاشت یک‌به‌یک این عنوان در اپ لزوماً وجود ندارد."
+    },
+    {
+      "slug": "motor-insurance",
+      "title": "بیمه موتور سیکلت",
+      "path": "/online/motor-insurance",
+      "status": "pending-equivalent",
+      "appSources": [
+        "PendingFeature.tsx",
+        "Dashboard.tsx"
+      ],
+      "findings": "در وب حالت در حال تکمیل است؛ فرم پشتیبانی جایگزین سفارش حذف شد. نگاشت یک‌به‌یک این عنوان در اپ لزوماً وجود ندارد."
+    },
+    {
+      "slug": "motor-maintenance",
+      "title": "تعمیر و نگهداری موتور",
+      "path": "/online/motor-maintenance",
+      "status": "pending-equivalent",
+      "appSources": [
+        "PendingFeature.tsx",
+        "Dashboard.tsx"
+      ],
+      "findings": "در وب حالت در حال تکمیل است؛ فرم پشتیبانی جایگزین سفارش حذف شد. نگاشت یک‌به‌یک این عنوان در اپ لزوماً وجود ندارد."
+    },
+    {
+      "slug": "flatbed-carrier",
+      "title": "کفی و خودروبر",
+      "path": "/online/flatbed-carrier",
+      "status": "partially-aligned",
+      "appSources": [
+        "Dashboard.tsx",
+        "IranPlate.tsx",
+        "Maps.tsx",
+        "SearchFields.tsx",
+        "MapAddressPicker.tsx"
+      ],
+      "findings": "نقشه/خودرو/پلاک/هشدار امنیت همسان‌سازی شده؛ جستجو و مختصات دستی وب، رفتار برآورد و قالب صفحه هنوز عین اپ نیست. انتخاب مدل اضافه شد؛ نشانی معکوس و placeId، برآورد خودکار و توضیحات حمل هنوز تفاوت دارند."
+    },
+    {
+      "slug": "tow-truck",
+      "title": "یدک‌کش",
+      "path": "/online/tow-truck",
+      "status": "partially-aligned",
+      "appSources": [
+        "Dashboard.tsx",
+        "IranPlate.tsx",
+        "Maps.tsx",
+        "SearchFields.tsx",
+        "MapAddressPicker.tsx"
+      ],
+      "findings": "نقشه/خودرو/پلاک/هشدار امنیت همسان‌سازی شده؛ جستجو و مختصات دستی وب، رفتار برآورد و قالب صفحه هنوز عین اپ نیست. انتخاب مدل اضافه شد؛ نشانی معکوس و placeId، برآورد خودکار و توضیحات حمل هنوز تفاوت دارند."
+    },
+    {
+      "slug": "jump-start",
+      "title": "باتری به باتری",
+      "path": "/online/jump-start",
+      "status": "partially-aligned",
+      "appSources": [
+        "Dashboard.tsx",
+        "IranPlate.tsx",
+        "Maps.tsx"
+      ],
+      "findings": "نقشه/خودرو/پلاک/هشدار امنیت همسان‌سازی شده؛ جستجو و مختصات دستی وب، رفتار برآورد و قالب صفحه هنوز عین اپ نیست."
+    },
+    {
+      "slug": "battery-replacement",
+      "title": "خدمات باتری",
+      "path": "/online/battery-replacement",
+      "status": "partially-aligned",
+      "appSources": [
+        "Dashboard.tsx",
+        "IranPlate.tsx",
+        "Maps.tsx"
+      ],
+      "findings": "نقشه/خودرو/پلاک/هشدار امنیت همسان‌سازی شده؛ جستجو و مختصات دستی وب، رفتار برآورد و قالب صفحه هنوز عین اپ نیست."
+    },
+    {
+      "slug": "flat-tire",
+      "title": "پنچری سیار",
+      "path": "/online/flat-tire",
+      "status": "partially-aligned",
+      "appSources": [
+        "Dashboard.tsx",
+        "IranPlate.tsx",
+        "Maps.tsx"
+      ],
+      "findings": "نقشه/خودرو/پلاک/هشدار امنیت همسان‌سازی شده؛ جستجو و مختصات دستی وب، رفتار برآورد و قالب صفحه هنوز عین اپ نیست."
+    },
+    {
+      "slug": "fuel-delivery",
+      "title": "سوخت‌رسانی اضطراری",
+      "path": "/online/fuel-delivery",
+      "status": "partially-aligned",
+      "appSources": [
+        "Dashboard.tsx",
+        "IranPlate.tsx",
+        "Maps.tsx"
+      ],
+      "findings": "نقشه/خودرو/پلاک/هشدار امنیت همسان‌سازی شده؛ جستجو و مختصات دستی وب، رفتار برآورد و قالب صفحه هنوز عین اپ نیست."
+    },
+    {
+      "slug": "vehicle-access",
+      "title": "دسترسی خودرو",
+      "path": "/online/vehicle-access",
+      "status": "partially-aligned",
+      "appSources": [
+        "Dashboard.tsx",
+        "IranPlate.tsx",
+        "Maps.tsx"
+      ],
+      "findings": "نقشه/خودرو/پلاک/هشدار امنیت همسان‌سازی شده؛ جستجو و مختصات دستی وب، رفتار برآورد و قالب صفحه هنوز عین اپ نیست."
+    },
+    {
+      "slug": "mobile-diagnostics",
+      "title": "دیاگ سیار",
+      "path": "/online/mobile-diagnostics",
+      "status": "partially-aligned",
+      "appSources": [
+        "Dashboard.tsx",
+        "IranPlate.tsx",
+        "Maps.tsx"
+      ],
+      "findings": "نقشه/خودرو/پلاک/هشدار امنیت همسان‌سازی شده؛ جستجو و مختصات دستی وب، رفتار برآورد و قالب صفحه هنوز عین اپ نیست. دیاگ در اپ DiagnosticOffer است؛ این مسیر SEO وب هنوز درخواست REPAIR است و همسان نیست."
+    },
+    {
+      "slug": "pre-trip-check",
+      "title": "بازدید پیش از سفر",
+      "path": "/online/pre-trip-check",
+      "status": "partially-aligned",
+      "appSources": [
+        "Dashboard.tsx",
+        "IranPlate.tsx",
+        "Maps.tsx",
+        "OnsiteOptions.tsx",
+        "InspectionChoice.tsx"
+      ],
+      "findings": "نقشه/خودرو/پلاک/هشدار امنیت همسان‌سازی شده؛ جستجو و مختصات دستی وب، رفتار برآورد و قالب صفحه هنوز عین اپ نیست. انتخاب بسته/اندازه/دیالوگ اصلاح شد؛ برآورد وب دستی است و همه جزئیات تخفیف نمایش داده نمی‌شود. در Dashboard اپ، tripcheck در serviceAvailable فعال نیست؛ وب از INSPECTION استفاده می‌کند، بنابراین همسان نیست."
+    },
+    {
+      "slug": "price-search",
+      "title": "جستجوی قیمت قطعات",
+      "path": "/online/price-search",
+      "status": "missing-web-module",
+      "appSources": [
+        "MarketStore.tsx"
+      ],
+      "findings": "اپ جستجو/فیلتر/مقایسه فروشنده و هشدار قیمت دارد؛ وب هنوز در حال تکمیل است، همسان نیست."
+    }
+  ]
+}

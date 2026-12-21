@@ -128,3 +128,16 @@ html[data-theme] .website-services .website-map-pin b,html .website-services .we
 .web-service-workflow .web-request-location{order:0}
 .web-service-workflow .web-request-fields{order:1}
 .web-service-workflow .web-request-review{order:2}
+.web-service-notice{color-scheme:light;color:#193342;background:#fff;border:1px solid #dce5eb;border-radius:22px;padding:26px;max-width:440px;width:calc(100% - 32px);max-height:85dvh;overflow:auto;box-shadow:0 20px 80px #0004}
+.web-service-notice::backdrop{background:#0008}
+.web-service-notice h2{font-size:20px;margin:14px 0;color:#193342}
+.web-service-notice p{color:#465f70;line-height:2;font-size:13px}
+.web-service-notice button{width:100%;gap:8px}
+.web-vehicle-results{padding:0;list-style:none;margin:0}
+.web-vehicle-results button{width:100%;text-align:right;margin-block:3px}
+.website-services.web-pending-service{grid-template-columns:minmax(0,1fr);max-width:680px}
+.web-pending-message{text-align:center;padding:24px 12px}
+.web-diagnostic-offer>.web-form-page-heading{grid-column:1/-1}
+.web-diagnostic-art{display:flex;flex-direction:column;gap:12px;justify-content:center}
+.web-diagnostic-art img{width:100%;height:auto}
+.web-diagnostic-offer ul{padding-inline-start:20px;font-size:13px;line-height:2.2}

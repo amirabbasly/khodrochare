@@ -1,7 +1,7 @@
 import {test,expect,type Page} from '@playwright/test';
 const tile='<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#e8efe6"/><path d="M0 70H256M70 0V256" stroke="#fff" stroke-width="12"/><text x="15" y="35" fill="#234">TEST TILE</text></svg>';
 async function tiles(page:Page,fail=false){for(const pattern of ['https://tile.openstreetmap.org/**','https://tile.openstreetmap.de/**','https://tile.openstreetmap.fr/**'])await page.route(pattern,r=>fail?r.abort():r.fulfill({contentType:'image/svg+xml',body:tile}));}
-test.beforeEach(async({page})=>{await page.route('**/api/website/me',r=>r.fulfill({status:401,json:{error:'ورود لازم است'}}));});
+test.beforeEach(async({page})=>{await page.addLocatorHandler(page.locator('.web-service-notice[open]'),async()=>{const d=page.locator('.web-service-notice');const choice=d.getByRole('button',{name:'کارشناسی خودرو با گارانتی خودرو چاره',exact:true});if(await choice.count())await choice.click();else await d.getByRole('button',{name:'فهمیدم',exact:true}).click();});await page.route('**/api/website/me',r=>r.fulfill({status:401,json:{error:'ورود لازم است'}}));});
 
 test('roadside opens a real Leaflet map and click synchronizes selected coordinates',async({page})=>{
  await tiles(page);await page.goto('/online/roadside-assistance');

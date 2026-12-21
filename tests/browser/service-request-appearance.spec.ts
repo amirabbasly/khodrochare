@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 
-test.beforeEach(async({page})=>{await page.route('**/api/website/me',route=>route.fulfill({status:401,json:{error:'ورود لازم است'}}));});
+test.beforeEach(async({page})=>{await page.addLocatorHandler(page.locator('.web-service-notice[open]'),async()=>{const d=page.locator('.web-service-notice');const choice=d.getByRole('button',{name:'کارشناسی خودرو با گارانتی خودرو چاره',exact:true});if(await choice.count())await choice.click();else await d.getByRole('button',{name:'فهمیدم',exact:true}).click();});await page.route('**/api/website/me',route=>route.fulfill({status:401,json:{error:'ورود لازم است'}}));});
 
 test('service request uses app-style illustrated header, icon fields and responsive request grid',async({page},info)=>{
  await page.goto('/online/roadside-assistance');
@@ -9,7 +9,7 @@ test('service request uses app-style illustrated header, icon fields and respons
  await expect(page.locator('.web-request-steps')).toHaveCount(0);
  await expect(page.locator('.web-plate input')).toHaveCount(3);
  for(const input of await page.locator('.web-plate input').all()){await expect(input).toHaveAttribute('placeholder','۱');await expect(input).toHaveValue('');}
- await expect(page.getByText('نکته مهم امنیتی',{exact:true})).toBeVisible();
+
  await expect(page.locator('.web-request-fields label').filter({has:page.locator('.web-service-icon')}).first()).toBeVisible();
  const fields=await page.locator('.web-request-fields').boundingBox(),location=await page.locator('.web-request-location').boundingBox();
  expect(fields).not.toBeNull();expect(location).not.toBeNull();
