@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import type { FormEvent } from "react";
 import { getSession } from "@/customer-app/lib/api";
+import { IranPlate } from "@/customer-app/components/IranPlate";
 
 type FormState = { mobile: string; nationalCode: string; plateNumber: string; variant: "SUMMARY" | "DETAIL" };
 type InquiryResult = { id: string; amountToman: number; paymentStatus: string; queryStatus: string; result: { success?: boolean; amountUnit?: string; data?: Record<string, unknown> } | null };
@@ -16,6 +17,14 @@ function digits(value: string) { return value.replace(/[۰-۹٠-٩]/g, (digit) =
 function randomAccessToken() {
   const bytes = crypto.getRandomValues(new Uint8Array(32));
   return btoa(String.fromCharCode(...bytes)).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
+}
+function toPlateWidget(value: string) {
+  const match = value.match(/^ایران\s*(\d{2})\s*[–-]\s*(\d{3,4})\s*(\S+)\s*(\d{2})$/);
+  return match ? `${match[4]} ${match[3]} ${match[2]} - ${match[1]}` : "";
+}
+function fromPlateWidget(value: string) {
+  const match = value.match(/^(\d{2})\s+([آ-ی])\s+(\d{3})\s+-\s+(\d{2})$/);
+  return match ? `ایران ${match[4]} – ${match[3]} ${match[2]} ${match[1]}` : "";
 }
 
 export function TrafficFinesCheckout() {
@@ -78,13 +87,13 @@ export function TrafficFinesCheckout() {
     } catch (error) { setMessage(error instanceof Error ? error.message : "درخواست پرداخت انجام نشد."); setBusy(false); }
   }
 
-  return <section className="mx-auto my-8 grid max-w-6xl gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(300px,.95fr)]" dir="rtl" aria-labelledby="traffic-fines-form-title">
+  return <section className="customer-portal site-traffic-inquiry mx-auto my-5 grid max-w-6xl gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(300px,.95fr)]" dir="rtl" aria-labelledby="traffic-fines-form-title">
     <div className="rounded-[28px] border border-slate-200 bg-white p-5 shadow-[8px_8px_24px_#dce2e8,-8px_-8px_24px_#fff] sm:p-8">
-      <p className="text-sm font-bold text-blue-700">استعلام با پرداخت امن</p><h2 id="traffic-fines-form-title" className="mt-2 text-2xl font-black text-slate-900">اطلاعات خودرو را وارد کنید</h2>
+      <p className="text-sm font-bold text-blue-700">استعلام با پرداخت امن</p><h1 id="traffic-fines-form-title" className="mt-2 text-2xl font-black text-slate-900">اطلاعات خودرو را وارد کنید</h1>
       <form className="mt-6 grid gap-4" onSubmit={openAuthOffer}>
         <label className="grid gap-2 text-sm font-bold">شماره همراه مالک<input className="min-h-12 rounded-xl border border-slate-300 bg-slate-50 px-4" inputMode="tel" autoComplete="tel" dir="ltr" required pattern="09[0-9۰-۹]{9}" maxLength={11} value={form.mobile} onChange={e => setForm({ ...form, mobile: e.target.value })} /></label>
         <label className="grid gap-2 text-sm font-bold">کد ملی مالک<input className="min-h-12 rounded-xl border border-slate-300 bg-slate-50 px-4" inputMode="numeric" autoComplete="off" dir="ltr" required pattern="[0-9۰-۹]{10}" maxLength={10} value={form.nationalCode} onChange={e => setForm({ ...form, nationalCode: e.target.value })} /></label>
-        <label className="grid gap-2 text-sm font-bold">پلاک خودرو<input className="min-h-12 rounded-xl border border-slate-300 bg-slate-50 px-4" dir="rtl" required maxLength={60} placeholder="ایران ۱۲ – ۳۴۵ ب ۶۷" value={form.plateNumber} onChange={e => setForm({ ...form, plateNumber: e.target.value })} /></label>
+        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4"><IranPlate value={toPlateWidget(form.plateNumber)} onChange={value => setForm(current => ({ ...current, plateNumber: fromPlateWidget(value) }))} /></div>
         <fieldset className="grid gap-2"><legend className="mb-2 text-sm font-bold">نوع استعلام</legend>{(["SUMMARY", "DETAIL"] as const).map(variant => <label key={variant} className={`flex min-h-12 cursor-pointer items-center justify-between rounded-xl border px-4 ${form.variant === variant ? "border-blue-600 bg-blue-50" : "border-slate-200"}`}><span>{variant === "SUMMARY" ? "خلاصه خلافی" : "جزئیات خلافی"}<small className="mr-2 text-slate-500">{variant === "SUMMARY" ? "۳۹٬۰۰۰" : "۴۹٬۰۰۰"} تومان</small></span><input type="radio" name="variant" checked={form.variant === variant} onChange={() => setForm({ ...form, variant })} /></label>)}</fieldset>
         <button className="min-h-12 rounded-xl bg-blue-700 px-5 font-black text-white disabled:opacity-60" disabled={busy}>{busy ? "در حال پردازش…" : "ادامه و پرداخت"}</button>
       </form>
