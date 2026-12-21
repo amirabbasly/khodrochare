@@ -9,7 +9,6 @@ import { Analytics } from "./analytics";
 
 export function SiteRuntime() {
   const path = usePathname();
-  if (path === "/panel" || path.startsWith("/panel/")) return null;
   if (path === "/payment/redirect") return <><Analytics /><AnalyticsEvents /></>;
   return <><Analytics /><AnalyticsEvents /><RouteProgress /><ScrollAnimations /><MobileBottomNav /><WelcomeModal /></>;
 }

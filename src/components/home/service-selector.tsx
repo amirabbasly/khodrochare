@@ -2,12 +2,12 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-const login = (next: string) => `/panel?next=${encodeURIComponent(next)}`;
+const login = (next: string) => next;
 type Item = { title:string; icon:string; href?:string; note?:string };
 export const landingServiceGroups: {title:string;items:Item[]}[] = [
- {title:"امداد خودرو",items:[{title:"حمل خودرو",icon:"tow",href:"/services/flatbed-carrier"},{title:"امداد در محل",icon:"wrench",href:"/services/roadside-assistance"},{title:"کارواش سیار",icon:"wash",href:"/services/mobile-carwash"},{title:"سرویس دوره‌ای در محل",icon:"maintenance",href:"/contact",note:"هماهنگی سرویس با پشتیبانی"}]},
+ {title:"امداد خودرو",items:[{title:"حمل خودرو",icon:"tow",href:"/services/flatbed-carrier"},{title:"امداد در محل",icon:"wrench",href:"/services/roadside-assistance"},{title:"کارواش سیار",icon:"wash",href:"/services/mobile-carwash"},{title:"سرویس دوره‌ای در محل",icon:"maintenance",href:"/services/pre-trip-check",note:"ثبت درخواست آنلاین"}]},
  {title:"استعلام خلافی",items:[{title:"استعلام عوارض آزادراهی",icon:"toll",href:"/vehicle-inquiries/freeway-tolls"},{title:"استعلام خلافی خودرو",icon:"document",href:"/vehicle-inquiries/traffic-fines"},{title:"استعلام نمره منفی گواهینامه",icon:"license",href:"/vehicle-inquiries/license-points"}]},
- {title:"تالار خودرو",items:[{title:"خرید خودرو",icon:"car",href:"/car-market"},{title:"ثبت آگهی رایگان",icon:"listing",href:login("/panel/home?view=hall"),note:"ورود به تالار و انتخاب ثبت آگهی"},{title:"کارشناسی تا فروش ۲۴ ساعته",icon:"inspection",href:"/contact",note:"هماهنگی شرایط کارشناسی و فروش"}]},
+ {title:"تالار خودرو",items:[{title:"خرید خودرو",icon:"car",href:"/car-market"},{title:"ثبت آگهی رایگان",icon:"listing",href:login("/car-market#publish"),note:"اطلاعات را وارد کنید؛ ورود در مرحله ثبت"},{title:"کارشناسی تا فروش ۲۴ ساعته",icon:"inspection",href:"/services/pre-trip-check",note:"درخواست کارشناسی خودرو"}]},
  {title:"لوازم یدکی",items:[{title:"فروشگاه لوازم یدکی با ارسال رایگان",icon:"parts",href:"/store"},{title:"هوش مصنوعی یافتن کمترین قیمت",icon:"price-ai",note:"ماژول در حال آماده‌سازی"}]},
  {title:"واردات",items:[{title:"واردات خودرو",icon:"import",href:"/imports"}]},
  {title:"بیمه",items:[{title:"بیمه شخص ثالث",icon:"shield",href:"/contact",note:"استعلام امکان ارائه با پشتیبانی"},{title:"بیمه بدنه خودرو",icon:"insured-car",href:"/contact",note:"استعلام امکان ارائه با پشتیبانی"}]},

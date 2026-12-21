@@ -5,8 +5,8 @@ import { businessFacts } from "@/content/business";
 import { batteryJourneys, type BatteryJourney } from "@/content/battery-journeys";
 
 export function BatteryJourneyPage({ page }: { page: BatteryJourney }) {
- const request = "/panel?next=" + encodeURIComponent("/panel/home?view=service&service=roadside");
- const market = "/panel?next=" + encodeURIComponent("/panel/home?view=market");
+ const request = "/services/roadside-assistance";
+ const market = "/store";
  return <SubpageShell showGeneralFaq={false}>
   <LandingSchemas path={page.path} title={page.title} description={page.description} crumbs={[{name:"برق و باتری خودرو",path:"/battery"}]} image="/images/services/battery-replacement-v2.webp" />
   <LandingHeader title={page.title} intro={page.description} image="/images/services/battery-replacement-v2.webp" crumbs={[{label:"برق و باتری",href:"/battery"},{label:page.keyword}]} primaryAction={{label:"شروع درخواست بررسی باتری",href:request}} />
