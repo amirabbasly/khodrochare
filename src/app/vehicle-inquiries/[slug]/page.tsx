@@ -1,3 +1,4 @@
+import {WebsiteInquiry} from "@/components/website/inquiry-form";
 import { webServicePath, webLoginPath } from "@/lib/web-services";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -12,10 +13,11 @@ export function generateStaticParams() { return inquiryServices.map(service => (
 async function resolve(params: Promise<{ slug: string }>) { const service = findInquiryService((await params).slug); if (!service) notFound(); return service; }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const service = await resolve(params);
-  return seoMetadata({ title: service.title, description: service.description, path: inquiryPath(service), keywords: [service.keyword, ...service.secondary], image: "/images/company/vehicle-inquiries.webp" });
+  return seoMetadata({ title: service.title, description: service.slug==='traffic-fines'?'فرم استعلام خلافی خودرو در سایت خودرو چاره؛ ورود پلاک و اطلاعات مالک، پرداخت هزینه استعلام و پیگیری نتیجه با تأیید سمت سرور.':service.description, path: inquiryPath(service), keywords: [service.keyword, ...service.secondary], image: "/images/company/vehicle-inquiries.webp" });
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const service = await resolve(params); const path = inquiryPath(service); const webDestination = webServicePath(path); const entryUrl = webDestination ? webLoginPath(webDestination) : customerAppUrl;
+  if(service.slug==='traffic-fines')return <SubpageShell showGeneralFaq={false} showWebServiceEntry={false}><LandingSchemas path={path} title={service.title} description="فرم استعلام خلافی در سایت خودرو چاره و پیگیری سفارش پس از تأیید پرداخت" image="/images/company/vehicle-inquiries.webp" crumbs={[{name:"استعلام و پرداخت خودرو",path:"/vehicle-inquiries"}]}/><WebsiteInquiry/><Section title="راهنمای استعلام خلافی"><p>در فرم بالای همین صفحه اطلاعات مالک و پلاک را وارد کنید. پرداخت هزینه استعلام در درگاه رسمی انجام می‌شود؛ نمایش نتیجه منوط به تأیید پرداخت و پاسخ سرویس مرجع است. پرداخت هزینه استعلام با تسویه اصل جریمه تفاوت دارد.</p><LinkGrid links={[{title:"حساب سایت",href:"/account"},{title:"کیف پول",href:"/account/wallet"},{title:"تماس و پیگیری",href:"/contact"}]}/></Section></SubpageShell>;
   return <SubpageShell showGeneralFaq={false}>
     <LandingSchemas path={path} title={service.title} description={service.description} image="/images/company/vehicle-inquiries.webp" crumbs={[{ name: "استعلام و پرداخت خودرو", path: "/vehicle-inquiries" }]} />
     <StructuredData data={{ "@context": "https://schema.org", "@type": "Service", "@id": `${absoluteUrl(path)}#service`, name: service.title, description: service.description, url: absoluteUrl(path), serviceType: service.keyword, category: "استعلام و پرداخت خودرو", provider: { "@id": `${siteUrl}/#organization` }, availableChannel: { "@type": "ServiceChannel", serviceUrl: webDestination ? absoluteUrl(entryUrl) : customerAppUrl } }} />

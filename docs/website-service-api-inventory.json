@@ -1,0 +1,426 @@
+{
+  "backendRevision": "96deee309faab66ceda59ff2ae0ccd407afc1bd0",
+  "scope": "Static literal app routes only; concatenated route roots are not expanded. Presence in source does not prove deployed availability.",
+  "routes": [
+    {
+      "method": "POST",
+      "path": "/api/v1/requests/:id/agreed-price",
+      "source": "agreed-towing-price.js"
+    },
+    {
+      "method": "GET",
+      "path": "/health/live",
+      "source": "app.js"
+    },
+    {
+      "method": "GET",
+      "path": "/health/ready",
+      "source": "app.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/services",
+      "source": "app.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/vehicle-models",
+      "source": "app.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/locations/search",
+      "source": "app.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/locations/reverse",
+      "source": "app.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/documents",
+      "source": "app.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/documents/:id",
+      "source": "app.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/customers/register",
+      "source": "app.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "source": "app.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me",
+      "source": "app.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/me/vehicles",
+      "source": "app.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/me/identity-document",
+      "source": "app.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/services/onsite",
+      "source": "app.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/services/onsite/:service/estimate",
+      "source": "app.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/requests/:id/payment/cash",
+      "source": "app.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/requests/:id/payment/cash/confirm",
+      "source": "app.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/requests/towing/estimate",
+      "source": "app.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/requests/:id/parts-quote",
+      "source": "app.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/requests/:id/parts-quote/approve",
+      "source": "app.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/:id/payment",
+      "source": "app.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/requests/:id/payment",
+      "source": "app.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/requests/:id/payment/report",
+      "source": "app.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/drivers/earnings",
+      "source": "app.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/requests/:id/commission-confirm",
+      "source": "app.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/requests/:id/operations/start",
+      "source": "app.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests",
+      "source": "app.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/drivers/requests/available",
+      "source": "app.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/:id",
+      "source": "app.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/:id/tracking",
+      "source": "app.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/requests/:id/accept",
+      "source": "app.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/requests/:id/status",
+      "source": "app.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/drivers/location",
+      "source": "app.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/assistant/config",
+      "source": "assistant.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/assistant/chat",
+      "source": "assistant.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/me/account-deletion/otp",
+      "source": "customer-auth.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/me",
+      "source": "customer-auth.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/me/complete-profile",
+      "source": "customer-auth.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/affiliation",
+      "source": "driver-affiliation.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/me/affiliation",
+      "source": "driver-affiliation.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/me/verification-notices/:kind",
+      "source": "driver-verification.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet",
+      "source": "gateway-routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/wallet/topups/qr",
+      "source": "gateway-routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/wallet/topups",
+      "source": "gateway-routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/requests/:id/payment/checkout",
+      "source": "gateway-routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/requests/:id/payment/wallet",
+      "source": "gateway-routes.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/payments/checkouts/:id",
+      "source": "gateway-routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/payments/checkouts/:id/verify",
+      "source": "gateway-routes.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/payments/zarinpal/callback",
+      "source": "gateway-routes.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/guest/vehicles/violations/checkout",
+      "source": "guest-vehicle-violations.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/guest/vehicles/violations/orders/:id",
+      "source": "guest-vehicle-violations.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/guest/vehicles/violations/orders/:id/result",
+      "source": "guest-vehicle-violations.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/guest/vehicles/violations/orders/:id/claim",
+      "source": "guest-vehicle-violations.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/imports/captcha/:id",
+      "source": "import-requests.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/imports/captcha/:id/solve",
+      "source": "import-requests.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/imports/requests",
+      "source": "import-requests.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/admin/session",
+      "source": "monitoring.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/admin/session",
+      "source": "monitoring.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/overview",
+      "source": "monitoring.js"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/me/location",
+      "source": "monitoring.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/vehicles/violations",
+      "source": "paid-vehicle-violations.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/vehicles/violations/checkout",
+      "source": "paid-vehicle-violations.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/vehicles/violations/orders",
+      "source": "paid-vehicle-violations.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/vehicles/violations/orders/:id",
+      "source": "paid-vehicle-violations.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/vehicles/violations/orders/:id/result",
+      "source": "paid-vehicle-violations.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/me",
+      "source": "profile.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/me/phone/otp",
+      "source": "profile.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/me/phone",
+      "source": "profile.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications/config",
+      "source": "push-notifications.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/notifications/subscriptions",
+      "source": "push-notifications.js"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/notifications/subscriptions",
+      "source": "push-notifications.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "source": "push-notifications.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/notifications/:id/read",
+      "source": "push-notifications.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/services/entry-fees",
+      "source": "reservations.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/:id/reservation",
+      "source": "reservations.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/requests/:id/reservation/checkout",
+      "source": "reservations.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/requests/:id/reservation/wallet",
+      "source": "reservations.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/requests/:id/no-agreement",
+      "source": "reservations.js"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/requests/unresolved",
+      "source": "unfinished-requests.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/requests/:id/resolve",
+      "source": "unfinished-requests.js"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/me/driving-license",
+      "source": "verification-documents.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/me/verification-documents",
+      "source": "verification-documents.js"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/me/verification-documents/submit",
+      "source": "verification-documents.js"
+    }
+  ]
+}
