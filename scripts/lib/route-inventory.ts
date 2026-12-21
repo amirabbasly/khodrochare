@@ -1,3 +1,4 @@
+import {websiteServiceEntries} from "../../src/content/website-services";
 import { batteryJourneys } from "../../src/content/battery-journeys";
 import { inquiryServices, inquiryPath } from "../../src/content/inquiry-services";
 import { roadsideDecisionGuides } from "../../src/content/roadside-decision-guides";
@@ -36,10 +37,10 @@ export const indexablePaths = [
   ...blogPosts.map((post) => `/blog/${post.slug}`),
 ].sort();
 // The cart is useful to customers but should not appear as a search result.
-export const nonindexablePaths: string[] = ["/store/cart"];
+export const nonindexablePaths: string[] = ["/store/cart", "/login", "/account", "/account/wallet", "/requests", "/orders", ...websiteServiceEntries.map(e=>`/online/${e.slug}`)];
 export const invalidPaths = [
   "/blog/page/0", "/blog/page/99999", "/blog/page/02", "/blog/page/not-a-page",
-  "/tools/not-a-tool",
+  "/tools/not-a-tool", "/online/not-a-service", "/requests/not-an-id",
   "/رشت/brands", "/شمال/brands/missing-brand",
   "/not-a-real-page", "/کرج/شمال-تهران", "/رشت/شمال-تهران", "/گیلان/یدک-کش",
   "/تهران/گوهردشت", "/کرج/سعادت-آباد", "/تهران/خدمت-نامعتبر", "/چالوس/شمال-تهران",

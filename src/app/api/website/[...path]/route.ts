@@ -1,5 +1,6 @@
 import {NextRequest,NextResponse} from 'next/server';
 import {randomBytes} from 'node:crypto';
+import {validServiceRequest,type RequestKind} from '@/lib/website/service-catalog';
 export const runtime='nodejs';
 const sessionName='kc_web_session';
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -18,6 +19,24 @@ async function handle(req:NextRequest,{params}:{params:Promise<{path:string[]}>}
  if(write&&['auth/request','auth/verify'].includes(p))upstream=p==='auth/request'?'auth/customers/otp/request':'auth/customers/otp/verify';
  else if(!write&&['me','wallet'].includes(p)){upstream=p;needsSession=true;}
  else if(write&&p==='auth/logout'){upstream='auth/logout';needsSession=true;}
+ else if(!write&&['services/onsite','services/entry-fees','requests','locations/search','vehicle-models','member-inquiries'].includes(p)){upstream=p==='member-inquiries'?'vehicles/violations/orders':p;needsSession=true;}
+ else if(write&&/^services\/onsite\/(MOBILE_CARWASH|PERIODIC_SERVICE|INSPECTION)\/estimate$/.test(p)){upstream=p;needsSession=true;}
+ else if(write&&/^requests\/(repair|towing|carwash|maintenance|inspection)$/.test(p)){upstream=p;needsSession=true;}
+ else if(write&&p==='requests/towing/estimate'){upstream=p;needsSession=true;}
+ else if(path[0]==='requests'&&uuid.test(path[1]||'')&&((!write&&path.length===2)||(!write&&path.length===3&&['reservation','payment','tracking'].includes(path[2]))||(write&&path.length===4&&['reservation','payment'].includes(path[2])&&['wallet','checkout'].includes(path[3])))){upstream=p;needsSession=true;}
+ else if(write&&p==='member-inquiries/checkout'){upstream='vehicles/violations/checkout';needsSession=true;}
+ else if(path[0]==='member-inquiries'&&uuid.test(path[1]||'')&&((!write&&path.length===2)||(write&&path.length===3&&path[2]==='result'))){upstream='vehicles/violations/orders/'+path.slice(1).join('/');needsSession=true;}
+ else if(!write&&p==='store/products'){upstream=p;}
+ else if(p==='store/orders'){upstream=p;needsSession=true;}
+ else if(path[0]==='store'&&path[1]==='orders'&&uuid.test(path[2]||'')&&((!write&&path.length===3)||(write&&path.length===4&&['checkout','cancel'].includes(path[3])))){upstream=p;needsSession=true;}
+ else if(!write&&['hall/listings','hall/catalog'].includes(p)){upstream=p;}
+ else if(p==='hall/mine'){upstream=p;needsSession=true;}
+ else if(path[0]==='hall'&&path[1]==='mine'&&uuid.test(path[2]||'')&&((!write&&path.length===3)||(write&&path.length===4&&['captcha','publish'].includes(path[3]))||(write&&path.length===5&&path[3]==='captcha'&&path[4]==='solve'))){upstream=p;needsSession=true;}
+ else if(p==='support/tickets'){upstream=p;needsSession=true;}
+ else if(write&&p==='imports/requests'){upstream=p;needsSession=true;}
+ else if(write&&path[0]==='imports'&&path[1]==='captcha'&&uuid.test(path[2]||'')&&(path.length===3||(path.length===4&&path[3]==='solve'))){upstream=p;needsSession=true;}
+ else if(path[0]==='payments'&&path[1]==='checkouts'&&uuid.test(path[2]||'')&&((!write&&path.length===3)||(write&&path.length===4&&path[3]==='verify'))){upstream=p;needsSession=true;}
+ else if(write&&p==='wallet/topups'){upstream=p;needsSession=true;}
  else if(write&&p==='inquiries/checkout')upstream='guest/vehicles/violations/checkout';
  else if(path[0]==='inquiries'&&uuid.test(path[1]||'')&&((!write&&path.length===2)||(write&&path.length===3&&['result','claim'].includes(path[2])))){
   guestId=path[1];upstream=`guest/vehicles/violations/orders/${guestId}${path[2]?'/'+path[2]:''}`;needsSession=path[2]==='claim';
@@ -25,7 +44,9 @@ async function handle(req:NextRequest,{params}:{params:Promise<{path:string[]}>}
  const session=req.cookies.get(sessionName)?.value;
  if(needsSession&&!session)return failure('برای این بخش وارد حساب شوید.',401);
  let body:Record<string,unknown>|undefined;
- if(write){try{const text=await req.text();if(text.length>8192)return failure('درخواست بیش از حد بزرگ است.',413);body=JSON.parse(text);if(!body||Array.isArray(body)||typeof body!=='object')throw Error();}catch{return failure('اطلاعات درخواست معتبر نیست.',400);}}
+ if(write){try{const reader=req.body?.getReader();if(!reader)throw Error();const chunks:Uint8Array[]=[];let length=0;try{while(true){const {done,value}=await reader.read();if(done)break;length+=value.byteLength;if(length>8192){await reader.cancel();return failure('درخواست بیش از حد بزرگ است.',413);}chunks.push(value);}}finally{reader.releaseLock();}const bytes=new Uint8Array(length);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.byteLength;}body=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));if(!body||Array.isArray(body)||typeof body!=='object')throw Error();}catch{return failure('اطلاعات درخواست معتبر نیست.',400);}}
+ if(write&&/^requests\/(repair|towing|carwash|maintenance|inspection)$/.test(p)&&!validServiceRequest(path[1] as RequestKind,body!))return failure('اطلاعات خودرو، موقعیت یا گزینه‌های خدمت معتبر نیست.',400);
+ if(write&&(p.endsWith('/checkout')&&p!=='inquiries/checkout'||p==='wallet/topups')&&process.env.WEBSITE_MEMBER_GATEWAY_RETURN_READY!=='true'&&!(p==='member-inquiries/checkout'&&body?.paymentMethod==='WALLET')&&!p.startsWith('store/orders/'))return failure('بازگشت درگاه به سایت هنوز توسط سرور فعال نشده است؛ در صورت موجودی از کیف پول استفاده کنید.',503);
  let accessToken:string|undefined;
  let attemptName:string|undefined;
  const finish=(response:NextResponse)=>{if(accessToken&&attemptName)response.cookies.set(attemptName,accessToken,{httpOnly:true,secure:req.nextUrl.protocol==='https:',sameSite:'lax',path:'/',maxAge:86400});return response;};
@@ -41,7 +62,12 @@ async function handle(req:NextRequest,{params}:{params:Promise<{path:string[]}>}
  try{
   const base=new URL(process.env.WEBSITE_API_ORIGIN||'https://api.khodrochare.ir');
   if(base.protocol!=='https:'||base.pathname!=='/'||base.username||base.password||base.search||base.hash)throw Error('invalid upstream');
-  const result=await fetch(new URL('/api/v1/'+upstream,base),{method:req.method,headers,body:body?JSON.stringify(body):undefined,cache:'no-store',redirect:'error',signal:AbortSignal.timeout(25000)});
+  const target=new URL('/api/v1/'+upstream,base);
+  if(['vehicle-models','locations/search'].includes(p)){const q=req.nextUrl.searchParams.get('q')||'';if(q.length>120)return failure('عبارت جستجو طولانی است.',400);target.searchParams.set('q',q);}
+  if(p==='store/products'){for(const k of ['q','category','page','limit']){const v=req.nextUrl.searchParams.get(k);if(v!==null){if(v.length>120)return failure('جستجو طولانی است.',400);target.searchParams.set(k,v);}}}
+  if(p==='hall/listings'){const q=req.nextUrl.searchParams.get('q')||'';if(q.length>120)return failure('عبارت جستجو طولانی است.',400);target.searchParams.set('q',q);const page=req.nextUrl.searchParams.get('page')||'1';if(!/^[1-9][0-9]{0,3}$/.test(page))return failure('شماره صفحه معتبر نیست.',400);target.searchParams.set('page',page);}
+  if(p==='requests'){const page=req.nextUrl.searchParams.get('page')||'1';if(!/^[1-9][0-9]{0,3}$/.test(page))return failure('شماره صفحه معتبر نیست.',400);target.searchParams.set('page',page);}
+  const result=await fetch(target,{method:req.method,headers,body:body?JSON.stringify(body):undefined,cache:'no-store',redirect:'error',signal:AbortSignal.timeout(25000)});
   if(p==='auth/logout'&&result.ok){const res=NextResponse.json({ok:true},{headers:noStore});res.cookies.set(sessionName,'',{httpOnly:true,sameSite:'lax',secure:req.nextUrl.protocol==='https:',maxAge:0,path:'/'});return res;}
   const raw=await result.text();if(raw.length>2097152)throw Error('response too large');
   const data=JSON.parse(raw);

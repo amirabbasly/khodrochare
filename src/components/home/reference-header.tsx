@@ -8,7 +8,7 @@ import { WebsiteHeaderAccount } from "@/components/website/header-account";
 import { ReferenceServiceIcon } from "./reference-service-icon";
 const groups = [
  {title:"خرید خودرو",links:[["آخرین آگهی‌های خودرو","/#latest-car-listings"],["تالار خودرو","/car-market"]]},
- {title:"فروش خودرو",links:[["ثبت آگهی رایگان","/car-market#publish"],["کارشناسی تا فروش","/services/pre-trip-check"]]},
+ {title:"فروش خودرو",links:[["ثبت آگهی رایگان","/online/create-listing"],["کارشناسی تا فروش","/services/pre-trip-check"]]},
  {title:"استعلام خودرو",links:[["خلافی خودرو","/vehicle-inquiries/traffic-fines"],["عوارض آزادراهی","/vehicle-inquiries/freeway-tolls"],["نمره منفی گواهینامه","/vehicle-inquiries/license-points"]]},
  {title:"مجله و آموزش",links:[["مجله خودرو چاره","/blog"],["راهنمای خدمات","/services"]]},
  {title:"درباره ما",links:[["درباره خودرو چاره","/about"],["تماس با ما","/contact"]]},

@@ -1,3 +1,4 @@
+import type {ReactNode} from "react";
 import { webServicePath, webLoginPath } from "@/lib/web-services";
 import { inquiryServices, inquiryPath } from "@/content/inquiry-services";
 import Link from "next/link";
@@ -9,13 +10,15 @@ import { AnswerBox, LandingHeader, LandingSchemas, LinkGrid, Questions, Section 
 import { StructuredData } from "@/components/seo/structured-data";
 import { serviceSchema } from "@/seo/schemas";
 
-export function CompanyServicePage({ service }: { service: CompanyService }) {
+export function CompanyServicePage({ service, operational }: { service: CompanyService; operational?:ReactNode }) {
   const webDestination = webServicePath(service.path);
-  return <SubpageShell showGeneralFaq={false}>
+  return <SubpageShell showGeneralFaq={false} showWebServiceEntry={!operational}>
+    {operational&&<div id="website-start">{operational}</div>}
     <LandingSchemas path={service.path} title={service.title} description={service.description} image={service.image} />
     <StructuredData data={serviceSchema({ name: service.title, description: service.description, path: service.path, area: "محدوده پوشش", image: service.image, category: service.category })} />
-    <LandingHeader title={service.title} intro={service.intro} image={service.image} crumbs={[{ label: service.category }]} primaryAction={{ label: "مشاهده و شروع خدمت", href: webDestination ? webLoginPath(webDestination) : customerAppUrl }} />
-    <AnswerBox updatedAt={companyRelease}><p>{businessFacts.companyPositioning}؛ با پشتوانه {businessFacts.importExperienceYears} سال پیشینه واردات و {businessFacts.automotiveExperienceYears} سال خدمات خودرویی مجموعه. برای هماهنگی این خدمت از اپلیکیشن مشتریان یا شماره <a href={`tel:${businessFacts.emergencyPhone}`} dir="ltr" className="font-bold underline">{businessFacts.emergencyPhone}</a> استفاده کنید.</p></AnswerBox>
+    <LandingHeader title={service.title} intro={service.intro} image={service.image} crumbs={[{ label: service.category }]} primaryAction={{ label: "مشاهده و شروع خدمت", href: operational ? "#website-start" : webDestination ? webLoginPath(webDestination) : customerAppUrl }} />
+    <AnswerBox updatedAt={companyRelease}><p>{businessFacts.companyPositioning}؛ با پشتوانه {businessFacts.importExperienceYears} سال پیشینه واردات و {businessFacts.automotiveExperienceYears} سال خدمات خودرویی مجموعه. برای هماهنگی این خدمت از فرم همین سایت یا شماره <a href={`tel:${businessFacts.emergencyPhone}`} dir="ltr" className="font-bold underline">{businessFacts.emergencyPhone}</a> استفاده کنید.</p></AnswerBox>
+    {service.path === "/car-market" && <><Section id="publish" title="ثبت آگهی رایگان"><p><Link href="/online/create-listing">ثبت مشخصات، تصویر و انتشار آگهی در سایت ←</Link></p></Section><Section id="showrooms" title="نمایشگاه‌های خودرو"><p><Link href="/online/showrooms">صفحه نمایشگاه‌ها و وضعیت دسترسی ←</Link></p></Section></>}
     {service.path === "/vehicle-inquiries" && <Section title="انتخاب خدمت استعلام و پرداخت"><LinkGrid links={inquiryServices.map(item => ({ title: item.title, href: inquiryPath(item) }))} /></Section>}
     {service.sections.map(section => <Section key={section.title} title={section.title}><p>{section.body}</p>{section.bullets && <ul className="list-inside list-disc space-y-2">{section.bullets.map(item => <li key={item}>{item}</li>)}</ul>}</Section>)}
     <Questions title={`پرسش‌های ${service.category}`} items={service.faqs} />

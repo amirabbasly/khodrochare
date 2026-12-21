@@ -1,0 +1,321 @@
+{
+  "note": "Implemented frontend flows, not proof of deployed API availability. Support tickets are NOT service orders.",
+  "count": 45,
+  "items": [
+    {
+      "slug": "traffic-fines",
+      "title": "خلافی خودرو",
+      "description": "ثبت سفارش استعلام با پرداخت امن و ادامه به‌صورت مهمان یا با حساب کاربری.",
+      "path": "/online/traffic-fines",
+      "flow": "guest-paid-inquiry"
+    },
+    {
+      "slug": "payment-platform",
+      "title": "سکوی پرداخت",
+      "description": "مشاهده کیف پول و سوابق پرداخت حساب کاربری.",
+      "path": "/online/payment-platform",
+      "flow": "wallet"
+    },
+    {
+      "slug": "traffic-plan",
+      "title": "طرح ترافیک",
+      "description": "اطلاعات و دسترسی خدمات طرح ترافیک خودرو.",
+      "path": "/online/traffic-plan",
+      "flow": "availability-and-support-ticket-only"
+    },
+    {
+      "slug": "freeway-tolls",
+      "title": "عوارض آزادراهی",
+      "description": "اطلاعات استعلام و پرداخت عوارض مسیرهای آزادراهی.",
+      "path": "/online/freeway-tolls",
+      "flow": "availability-and-support-ticket-only"
+    },
+    {
+      "slug": "municipal-tolls",
+      "title": "عوارض شهرداری خودرو",
+      "description": "اطلاعات خدمت عوارض شهری خودرو.",
+      "path": "/online/municipal-tolls",
+      "flow": "availability-and-support-ticket-only"
+    },
+    {
+      "slug": "transfer-tax",
+      "title": "پرداخت مالیات نقل و انتقال خودرو",
+      "description": "اطلاعات خدمت مالیات نقل و انتقال خودرو.",
+      "path": "/online/transfer-tax",
+      "flow": "availability-and-support-ticket-only"
+    },
+    {
+      "slug": "notification-subscription",
+      "title": "اشتراک اطلاع‌رسانی خودرو چاره",
+      "description": "مشاهده اعلان‌ها و اطلاع‌رسانی‌های حساب کاربری.",
+      "path": "/online/notification-subscription",
+      "flow": "availability-and-support-ticket-only"
+    },
+    {
+      "slug": "license-points",
+      "title": "نمره منفی گواهینامه",
+      "description": "اطلاعات استعلام نمره منفی گواهینامه.",
+      "path": "/online/license-points",
+      "flow": "member-gateway-blocked-until-web-return"
+    },
+    {
+      "slug": "third-party-insurance",
+      "title": "بیمه شخص ثالث خودرو",
+      "description": "مشاهده وضعیت ارائه خدمت بیمه شخص ثالث در خودرو چاره.",
+      "path": "/online/third-party-insurance",
+      "flow": "availability-and-support-ticket-only"
+    },
+    {
+      "slug": "body-insurance",
+      "title": "بیمه بدنه خودرو",
+      "description": "معرفی خدمت بیمه بدنه و وضعیت دسترسی آنلاین آن.",
+      "path": "/online/body-insurance",
+      "flow": "availability-and-support-ticket-only"
+    },
+    {
+      "slug": "roadside-insurance",
+      "title": "بیمه امدادی خودرو",
+      "description": "بررسی وضعیت ارائه خدمات بیمه امدادی و شرایط معرفی‌شده مجموعه.",
+      "path": "/online/roadside-insurance",
+      "flow": "availability-and-support-ticket-only"
+    },
+    {
+      "slug": "vehicle-card",
+      "title": "کارت خودرو",
+      "description": "معرفی خدمات مرتبط با کارت خودرو و وضعیت ارائه آن.",
+      "path": "/online/vehicle-card",
+      "flow": "availability-and-support-ticket-only"
+    },
+    {
+      "slug": "fuel-card",
+      "title": "کارت سوخت",
+      "description": "مشاهده وضعیت خدمات مربوط به کارت سوخت.",
+      "path": "/online/fuel-card",
+      "flow": "availability-and-support-ticket-only"
+    },
+    {
+      "slug": "driving-license",
+      "title": "گواهینامه رانندگی",
+      "description": "مشاهده خدمات مرتبط با گواهینامه؛ استعلام نمره منفی از بخش استعلام‌ها در دسترس است.",
+      "path": "/online/driving-license",
+      "flow": "availability-and-support-ticket-only"
+    },
+    {
+      "slug": "vehicle-plate",
+      "title": "پلاک و تعویض پلاک",
+      "description": "معرفی خدمات پلاک خودرو و وضعیت دسترسی آنلاین آن.",
+      "path": "/online/vehicle-plate",
+      "flow": "availability-and-support-ticket-only"
+    },
+    {
+      "slug": "technical-inspection",
+      "title": "معاینه فنی خودرو",
+      "description": "معرفی خدمت معاینه فنی و وضعیت ارائه آن در سایت.",
+      "path": "/online/technical-inspection",
+      "flow": "availability-and-support-ticket-only"
+    },
+    {
+      "slug": "roadside-assistance",
+      "title": "امداد خودرو",
+      "description": "صفحه خدمت و فرم هماهنگی امداد و تعمیر در محل.",
+      "path": "/online/roadside-assistance",
+      "flow": "repair"
+    },
+    {
+      "slug": "vehicle-transport",
+      "title": "حمل خودرو",
+      "description": "صفحه خدمت حمل خودرو و هماهنگی مبدأ و مقصد.",
+      "path": "/online/vehicle-transport",
+      "flow": "towing"
+    },
+    {
+      "slug": "mobile-mechanic",
+      "title": "مکانیک سیار",
+      "description": "صفحه خدمت تعمیر خودرو در محل.",
+      "path": "/online/mobile-mechanic",
+      "flow": "repair"
+    },
+    {
+      "slug": "mobile-carwash",
+      "title": "کارواش سیار",
+      "description": "صفحه درخواست کارواش سیار.",
+      "path": "/online/mobile-carwash",
+      "flow": "carwash"
+    },
+    {
+      "slug": "periodic-service",
+      "title": "سرویس دوره‌ای خودرو در محل",
+      "description": "صفحه درخواست سرویس دوره‌ای خودرو.",
+      "path": "/online/periodic-service",
+      "flow": "maintenance"
+    },
+    {
+      "slug": "battery",
+      "title": "باتری و برق خودرو",
+      "description": "راهنمای باتری و خدمت تست و تعویض.",
+      "path": "/online/battery",
+      "flow": "availability-and-support-ticket-only"
+    },
+    {
+      "slug": "service-reminders",
+      "title": "یادآور سرویس خودرو",
+      "description": "مدیریت سوابق و یادآورهای سرویس از حساب کاربری.",
+      "path": "/online/service-reminders",
+      "flow": "availability-and-support-ticket-only"
+    },
+    {
+      "slug": "car-market",
+      "title": "خرید و فروش خودرو",
+      "description": "تالار آگهی‌ها و اطلاعات ثبت و مدیریت خودرو.",
+      "path": "/online/car-market",
+      "flow": "public-hall-feed"
+    },
+    {
+      "slug": "create-listing",
+      "title": "ثبت آگهی خودرو",
+      "description": "شروع ثبت آگهی خودرو در تالار خودرو چاره.",
+      "path": "/online/create-listing",
+      "flow": "draft-photo-free-publish"
+    },
+    {
+      "slug": "vehicle-inspection",
+      "title": "کارشناسی خودرو",
+      "description": "ثبت درخواست کارشناسی خودرو در حساب خدمات خودرو چاره.",
+      "path": "/online/vehicle-inspection",
+      "flow": "inspection"
+    },
+    {
+      "slug": "showrooms",
+      "title": "نمایشگاه‌های خودرو",
+      "description": "مشاهده نمایشگاه‌های خودرو.",
+      "path": "/online/showrooms",
+      "flow": "availability-and-support-ticket-only"
+    },
+    {
+      "slug": "car-imports",
+      "title": "واردات خودرو",
+      "description": "ثبت مشخصات خودروی موردنظر برای بررسی درخواست واردات.",
+      "path": "/online/car-imports",
+      "flow": "import-captcha"
+    },
+    {
+      "slug": "parts-store",
+      "title": "قطعات و لوازم یدکی",
+      "description": "فروشگاه قطعات و لوازم یدکی خودرو چاره.",
+      "path": "/online/parts-store",
+      "flow": "website-store"
+    },
+    {
+      "slug": "friday-market",
+      "title": "جمعه بازار لوازم یدکی",
+      "description": "بازار قطعات و مقایسه قیمت و فروشندگان.",
+      "path": "/online/friday-market",
+      "flow": "availability-and-support-ticket-only"
+    },
+    {
+      "slug": "special-parts",
+      "title": "واردات قطعات خاص",
+      "description": "ثبت مشخصات قطعه برای بررسی امکان تأمین.",
+      "path": "/online/special-parts",
+      "flow": "import-captcha"
+    },
+    {
+      "slug": "electronics",
+      "title": "دیاگ، GPS و ریمپ",
+      "description": "اطلاعات تجهیزات دیاگ، GPS و ریمپ خودرو.",
+      "path": "/online/electronics",
+      "flow": "availability-and-support-ticket-only"
+    },
+    {
+      "slug": "motor-fines",
+      "title": "خلافی موتور سیکلت",
+      "description": "معرفی استعلام خلافی موتور سیکلت و وضعیت ارائه آن.",
+      "path": "/online/motor-fines",
+      "flow": "availability-and-support-ticket-only"
+    },
+    {
+      "slug": "motor-insurance",
+      "title": "بیمه موتور سیکلت",
+      "description": "مشاهده وضعیت ارائه خدمت بیمه موتور سیکلت.",
+      "path": "/online/motor-insurance",
+      "flow": "availability-and-support-ticket-only"
+    },
+    {
+      "slug": "motor-maintenance",
+      "title": "تعمیر و نگهداری موتور",
+      "description": "معرفی خدمات نگهداری موتور سیکلت و وضعیت دسترسی آن.",
+      "path": "/online/motor-maintenance",
+      "flow": "availability-and-support-ticket-only"
+    },
+    {
+      "slug": "flatbed-carrier",
+      "title": "کفی و خودروبر",
+      "description": "حمل ایمن خودروهای صفر، لوکس، تصادفی یا غیرقابل حرکت روی کفی استاندارد.",
+      "path": "/online/flatbed-carrier",
+      "flow": "towing"
+    },
+    {
+      "slug": "tow-truck",
+      "title": "یدک‌کش",
+      "description": "اعزام یدک‌کش متناسب با نوع خودرو و انتقال کنترل‌شده تا مقصد امن.",
+      "path": "/online/tow-truck",
+      "flow": "towing"
+    },
+    {
+      "slug": "jump-start",
+      "title": "باتری به باتری",
+      "description": "اعزام تکنسین برای تست ولتاژ و باتری‌به‌باتری ایمن در محل توقف خودرو.",
+      "path": "/online/jump-start",
+      "flow": "repair"
+    },
+    {
+      "slug": "battery-replacement",
+      "title": "خدمات باتری",
+      "description": "بررسی باتری و دینام، تأمین باتری متناسب و نصب همراه با تحویل باتری فرسوده.",
+      "path": "/online/battery-replacement",
+      "flow": "repair"
+    },
+    {
+      "slug": "flat-tire",
+      "title": "پنچری سیار",
+      "description": "پنچرگیری سیار تهران و کرج برای تعویض لاستیک با زاپاس، بررسی باد و هماهنگی حمل در آسیب شدید.",
+      "path": "/online/flat-tire",
+      "flow": "repair"
+    },
+    {
+      "slug": "fuel-delivery",
+      "title": "سوخت‌رسانی اضطراری",
+      "description": "اگر خودرو به دلیل تمام‌شدن سوخت متوقف شده است، درخواست سوخت‌رسانی اضطراری در محل ثبت کنید.",
+      "path": "/online/fuel-delivery",
+      "flow": "repair"
+    },
+    {
+      "slug": "vehicle-access",
+      "title": "دسترسی خودرو",
+      "description": "برای بررسی دسترسی و هماهنگی کلید جایگزین، درخواست متخصص مجاز خودرو را ثبت کنید.",
+      "path": "/online/vehicle-access",
+      "flow": "repair"
+    },
+    {
+      "slug": "mobile-diagnostics",
+      "title": "دیاگ سیار",
+      "description": "دیاگ سیار تهران و کرج برای خواندن خطاهای ECU، چراغ چک، افت توان و بررسی اولیه سنسورها در محل.",
+      "path": "/online/mobile-diagnostics",
+      "flow": "repair"
+    },
+    {
+      "slug": "pre-trip-check",
+      "title": "بازدید پیش از سفر",
+      "description": "پیش از سفر، وضعیت باتری، لاستیک، روغن و بخش‌های ضروری خودرو را در محل بررسی کنید.",
+      "path": "/online/pre-trip-check",
+      "flow": "inspection"
+    },
+    {
+      "slug": "price-search",
+      "title": "جستجوی قیمت قطعات",
+      "description": "بررسی امکان مقایسه قیمت قطعات از منابع فعال.",
+      "path": "/online/price-search",
+      "flow": "availability-and-support-ticket-only"
+    }
+  ]
+}

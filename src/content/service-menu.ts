@@ -1,5 +1,3 @@
-import { webLoginPath } from "@/lib/web-services";
-import { customerAppUrl } from "@/content/app-links";
 export type MenuIcon = "payment" | "shield" | "document" | "repair" | "car" | "parts" | "motor";
 export const serviceCategories = [
   {id:"payments",title:"استعلام و پرداخت",icon:"payment"},
@@ -14,12 +12,12 @@ export type ServiceCategory = typeof serviceCategories[number]["id"];
 export type MenuService = {id:string;title:string;category:ServiceCategory;description:string;guide?:string;destination?:string};
 export const menuServices: MenuService[] = [
   {id:"traffic-fines",title:"خلافی خودرو",category:"payments",description:"ثبت سفارش استعلام با پرداخت امن و ادامه به‌صورت مهمان یا با حساب کاربری.",guide:"/vehicle-inquiries/traffic-fines",destination:"/vehicle-inquiries/traffic-fines"},
-  {id:"payment-platform",title:"سکوی پرداخت",category:"payments",description:"مشاهده کیف پول و سوابق پرداخت حساب کاربری.",destination:"/profile"},
+  {id:"payment-platform",title:"سکوی پرداخت",category:"payments",description:"مشاهده کیف پول و سوابق پرداخت حساب کاربری.",destination:"/account"},
   {id:"traffic-plan",title:"طرح ترافیک",category:"payments",description:"اطلاعات و دسترسی خدمات طرح ترافیک خودرو.",destination:"/services/catalog?service=traffic-plan"},
   {id:"freeway-tolls",title:"عوارض آزادراهی",category:"payments",description:"اطلاعات استعلام و پرداخت عوارض مسیرهای آزادراهی.",guide:"/vehicle-inquiries/freeway-tolls",destination:"/vehicle-inquiries/freeway-tolls"},
   {id:"municipal-tolls",title:"عوارض شهرداری خودرو",category:"payments",description:"اطلاعات خدمت عوارض شهری خودرو.",destination:"/services/catalog?service=municipal-tolls"},
   {id:"transfer-tax",title:"پرداخت مالیات نقل و انتقال خودرو",category:"payments",description:"اطلاعات خدمت مالیات نقل و انتقال خودرو.",destination:"/services/catalog?service=transfer-tax"},
-  {id:"notification-subscription",title:"اشتراک اطلاع‌رسانی خودرو چاره",category:"payments",description:"مشاهده اعلان‌ها و اطلاع‌رسانی‌های حساب کاربری.",destination:"/profile"},
+  {id:"notification-subscription",title:"اشتراک اطلاع‌رسانی خودرو چاره",category:"payments",description:"مشاهده اعلان‌ها و اطلاع‌رسانی‌های حساب کاربری.",destination:"/account"},
   {id:"license-points",title:"نمره منفی گواهینامه",category:"payments",description:"اطلاعات استعلام نمره منفی گواهینامه.",guide:"/vehicle-inquiries/license-points",destination:"/vehicle-inquiries/license-points"},
   {id:"third-party-insurance",title:"بیمه شخص ثالث خودرو",category:"insurance",description:"مشاهده وضعیت ارائه خدمت بیمه شخص ثالث در خودرو چاره."},
   {id:"body-insurance",title:"بیمه بدنه خودرو",category:"insurance",description:"معرفی خدمت بیمه بدنه و وضعیت دسترسی آنلاین آن."},
@@ -28,14 +26,14 @@ export const menuServices: MenuService[] = [
   {id:"fuel-card",title:"کارت سوخت",category:"documents",description:"مشاهده وضعیت خدمات مربوط به کارت سوخت."},
   {id:"driving-license",title:"گواهینامه رانندگی",category:"documents",description:"مشاهده خدمات مرتبط با گواهینامه؛ استعلام نمره منفی از بخش استعلام‌ها در دسترس است."},
   {id:"vehicle-plate",title:"پلاک و تعویض پلاک",category:"documents",description:"معرفی خدمات پلاک خودرو و وضعیت دسترسی آنلاین آن."},
-  {id:"technical-inspection",title:"معاینه فنی خودرو",category:"documents",description:"معرفی خدمت معاینه فنی و وضعیت ارائه آن در پنل."},
+  {id:"technical-inspection",title:"معاینه فنی خودرو",category:"documents",description:"معرفی خدمت معاینه فنی و وضعیت ارائه آن در سایت."},
   {id:"roadside-assistance",title:"امداد خودرو",category:"maintenance",description:"صفحه خدمت و فرم هماهنگی امداد و تعمیر در محل.",guide:"/services/roadside-assistance",destination:"/services/roadside-assistance"},
   {id:"vehicle-transport",title:"حمل خودرو",category:"maintenance",description:"صفحه خدمت حمل خودرو و هماهنگی مبدأ و مقصد.",guide:"/services/tow-truck",destination:"/services/tow-truck"},
   {id:"mobile-mechanic",title:"مکانیک سیار",category:"maintenance",description:"صفحه خدمت تعمیر خودرو در محل.",guide:"/services/mobile-mechanic",destination:"/services/mobile-mechanic"},
   {id:"mobile-carwash",title:"کارواش سیار",category:"maintenance",description:"صفحه درخواست کارواش سیار.",guide:"/services/mobile-carwash",destination:"/services/mobile-carwash"},
   {id:"periodic-service",title:"سرویس دوره‌ای خودرو در محل",category:"maintenance",description:"صفحه درخواست سرویس دوره‌ای خودرو.",guide:"/services/pre-trip-check",destination:"/services/pre-trip-check"},
   {id:"battery",title:"باتری و برق خودرو",category:"maintenance",description:"راهنمای باتری و خدمت تست و تعویض.",guide:"/services/battery-replacement",destination:"/services/battery-replacement"},
-  {id:"service-reminders",title:"یادآور سرویس خودرو",category:"maintenance",description:"مدیریت سوابق و یادآورهای سرویس از حساب کاربری.",destination:"/profile"},
+  {id:"service-reminders",title:"یادآور سرویس خودرو",category:"maintenance",description:"مدیریت سوابق و یادآورهای سرویس از حساب کاربری.",destination:"/account"},
   {id:"car-market",title:"خرید و فروش خودرو",category:"trade",description:"تالار آگهی‌ها و اطلاعات ثبت و مدیریت خودرو.",guide:"/car-market",destination:"/car-market"},
   {id:"create-listing",title:"ثبت آگهی خودرو",category:"trade",description:"شروع ثبت آگهی خودرو در تالار خودرو چاره.",guide:"/car-market#publish",destination:"/car-market#publish"},
   {id:"vehicle-inspection",title:"کارشناسی خودرو",category:"trade",description:"ثبت درخواست کارشناسی خودرو در حساب خدمات خودرو چاره."},
@@ -65,5 +63,5 @@ export const importantPages = [
   {title:"اپلیکیشن",href:"/app"},{title:"عضویت سفیران",href:"/safir"},
 ];
 export function servicePreviewPath(service: MenuService) { return service.guide ?? `/services/catalog?service=${service.id}`; }
-export function serviceUsePath(service: MenuService) { return service.destination ? webLoginPath(service.destination) : `${customerAppUrl}/home?view=service&service=${encodeURIComponent(service.id)}`; }
+export function serviceUsePath(service: MenuService) { return `/online/${service.id}`; }
 export function findMenuService(id: string) { return menuServices.find(service=>service.id===id); }

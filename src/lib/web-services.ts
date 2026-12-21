@@ -8,20 +8,20 @@ const intentRoutes: Record<string, string> = {
   carwash: "/services/mobile-carwash",
   maintenance: "/services/pre-trip-check",
   inspection: "/services/pre-trip-check",
-  hall: "/car-market#publish",
+  hall: "/online/create-listing",
   market: "/store",
   assistant: "/assistant",
   diagnostic: "/automotive-electronics",
   reminder: "/services/catalog?service=service-reminders",
-  wallet: "/profile",
-  notifications: "/profile",
+  wallet: "/account/wallet",
+  notifications: "/account",
   "vehicle-transport": "/services/tow-truck",
-  "periodic-service": "/services/pre-trip-check",
-  "create-listing": "/car-market#publish",
-  "car-imports": "/imports",
+  "periodic-service": "/online/periodic-service",
+  "create-listing": "/online/create-listing",
+  "car-imports": "/online/car-imports",
   "parts-store": "/store",
   "friday-market": "/friday-market",
-  "special-parts": "/imports#parts",
+  "special-parts": "/online/special-parts",
   electronics: "/automotive-electronics",
   battery: "/services/battery-replacement",
   "third-party-insurance": "/services/catalog?service=third-party-insurance",
@@ -36,7 +36,7 @@ function resolveIntent(destination: string): string {
     const id = pathname.split("/").at(-1) ?? "";
     const mapped = intentRoutes[id];
     if (mapped) return mapped;
-    return `/services/catalog?service=${encodeURIComponent(id)}`;
+    return `/online/${encodeURIComponent(id)}`;
   }
   const view = new URLSearchParams(query).get("view");
   const service = new URLSearchParams(query).get("service");

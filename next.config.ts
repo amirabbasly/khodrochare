@@ -28,10 +28,10 @@ const nextConfig: NextConfig = {
     return [{ source: "/api/customer/api/v1/:path*", destination: `${customerApiUpstream.origin}/api/v1/:path*` }];
   },
   async redirects() {
-    // Legacy website portal URLs now continue in the separately deployed customer app.
+    // Legacy website intents remain on the website; the independently deployed app is unchanged.
     return [
-      { source: "/panel", destination: "https://app.khodrochare.ir/home", permanent: true },
-      { source: "/panel/:path*", destination: "https://app.khodrochare.ir/:path*", permanent: true },
+      { source: "/panel", destination: "/services/catalog", permanent: true },
+      { source: "/panel/:path*", destination: "/services/catalog", permanent: true },
     ];
   },
   async headers() {

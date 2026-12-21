@@ -1,3 +1,4 @@
+import {WebsiteServiceRequest} from "@/components/website/service-request";
 import { onlineReferenceGuide } from "@/content/online-reference-guide";
 import { onlineRequestGuides } from "@/content/online-request-guides";
 import { roadsideCoordinationCluster } from "@/content/roadside-coordination-cluster";
@@ -13,12 +14,13 @@ import { seoMetadata } from "@/seo/metadata";
 export const metadata = seoMetadata({ title: "درخواست امداد خودرو آنلاین | یدک‌کش، مکانیک و باتری", description: onlineDescription, path: onlinePath });
 
 export default function Page() {
-  return <SubpageShell showGeneralFaq={false}>
+  return <SubpageShell showGeneralFaq={false} showWebServiceEntry={false}>
+    <WebsiteServiceRequest kind="repair" title="امداد خودرو آنلاین" slug="roadside-assistance"/>
     <LandingSchemas path={onlinePath} title={onlineTitle} description={onlineDescription} area={businessFacts.coverageSummary} areaType="Place" />
-    {/* Preserve incoming links to retired request sections without rendering a form. */}
+    {/* Preserve incoming links while the operational form stays first. */}
     <span id="request" aria-hidden="true" /><span id="request-checklist" aria-hidden="true" />
     <AppShowcaseBanner />
-    <LandingHeader title={onlineTitle} intro="امداد خودرو آنلاین با اپلیکیشن خودرو چاره، راه دسترسی به خدمات یدک‌کش، مکانیک سیار و برق و باتری در تهران، کرج و شمال است. نسخه اندروید را از بازار یا مایکت دریافت کنید یا از نسخه وب روی آیفون و اندروید استفاده کنید؛ نصب برنامه برای استفاده از نسخه وب اجباری نیست." crumbs={[{ label: "امداد خودرو آنلاین" }]} primaryAction={{ label: "نصب اپلیکیشن امداد خودرو", href: "/app" }} />
+    <LandingHeader title={onlineTitle} intro="درخواست امداد خودرو را در فرم بالای همین صفحه ثبت و وضعیت آن را در سایت پیگیری کنید. برای یدک‌کش، مکانیک سیار و برق و باتری، فرم خدمت متناسب را انتخاب کنید؛ نصب اپلیکیشن لازم نیست." crumbs={[{ label: "امداد خودرو آنلاین" }]} primaryAction={{ label: "ثبت درخواست در سایت", href: "#online-request" }} />
 
     <Section id="online-app" title="دسترسی به خدمات امداد خودرو آنلاین از اپلیکیشن">
       <p>برای استفاده از امداد خودرو آنلاین، می‌توانید نسخه اندروید خودرو چاره را از فروشگاه‌های معرفی‌شده در بالای صفحه دریافت کنید. کاربران آیفون از وب‌اپلیکیشن در مرورگر استفاده می‌کنند و در صورت تمایل میان‌بر آن را به صفحه اصلی اضافه می‌کنند؛ این نسخه فایل نصب iOS نیست. مسیر نصب و ورود مشتریان با اپلیکیشن عضویت سفیران تفاوت دارد.</p>
@@ -29,7 +31,7 @@ export default function Page() {
       <p>از یدک‌کش و خودروبر کفی تا مکانیک سیار، برق و باتری و تعویض چرخ، خدمات موردنیازتان را در اپلیکیشن امداد خودرو انتخاب کنید. معرفی هر خدمت در لینک‌های زیر کمک می‌کند با کاربرد و شرایط آن آشنا شوید و انتخاب متناسب با وضعیت خودرو داشته باشید.</p>
       <LinkGrid label="انتخاب خدمات امداد آنلاین" links={onlineServices.map(service => ({ title: service.title, href: service.href, description: service.description }))} />
     </Section>
-    <nav aria-label="فهرست راهنمای جامع" className="site-container py-6"><h2 className="text-xl font-black text-ink">در این راهنمای جامع بخوانید</h2><ul className="mt-4 grid gap-3 md:grid-cols-2">{onlineReferenceGuide.map(section => <li key={section.id}><a className="font-bold text-brand-orange underline" href={`#reference-${section.id}`}>{section.title}</a></li>)}</ul><p className="mt-4 leading-8">برای شروع خدمت از مسیر اپ مشتریان استفاده کنید؛ بخش‌های زیر راهنمای انتخاب و هماهنگی هستند.</p></nav>
+    <nav aria-label="فهرست راهنمای جامع" className="site-container py-6"><h2 className="text-xl font-black text-ink">در این راهنمای جامع بخوانید</h2><ul className="mt-4 grid gap-3 md:grid-cols-2">{onlineReferenceGuide.map(section => <li key={section.id}><a className="font-bold text-brand-orange underline" href={`#reference-${section.id}`}>{section.title}</a></li>)}</ul><p className="mt-4 leading-8">برای شروع خدمت از فرم بالای همین صفحه استفاده کنید؛ بخش‌های زیر راهنمای انتخاب و هماهنگی هستند.</p></nav>
     <article aria-label="راهنمای تخصصی انتخاب و هماهنگی امداد آنلاین" data-online-reference>
       {onlineReferenceGuide.map(section => <Section key={section.id} id={`reference-${section.id}`} title={section.title}>{section.paragraphs.map((text, index) => <p key={index}>{text}</p>)}{section.detail && <><h3 className="font-black text-ink">{section.detail.title}</h3><p>{section.detail.text}</p></>}<p><Link className="font-bold text-brand-orange underline" href={section.link.href}>{section.link.title}</Link></p></Section>)}
     </article>

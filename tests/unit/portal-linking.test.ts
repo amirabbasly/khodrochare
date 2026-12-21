@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mainMenu } from "../../src/content/main-menu";
-import { indexablePaths } from "../../scripts/lib/route-inventory";
+import { indexablePaths, nonindexablePaths } from "../../scripts/lib/route-inventory";
 import { webServiceDetails, webLoginPath } from "../../src/lib/web-services";
 import { serviceSchema } from "../../src/seo/schemas";
 
@@ -12,7 +12,7 @@ test("menu guides keep public owners and actionable links retain a valid local r
       const url=new URL(item.href,"https://khodrochare.ir");
       if(url.pathname==="/panel"){
         assert.ok(["/panel/home","/panel/imports/cars","/panel/imports/parts"].includes(new URL(url.searchParams.get("next")!,url.origin).pathname));
-      }else assert.ok(indexablePaths.includes(decodeURIComponent(url.pathname)),item.href);
+      }else assert.ok(indexablePaths.includes(decodeURIComponent(url.pathname)) || nonindexablePaths.includes(decodeURIComponent(url.pathname)),item.href);
     }
   }
 });

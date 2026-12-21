@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-12-21T15:28:29.960Z",
+  "origin": "http://127.0.0.1:3217",
+  "productionBuild": true,
+  "expectedIndexablePages": 536,
+  "pagesChecked": 587,
+  "internalDestinations": 592,
+  "assetsChecked": 165,
+  "optimizedImageVariants": 60,
+  "invalidRoutesChecked": 21,
+  "legacyRedirectsChecked": 19,
+  "allIndexablePagesReachable": true,
+  "durationSeconds": 20,
+  "failures": [],
+  "note": "Local production-build audit, not live API/deployment/Google indexing. Runtime clock differs from session date."
+}
