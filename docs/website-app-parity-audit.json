@@ -30,7 +30,8 @@
     "hall/HallCaptcha.tsx": "874e7c37bdb7021a0df9cf013e42ddba7e291286fd852869b6a6ccb80ebc7908",
     "hall/HallWizard.tsx": "5d084108ef2335f7c2fbe9372b35a6f22614ec4597ef19b60c9d6c4118fc4a5c",
     "showrooms/PublicListing.tsx": "f5a070a06556fb609516f2501871baf845d7cb21e7055ef4de2fdcd6a67d3c26",
-    "showrooms/ShowroomPublic.tsx": "302835c77d7a37eb739bd04edf3ffa7e99a01f90a16c7a87e711c89fe8979707"
+    "showrooms/ShowroomPublic.tsx": "302835c77d7a37eb739bd04edf3ffa7e99a01f90a16c7a87e711c89fe8979707",
+    "SupportTickets.tsx": "0a7ccde2d8420a4bc108b6c38cc4b23e8e9bd0ef0f7a29f9c89ada49c9ae76ed"
   },
   "pages": [
     {
@@ -563,5 +564,17 @@
     "geolocationButton": "موقعیت من رو پیدا کن",
     "modalCenteredInViewport": true,
     "browserTestsPassed": 81
+  },
+  "latestLightSupportFix": {
+    "lightOnly": true,
+    "headerComplaintsPath": "/support",
+    "platePlaceholders": [
+      "۱۲",
+      "۳۴۵",
+      "۶۷"
+    ],
+    "browserTestsPassed": 93,
+    "unitTestsPassed": 26,
+    "productionTicketCreationVerified": false
   }
 }

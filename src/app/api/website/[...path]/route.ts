@@ -15,6 +15,7 @@ async function handle(req:NextRequest,{params}:{params:Promise<{path:string[]}>}
  const origin=req.headers.get('origin');
  if(write&&(!origin||!allowed.has(origin)))return failure('مبدأ درخواست مجاز نیست.',403);
  if(write&&!req.headers.get('content-type')?.startsWith('application/json'))return failure('نوع درخواست معتبر نیست.',415);
+ let upstreamMethod=req.method;
  let upstream='',needsSession=false,guestId:string|undefined;
  if(write&&['auth/request','auth/verify'].includes(p))upstream=p==='auth/request'?'auth/customers/otp/request':'auth/customers/otp/verify';
  else if(!write&&['me','wallet'].includes(p)){upstream=p;needsSession=true;}
@@ -33,6 +34,7 @@ async function handle(req:NextRequest,{params}:{params:Promise<{path:string[]}>}
  else if(p==='hall/mine'){upstream=p;needsSession=true;}
  else if(path[0]==='hall'&&path[1]==='mine'&&uuid.test(path[2]||'')&&((!write&&path.length===3)||(write&&path.length===4&&['captcha','publish'].includes(path[3]))||(write&&path.length===5&&path[3]==='captcha'&&path[4]==='solve'))){upstream=p;needsSession=true;}
  else if(p==='support/tickets'){upstream=p;needsSession=true;}
+ else if(path[0]==='support'&&path[1]==='tickets'&&uuid.test(path[2]||'')&&((!write&&path.length===3)||(write&&path.length===4&&['messages','status'].includes(path[3])))){upstream=path.slice(0,path[3]==='status'?3:4).join('/');needsSession=true;if(path[3]==='status')upstreamMethod='PATCH';}
  else if(write&&p==='imports/requests'){upstream=p;needsSession=true;}
  else if(write&&path[0]==='imports'&&path[1]==='captcha'&&uuid.test(path[2]||'')&&(path.length===3||(path.length===4&&path[3]==='solve'))){upstream=p;needsSession=true;}
  else if(path[0]==='payments'&&path[1]==='checkouts'&&uuid.test(path[2]||'')&&((!write&&path.length===3)||(write&&path.length===4&&path[3]==='verify'))){upstream=p;needsSession=true;}
@@ -44,7 +46,14 @@ async function handle(req:NextRequest,{params}:{params:Promise<{path:string[]}>}
  const session=req.cookies.get(sessionName)?.value;
  if(needsSession&&!session)return failure('برای این بخش وارد حساب شوید.',401);
  let body:Record<string,unknown>|undefined;
- if(write){try{const reader=req.body?.getReader();if(!reader)throw Error();const chunks:Uint8Array[]=[];let length=0;try{while(true){const {done,value}=await reader.read();if(done)break;length+=value.byteLength;if(length>8192){await reader.cancel();return failure('درخواست بیش از حد بزرگ است.',413);}chunks.push(value);}}finally{reader.releaseLock();}const bytes=new Uint8Array(length);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.byteLength;}body=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));if(!body||Array.isArray(body)||typeof body!=='object')throw Error();}catch{return failure('اطلاعات درخواست معتبر نیست.',400);}}
+ if(write){try{const reader=req.body?.getReader();if(!reader)throw Error();const chunks:Uint8Array[]=[];let length=0;try{while(true){const {done,value}=await reader.read();if(done)break;length+=value.byteLength;if(length>(p.startsWith('support/tickets')?32768:8192)){await reader.cancel();return failure('درخواست بیش از حد بزرگ است.',413);}chunks.push(value);}}finally{reader.releaseLock();}const bytes=new Uint8Array(length);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.byteLength;}body=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));if(!body||Array.isArray(body)||typeof body!=='object')throw Error();}catch{return failure('اطلاعات درخواست معتبر نیست.',400);}}
+ if(write&&p.startsWith('support/tickets')){
+  if(p==='support/tickets'){
+   if(!body||Object.keys(body).some(k=>!['department','subject','body'].includes(k))||!['TECHNICAL','ROADSIDE','HALL','MARKET','PAYMENTS','GENERAL'].includes(String(body.department))||typeof body.subject!=='string'||body.subject.trim().length<3||body.subject.length>150||typeof body.body!=='string'||body.body.trim().length<2||body.body.length>4000)return failure('اطلاعات تیکت معتبر نیست.',400);
+  }else if(path[3]==='messages'){
+   if(!body||Object.keys(body).some(k=>k!=='body')||typeof body.body!=='string'||body.body.trim().length<2||body.body.length>4000)return failure('متن پیام معتبر نیست.',400);
+  }else if(path[3]==='status'&&(!body||Object.keys(body).some(k=>k!=='status')||!['OPEN','CLOSED'].includes(String(body.status))))return failure('وضعیت تیکت معتبر نیست.',400);
+ }
  if(write&&/^requests\/(repair|towing|carwash|maintenance|inspection)$/.test(p)&&!validServiceRequest(path[1] as RequestKind,body!))return failure('اطلاعات خودرو، موقعیت یا گزینه‌های خدمت معتبر نیست.',400);
  if(write&&(p.endsWith('/checkout')&&p!=='inquiries/checkout'||p==='wallet/topups')&&process.env.WEBSITE_MEMBER_GATEWAY_RETURN_READY!=='true'&&!(p==='member-inquiries/checkout'&&body?.paymentMethod==='WALLET')&&!p.startsWith('store/orders/'))return failure('بازگشت درگاه به سایت هنوز توسط سرور فعال نشده است؛ در صورت موجودی از کیف پول استفاده کنید.',503);
  let accessToken:string|undefined;
@@ -67,7 +76,8 @@ async function handle(req:NextRequest,{params}:{params:Promise<{path:string[]}>}
   if(p==='store/products'){for(const k of ['q','category','page','limit']){const v=req.nextUrl.searchParams.get(k);if(v!==null){if(v.length>120)return failure('جستجو طولانی است.',400);target.searchParams.set(k,v);}}}
   if(p==='hall/listings'){const q=req.nextUrl.searchParams.get('q')||'';if(q.length>120)return failure('عبارت جستجو طولانی است.',400);target.searchParams.set('q',q);const page=req.nextUrl.searchParams.get('page')||'1';if(!/^[1-9][0-9]{0,3}$/.test(page))return failure('شماره صفحه معتبر نیست.',400);target.searchParams.set('page',page);}
   if(p==='requests'){const page=req.nextUrl.searchParams.get('page')||'1';if(!/^[1-9][0-9]{0,3}$/.test(page))return failure('شماره صفحه معتبر نیست.',400);target.searchParams.set('page',page);}
-  const result=await fetch(target,{method:req.method,headers,body:body?JSON.stringify(body):undefined,cache:'no-store',redirect:'error',signal:AbortSignal.timeout(25000)});
+  if(!write&&path[0]==='support'&&path.length===3){const before=req.nextUrl.searchParams.get('before');if(before){if(!uuid.test(before))return failure('شناسه پیام معتبر نیست.',400);target.searchParams.set('before',before);}}
+  const result=await fetch(target,{method:upstreamMethod,headers,body:body?JSON.stringify(body):undefined,cache:'no-store',redirect:'error',signal:AbortSignal.timeout(25000)});
   if(p==='auth/logout'&&result.ok){const res=NextResponse.json({ok:true},{headers:noStore});res.cookies.set(sessionName,'',{httpOnly:true,sameSite:'lax',secure:req.nextUrl.protocol==='https:',maxAge:0,path:'/'});return res;}
   const raw=await result.text();if(raw.length>2097152)throw Error('response too large');
   const data=JSON.parse(raw);

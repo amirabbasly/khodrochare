@@ -1,6 +1,7 @@
 import { SiteRuntime } from "@/components/site/site-runtime";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./light-surfaces.css";
 import { StructuredData } from "@/components/seo/structured-data";
 import { organizationSchema, websiteSchema } from "@/seo/schemas";
 import { primaryKeywords } from "@/seo/keywords";
@@ -79,14 +80,13 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   colorScheme: "light",
-  themeColor: "#f6f8f5",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fa" dir="rtl" data-theme="light" style={{ colorScheme: "light" }} className="h-full antialiased" suppressHydrationWarning>
+    <html lang="fa" dir="rtl" data-theme="light" style={{ colorScheme: "light" }} className="h-full antialiased">
       <head>
-        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("khodrochare-theme")==="dark"){document.documentElement.dataset.theme="dark";document.documentElement.style.colorScheme="dark"}}catch{}` }} />
         <link rel="preload" href="/fonts/Vazir.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/Vazir-Bold.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>

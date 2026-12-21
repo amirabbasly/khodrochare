@@ -25,6 +25,7 @@ test('every service catalog page opens independently and request variants share 
     else await expect(page.locator('textarea')).toHaveAttribute('maxlength','2000');
    }
    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),entry.slug).toBeTruthy();
+   const darkSurfaces=await page.locator('main').evaluate(root=>Array.from(root.querySelectorAll<HTMLElement>('section,article,aside,.website-service-card,.landing-glass,[class*="bg-"]')).filter(e=>{if(!e.getClientRects().length||e.closest('.leaflet-container')||e.closest('.web-plate-band'))return false;const rgb=getComputedStyle(e).backgroundColor.match(/[\d.]+/g)?.map(Number);return rgb&&rgb.length>=3&&(rgb[3]??1)>.5&&Math.max(...rgb.slice(0,3))<120;}).map(e=>e.className));expect(darkSurfaces,entry.slug).toEqual([]);
    await expect(page.locator('.website-services a[href="/app"]')).toHaveCount(0);
   });
  }

@@ -1,0 +1,41 @@
+/* Public website is light-only. Assets, maps and the original brand artwork retain their colours. */
+html[data-theme],html:root{color-scheme:light!important;--background:#fff;--foreground:#111;--ink:#111;--surface:#fff;--muted:#111;--line:#111}
+html body{background:#fff;color:#111}
+html[data-theme] body :is(.landing-surface,.home-landing){background:#fff!important;color:#111!important;color-scheme:light}
+html[data-theme] body :is(.landing-surface,.home-landing) :is(section,article,aside,footer,.landing-glass,.landing-glass-link,.website-service-card,.website-services,.web-request-fields,.web-request-location,.web-request-intro,.web-inline-notice,.web-auth-prompt,.web-availability,.website-result,.web-order,.web-request-review,.site-faq,.web-form-heading-icon,.web-section-title>span){background-color:#fff!important;background-image:none!important;border-color:#111!important;color:#111!important;box-shadow:none}
+html[data-theme] body :is(.landing-surface,.home-landing) :is([class*="bg-"],input,textarea,select,option,button,.web-action-link,.landing-action-primary,.landing-action-secondary,.chareh-header-request){background-color:#fff!important;color:#111!important;border-color:#111!important}
+html[data-theme] body :is(.landing-surface,.home-landing) :is(h1,h2,h3,h4,h5,p,small,label,legend,li,dt,dd,time,summary,a,button,span,strong,b,del,th,td){color:#111!important;border-color:#111!important}
+html[data-theme] body :is(.landing-surface,.home-landing) :is(input,textarea,select){-webkit-text-fill-color:#111!important;caret-color:#111}
+html[data-theme] body :is(.landing-surface,.home-landing) :is(input,textarea)::placeholder{color:#555!important;-webkit-text-fill-color:#555!important;opacity:1}
+html[data-theme] body :is(.landing-surface,.home-landing) :is(.website-location-map,.website-map-tabs,.website-map-footer,.website-map-selection,.website-map-route-note,.website-map-error,.website-map-location-error){background:#fff!important;color:#111!important;border-color:#111!important}
+html[data-theme] body :is(.landing-surface,.home-landing) .website-map-tabs button[aria-pressed=true]{outline:2px solid #111;outline-offset:-4px;font-weight:900}
+html[data-theme] body :is(.landing-surface,.home-landing) .web-plate-band{background:#083d85!important;color:#fff!important}
+html[data-theme] body :is(.landing-surface,.home-landing) .web-plate-band small{color:#fff!important}
+html[data-theme] body .web-service-notice{background:#fff!important;color:#111!important;border-color:#111!important}
+html[data-theme] body .web-service-notice :is(h2,p,button){color:#111!important;border-color:#111!important}
+html[data-theme] body :is(.landing-surface,.home-landing) .website-map-pin b{color:#fff!important}
+/* One action fills its row; adjacent actions share the available width. */
+html body .website-services :is(.web-inline,.website-map-actions){display:flex;flex-wrap:wrap;gap:8px}
+html body .website-services :is(.web-inline,.website-map-actions)>button{flex:1 1 160px;margin-block:0;min-width:0;white-space:normal}
+html body .website-services :is(form>button,fieldset>button,.web-request-review>button,.web-auth-prompt>button,.website-result>button,.web-captcha>button){width:100%}
+html body .website-services .web-request-review{display:flex;flex-wrap:wrap;gap:12px}
+html body .website-services .web-request-review>button{flex:1 1 220px;width:auto;margin:0}
+html body .website-services .web-request-review>:not(button){flex-basis:100%}
+html body .website-services .web-request-review .web-request-submit{flex-basis:100%}
+html body .website-services .web-action-link{display:flex;justify-content:center;width:100%;border:1px solid #111}
+html body .website-services .website-map-actions{width:100%}
+html body .website-services .website-map-footer{flex-direction:column;align-items:stretch}
+html body .website-services .website-map-footer button{align-self:stretch}
+html body .web-support{grid-template-columns:minmax(0,1fr);max-width:900px}
+.web-support-actions{display:flex;flex-wrap:wrap;gap:12px;margin-block:16px}
+.web-support-actions>button{flex:1 1 200px;margin:0}
+.web-support-list{display:grid;gap:12px}
+.web-support-list>button{display:grid;text-align:right;width:100%;gap:8px;margin:0}
+.web-support-thread{display:grid;gap:12px;max-height:55dvh;overflow:auto;padding:8px;overflow-wrap:anywhere}
+.web-support-message{padding:14px;border:1px solid #111;border-radius:12px;white-space:pre-wrap}
+.web-support-message[data-sender=EXPERT]{border-inline-start-width:5px}
+
+.web-support textarea{width:100%;min-height:110px;border:1px solid #111;border-radius:12px;padding:12px;resize:vertical;font:inherit}
+html[data-theme] body :is(.landing-surface,.home-landing) :is([class*="bg-"],button,.web-action-link,.landing-action-primary,.landing-action-secondary,.chareh-header-request){background-image:none!important}
+html[data-theme] body .website-services button{border:1px solid #111!important}
+html[data-theme] body :is(.landing-surface,.home-landing) :focus-visible{outline-color:#111}

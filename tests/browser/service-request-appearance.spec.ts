@@ -8,12 +8,10 @@ test('service request uses app-style illustrated header, icon fields and respons
  await expect(page.locator('.web-request-intro')).toContainText('خودرو و مشکل را مشخص کن');
  await expect(page.locator('.web-request-steps')).toHaveCount(0);
  await expect(page.locator('.web-plate input')).toHaveCount(3);
- for(const input of await page.locator('.web-plate input').all()){await expect(input).toHaveAttribute('placeholder','۱');await expect(input).toHaveValue('');}
+ for(const [i,input] of (await page.locator('.web-plate input').all()).entries()){await expect(input).toHaveAttribute('placeholder',['۱۲','۳۴۵','۶۷'][i]);await expect(input).toHaveValue('');}
 
  await expect(page.locator('.web-request-fields label').filter({has:page.locator('.web-service-icon')}).first()).toBeVisible();
- const fields=await page.locator('.web-request-fields').boundingBox(),location=await page.locator('.web-request-location').boundingBox();
- expect(fields).not.toBeNull();expect(location).not.toBeNull();
- expect(Math.abs(fields!.x-location!.x)).toBeLessThan(5);expect(location!.y+location!.height).toBeLessThanOrEqual(fields!.y);
+ await expect.poll(()=>page.locator('.web-request-grid').evaluate(root=>{const fields=root.querySelector('.web-request-fields')!.getBoundingClientRect(),location=root.querySelector('.web-request-location')!.getBoundingClientRect();return Math.abs(fields.x-location.x)<5&&location.bottom<=fields.top;})).toBeTruthy();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
  await page.screenshot({path:`coverage/website-services/request-${info.project.name}.png`,fullPage:true});
 });
