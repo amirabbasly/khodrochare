@@ -141,3 +141,12 @@ html[data-theme] .website-services .website-map-pin b,html .website-services .we
 .web-diagnostic-art{display:flex;flex-direction:column;gap:12px;justify-content:center}
 .web-diagnostic-art img{width:100%;height:auto}
 .web-diagnostic-offer ul{padding-inline-start:20px;font-size:13px;line-height:2.2}
+
+/* Explicit centering survives Tailwind's dialog margin reset. */
+.web-service-notice{position:fixed;inset:0;margin:auto;height:fit-content;text-align:center;box-sizing:border-box}
+.web-service-notice>.web-service-icon{display:block;margin-inline:auto}
+.web-service-notice button{align-items:center}
+.website-services .website-map-actions{display:flex;gap:8px;flex-wrap:wrap}
+.website-services .website-map-selection{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;padding:8px 12px;background:#f6f8fb;color:#354f60;font-size:11px}
+.website-services .website-map-location-error{margin:0;padding:10px 12px;color:#922620;background:#fff1f0;font-size:12px}
+@media(max-width:700px){.website-services .website-map-actions{width:100%}.website-services .website-map-actions button{flex:1;white-space:normal}}

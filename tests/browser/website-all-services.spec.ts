@@ -14,7 +14,7 @@ test('every service catalog page opens independently and request variants share 
    await expect(page.locator('h1').first()).toBeVisible();
    const kind=serviceRequestKind(entry.slug);
    if(kind){
-    const dialog=page.locator('.web-service-notice[open]');await expect(dialog).toBeVisible();
+    const dialog=page.locator('.web-service-notice[open]');await expect(dialog).toBeVisible();const bounds=(await dialog.boundingBox())!,viewport=page.viewportSize()!;expect(Math.abs(bounds.x+bounds.width/2-viewport.width/2)).toBeLessThan(3);expect(Math.abs(bounds.y+bounds.height/2-viewport.height/2)).toBeLessThan(3);expect(await dialog.evaluate(e=>getComputedStyle(e).textAlign)).toBe('center');
     if(kind==='inspection'){await expect(dialog.getByRole('button',{name:/کارشناسی رایگان/})).toBeDisabled();await dialog.getByRole('button',{name:'کارشناسی خودرو با گارانتی خودرو چاره',exact:true}).click();}
     else {if(kind==='maintenance')await expect(dialog).toContainText('اجرت تعویض رایگان است');await dialog.getByRole('button',{name:'فهمیدم',exact:true}).click();}
     const loc=await page.locator('.web-request-location').boundingBox(),fields=await page.locator('.web-request-fields').boundingBox();expect(loc!.y+loc!.height).toBeLessThanOrEqual(fields!.y);
