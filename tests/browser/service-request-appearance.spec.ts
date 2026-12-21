@@ -1,0 +1,35 @@
+import {test,expect} from '@playwright/test';
+
+test.beforeEach(async({page})=>{await page.route('**/api/website/me',route=>route.fulfill({status:401,json:{error:'ورود لازم است'}}));});
+
+test('service request uses app-style illustrated header, icon fields and responsive request grid',async({page},info)=>{
+ await page.goto('/online/roadside-assistance');
+ await expect(page.locator('.web-form-page-heading .web-service-icon')).toBeVisible();
+ await expect(page.locator('.web-request-intro')).toContainText('خودرو و مشکل را مشخص کن');
+ await expect(page.locator('.web-request-steps li')).toHaveCount(3);
+ await expect(page.locator('.web-request-fields label').filter({has:page.locator('.web-service-icon')}).first()).toBeVisible();
+ const fields=await page.locator('.web-request-fields').boundingBox(),location=await page.locator('.web-request-location').boundingBox();
+ expect(fields).not.toBeNull();expect(location).not.toBeNull();
+ if((page.viewportSize()?.width||0)>900){expect(Math.abs(fields!.y-location!.y)).toBeLessThan(5);expect(Math.abs(fields!.x-location!.x)).toBeGreaterThan(200);}
+ else{expect(Math.abs(fields!.x-location!.x)).toBeLessThan(5);expect(location!.y).toBeLessThan(fields!.y);}
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+ await page.screenshot({path:`coverage/website-services/request-${info.project.name}.png`,fullPage:true});
+});
+
+test('Iran plate renders a real flag asset, preserves digits and never uses platform emoji',async({page})=>{
+ await page.goto('/vehicle-inquiries/traffic-fines');
+ const plate=page.locator('.web-plate'),flag=plate.getByRole('img',{name:'پرچم ایران'});
+ await expect(flag).toBeVisible();await expect(flag).toHaveAttribute('src','/images/website/iran-flag.svg');
+ expect(await flag.evaluate(e=>(e as HTMLImageElement).complete&&(e as HTMLImageElement).naturalWidth>0)).toBeTruthy();
+ expect(await plate.innerText()).not.toContain('🇮🇷');
+ await plate.getByLabel('دو رقم پلاک',{exact:true}).fill('۱۲');await plate.getByLabel('بخش میانی پلاک',{exact:true}).fill('۳۴۵');
+ await expect(plate.getByLabel('دو رقم پلاک',{exact:true})).toHaveValue('12');await expect(plate.getByLabel('بخش میانی پلاک',{exact:true})).toHaveValue('345');
+ await expect(plate.getByRole('combobox',{name:'حرف پلاک'})).toBeVisible();
+});
+
+test('request screen and Iranian plate fit a 320px phone',async({page})=>{
+ await page.setViewportSize({width:320,height:800});await page.goto('/online/roadside-assistance');
+ await expect(page.getByRole('img',{name:'پرچم ایران'})).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+ const plate=await page.locator('.web-plate>div').boundingBox();expect(plate?.width).toBeLessThanOrEqual(272);
+});
