@@ -122,3 +122,9 @@ html[data-theme] .website-services .website-map-tabs button[aria-pressed=true],h
 html[data-theme] .website-services .web-plate-band small,html .website-services .web-plate-band small{color:#fff}
 html[data-theme] .website-services .website-error,html .website-services .website-error{color:#922620;background:#fff1f0}
 html[data-theme] .website-services .website-map-pin b,html .website-services .website-map-pin b{color:#fff}
+
+/* Request flow follows the app: location, vehicle, plate, notices, description. */
+.web-service-workflow fieldset.web-request-grid{grid-template-columns:minmax(0,1fr)}
+.web-service-workflow .web-request-location{order:0}
+.web-service-workflow .web-request-fields{order:1}
+.web-service-workflow .web-request-review{order:2}

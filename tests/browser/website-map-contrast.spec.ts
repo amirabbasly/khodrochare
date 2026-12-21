@@ -27,7 +27,7 @@ test('blocked map tiles show a truthful error, fallback coordinates and retry re
 });
 
 test('service form foregrounds remain readable on light surfaces after dark and light theme switches',async({page})=>{
- await tiles(page);await page.goto('/online/roadside-assistance');await page.getByLabel('شرح مشکل یا درخواست',{exact:true}).fill('خودرو روشن نمی‌شود');
+ await tiles(page);await page.goto('/online/roadside-assistance');await page.locator('textarea').fill('خودرو روشن نمی‌شود');
  for(const theme of ['dark','light']){
   await page.evaluate(t=>{document.documentElement.dataset.theme=t;const style=document.createElement('style');style.textContent='*,*::before,*::after{transition:none!important}';document.head.append(style);},theme);
   const failures=await page.locator('.website-services').evaluate(root=>{

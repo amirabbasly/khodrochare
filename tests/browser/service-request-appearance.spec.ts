@@ -6,12 +6,14 @@ test('service request uses app-style illustrated header, icon fields and respons
  await page.goto('/online/roadside-assistance');
  await expect(page.locator('.web-form-page-heading .web-service-icon')).toBeVisible();
  await expect(page.locator('.web-request-intro')).toContainText('خودرو و مشکل را مشخص کن');
- await expect(page.locator('.web-request-steps li')).toHaveCount(3);
+ await expect(page.locator('.web-request-steps')).toHaveCount(0);
+ await expect(page.locator('.web-plate input')).toHaveCount(3);
+ for(const input of await page.locator('.web-plate input').all()){await expect(input).toHaveAttribute('placeholder','۱');await expect(input).toHaveValue('');}
+ await expect(page.getByText('نکته مهم امنیتی',{exact:true})).toBeVisible();
  await expect(page.locator('.web-request-fields label').filter({has:page.locator('.web-service-icon')}).first()).toBeVisible();
  const fields=await page.locator('.web-request-fields').boundingBox(),location=await page.locator('.web-request-location').boundingBox();
  expect(fields).not.toBeNull();expect(location).not.toBeNull();
- if((page.viewportSize()?.width||0)>900){expect(Math.abs(fields!.y-location!.y)).toBeLessThan(5);expect(Math.abs(fields!.x-location!.x)).toBeGreaterThan(200);}
- else{expect(Math.abs(fields!.x-location!.x)).toBeLessThan(5);expect(location!.y).toBeLessThan(fields!.y);}
+ expect(Math.abs(fields!.x-location!.x)).toBeLessThan(5);expect(location!.y+location!.height).toBeLessThanOrEqual(fields!.y);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
  await page.screenshot({path:`coverage/website-services/request-${info.project.name}.png`,fullPage:true});
 });
