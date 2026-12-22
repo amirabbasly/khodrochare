@@ -1,3 +1,5 @@
+import {OnlineAssistanceJourney,OnlineRequestChoices,OnlineRequestRecovery} from '@/components/seo/online-assistance-journey';
+import {onlineSearchTitle,onlineJourneyFaqs} from '@/content/online-assistance-journey';
 import {WebsiteServiceRequest} from "@/components/website/service-request";
 import { onlineReferenceGuide } from "@/content/online-reference-guide";
 import { onlineRequestGuides } from "@/content/online-request-guides";
@@ -11,7 +13,7 @@ import { businessFacts } from "@/content/business";
 import { onlineRequestProcess, onlineDescription, onlineHubFaqs, onlinePath, onlineServices, onlineTitle } from "@/content/online-assistance";
 import { seoMetadata } from "@/seo/metadata";
 
-export const metadata = seoMetadata({ title: "درخواست امداد خودرو آنلاین | یدک‌کش، مکانیک و باتری", description: onlineDescription, path: onlinePath });
+export const metadata = seoMetadata({ title: onlineSearchTitle, description: onlineDescription, path: onlinePath });
 
 export default function Page() {
   return <SubpageShell showGeneralFaq={false} showWebServiceEntry={false}>
@@ -20,24 +22,16 @@ export default function Page() {
     {/* Preserve incoming links while the operational form stays first. */}
     <span id="request" aria-hidden="true" /><span id="request-checklist" aria-hidden="true" />
     <AppShowcaseBanner />
-    <LandingHeader title={onlineTitle} intro="درخواست امداد خودرو را در فرم بالای همین صفحه ثبت و وضعیت آن را در سایت پیگیری کنید. برای یدک‌کش، مکانیک سیار و برق و باتری، فرم خدمت متناسب را انتخاب کنید؛ نصب اپلیکیشن لازم نیست." crumbs={[{ label: "امداد خودرو آنلاین" }]} primaryAction={{ label: "ثبت درخواست در سایت", href: "#online-request" }} />
+    <LandingHeader title={onlineTitle} image="/images/company/mechanic.webp" intro="درخواست امداد خودرو را در فرم بالای همین صفحه ثبت و وضعیت آن را در سایت پیگیری کنید. برای یدک‌کش، مکانیک سیار و برق و باتری، فرم خدمت متناسب را انتخاب کنید؛ نصب اپلیکیشن لازم نیست." crumbs={[{ label: "امداد خودرو آنلاین" }]} primaryAction={{ label: "ثبت درخواست در سایت", href: "#online-request" }} />
 
+    <OnlineAssistanceJourney/>
     <Section title="تأیید ثبت و پیگیری درخواست در سایت"><p>{onlineRequestProcess}</p><LinkGrid links={[{title:"سوابق درخواست‌های من",href:"/requests"},{title:"پشتیبانی درخواست",href:"/support"}]} /></Section>
-    <Section id="online-app" title="دسترسی به خدمات امداد خودرو آنلاین از اپلیکیشن">
-      <p>برای استفاده از امداد خودرو آنلاین، می‌توانید نسخه اندروید خودرو چاره را از فروشگاه‌های معرفی‌شده در بالای صفحه دریافت کنید. کاربران آیفون از وب‌اپلیکیشن در مرورگر استفاده می‌کنند و در صورت تمایل میان‌بر آن را به صفحه اصلی اضافه می‌کنند؛ این نسخه فایل نصب iOS نیست. مسیر نصب و ورود مشتریان با اپلیکیشن عضویت سفیران تفاوت دارد.</p>
-      <p>اپلیکیشن امداد خودرو چاره، دسترسی به خدمات امدادی و حمل خودرو را در یک مسیر جمع می‌کند. از نسخه اندروید یا وب‌اپ وارد شوید و خدمت متناسب با نیاز خودرو را انتخاب کنید؛ هماهنگی تعمیر در محل یا حمل به تعمیرگاه بر اساس وضعیت خودرو انجام می‌شود.</p>
-      <Link href="/app" data-app-entry="customer" className="inline-flex min-h-11 items-center font-bold text-brand-orange underline">دانلود اپلیکیشن امداد خودرو و راهنمای نسخه وب</Link>
-    </Section>
     <Section id="choose-service" title="انتخاب خدمت امداد خودرو آنلاین در سایت">
       <p>از یدک‌کش و خودروبر کفی تا مکانیک سیار، برق و باتری و تعویض چرخ، خدمت متناسب را در سایت انتخاب کنید؛ نصب برنامه الزامی نیست. معرفی هر خدمت در لینک‌های زیر کمک می‌کند با کاربرد و شرایط آن آشنا شوید و انتخاب متناسب با وضعیت خودرو داشته باشید.</p>
-      <LinkGrid label="انتخاب خدمات امداد آنلاین" links={onlineServices.map(service => ({ title: service.title, href: service.href, description: service.description }))} />
+      <OnlineRequestChoices/><details className="mt-5"><summary className="cursor-pointer font-bold">پیش از انتخاب، راهنمای هر خدمت را بخوانید</summary><div className="mt-4"><LinkGrid label="راهنمای خدمات امداد آنلاین" links={onlineServices.map(service => ({ title: service.title, href: service.href, description: service.description }))} /></div></details>
     </Section>
-    <nav aria-label="فهرست راهنمای جامع" className="site-container py-6"><h2 className="text-xl font-black text-ink">در این راهنمای جامع بخوانید</h2><ul className="mt-4 grid gap-3 md:grid-cols-2">{onlineReferenceGuide.map(section => <li key={section.id}><a className="font-bold text-brand-orange underline" href={`#reference-${section.id}`}>{section.title}</a></li>)}</ul><p className="mt-4 leading-8">برای شروع خدمت از فرم بالای همین صفحه استفاده کنید؛ بخش‌های زیر راهنمای انتخاب و هماهنگی هستند.</p></nav>
-    <article aria-label="راهنمای تخصصی انتخاب و هماهنگی امداد آنلاین" data-online-reference>
-      {onlineReferenceGuide.map(section => <Section key={section.id} id={`reference-${section.id}`} title={section.title}>{section.paragraphs.map((text, index) => <p key={index}>{text}</p>)}{section.detail && <><h3 className="font-black text-ink">{section.detail.title}</h3><p>{section.detail.text}</p></>}<p><Link className="font-bold text-brand-orange underline" href={section.link.href}>{section.link.title}</Link></p></Section>)}
-    </article>
     <Section id="service-decision" title="برای وضعیت فعلی خودرو از کدام مسیر شروع کنیم؟">
-      <p>جدول زیر برای انتخاب مسیر گفت‌وگوست، نه تشخیص قطعه یا تأیید امکان تعمیر. مشاهده خود را با مدل خودرو و شرایط محل مطرح کنید؛ متخصص دامنه بررسی و روش مناسب را مشخص می‌کند. در خطر فوری، رسیدگی به ایمنی افراد و تماس با خدمات اضطراری عمومی بر انتخاب خدمت در اپ اولویت دارد.</p>
+      <p>جدول زیر برای انتخاب مسیر گفت‌وگوست، نه تشخیص قطعه یا تأیید امکان تعمیر. مشاهده خود را با مدل خودرو و شرایط محل مطرح کنید؛ متخصص دامنه بررسی و روش مناسب را مشخص می‌کند. در خطر فوری، رسیدگی به ایمنی افراد و تماس با خدمات اضطراری عمومی بر ثبت درخواست در سایت اولویت دارد.</p>
       <div className="overflow-x-auto"><table className="w-full min-w-[480px] text-right"><caption className="p-3 text-right font-bold">انتخاب اولیه بر پایه نیاز، نه حدس درباره قطعه</caption><thead><tr>{["نیاز", "اطلاعات مفید", "مطالعه مرتبط"].map(label => <th key={label} scope="col" className="border-b p-3">{label}</th>)}</tr></thead><tbody>{[
         { need: "بررسی استارت", info: "صدا، چراغ‌ها و سابقه باتری", href: "/guides/jump-start-or-battery-replacement", title: "انتخاب خدمت باتری" },
         { need: "بررسی فنی", info: "زمان شروع نشانه و سابقه سرویس", href: "/guides/mobile-mechanic-visit-preparation", title: "آماده‌سازی برای مکانیک" },
@@ -47,7 +41,7 @@ export default function Page() {
     </Section>
     <Section id="online-service-planning" title="اعزام آنلاین امدادگر؛ هماهنگی متناسب با خودرو و محل">
       <h3 className="font-black text-ink">یک شرح روشن، انتخاب خدمت دقیق‌تر</h3>
-      <p>در خدمات امداد خودرو آنلاین، مدل و سال خودرو، نوع گیربکس و نشانه قابل مشاهده را کنار نشانی قرار دهید. برای استارت ضعیف، بررسی برق و باتری مطرح است؛ برای خودروی دارای صدای غیرعادی، مکانیک سیار و برای جابه‌جایی، یدک‌کش یا کفی را بشناسید. انتخاب آگاهانه خدمت، ارتباط کاربر و پشتیبانی را هدفمند می‌کند. در اپلیکیشن امداد خودرو چاره، مسیر مشتریان از عضویت سفیران جداست و ادامه هماهنگی خدمت از حساب مشتریان انجام می‌شود.</p>
+      <p>در خدمات امداد خودرو آنلاین، مدل و سال خودرو، نوع گیربکس و نشانه قابل مشاهده را کنار نشانی قرار دهید. برای استارت ضعیف، بررسی برق و باتری مطرح است؛ برای خودروی دارای صدای غیرعادی، مکانیک سیار و برای جابه‌جایی، یدک‌کش یا کفی را بشناسید. انتخاب آگاهانه خدمت، ارتباط کاربر و پشتیبانی را هدفمند می‌کند. در سایت خودرو چاره، مسیر درخواست مشتریان از عضویت سفیران جداست و پیگیری از حساب همان مشتری انجام می‌شود.</p>
       <h3 className="font-black text-ink">راننده، مالک و محل دسترسی را هماهنگ کنید</h3>
       <p>برای خودروی کاری یا خانوادگی، یک فرد مسئول ارتباط معرفی کنید تا شرح نشانه‌ها، تصمیم هزینه و مقصد یکپارچه بمانند. در پارکینگ، ورودی مناسب، طبقه و شماره فرد پاسخ‌گو را آماده کنید. در حمل خودرو، نام تعمیرگاه و ساعت پذیرش و تحویل‌گیرنده را از ابتدا مشخص کنید. راهنماهای تکمیلی این صفحه، هماهنگی خودروی شرکتی، دسترسی مجتمع و پذیرش مقصد را با جزئیات توضیح می‌دهند تا تجربه دریافت خدمات خودرو در محل منظم و حرفه‌ای پیش برود.</p>
     </Section>
@@ -68,16 +62,27 @@ export default function Page() {
       <p>در مسیرهای شمال، نام محور، جهت حرکت و نشانه ثابت نزدیک اهمیت دارد؛ نام یک مقصد گردشگری به‌تنهایی نشانی توقف خودرو نیست. در تهران و کرج نیز جهت بزرگراه و امکان ورود از خیابان فرعی را روشن کنید. برای حمل، دسترسی وسیله مناسب به نقطه بارگیری با امکان رسیدن خودروی سواری یکسان نیست. مسئول ساختمان یا محل می‌تواند ارتفاع ورودی، محدودیت توقف و ساعت دسترسی را مشخص کند. این جزئیات را پیش از تصمیم درباره تجهیزات و مقصد مطرح کنید تا برنامه خدمت با شرایط واقعی هماهنگ شود.</p>
       <LinkGrid label="محدوده‌های درخواست آنلاین" links={[{ title: "تهران", href: "/تهران", description: "محله، جهت بزرگراه و ورودی قابل دسترسی." }, { title: "کرج", href: "/کرج", description: "توقف شهری را از آزادراه یا ابتدای جاده چالوس جدا اعلام کنید." }, { title: "شمال؛ گیلان، مازندران و گلستان", href: "/شمال", description: "نام شهر یا محور و ورودی ویلا یا اقامتگاه." }, { title: "آزادراه تهران–شمال", href: "/roads/tehran-north", description: "نام تونل یا خروجی و جهت؛ این مسیر با جاده چالوس متفاوت است." }]} />
     </Section>
+    <OnlineRequestRecovery/>
+    <Questions title="پرسش‌های ثبت و پیگیری امداد خودرو آنلاین" items={[...onlineHubFaqs,...onlineJourneyFaqs]} />
     <Section title="هویت مجموعه و مسیر پیگیری">
       <p>خودرو چاره برند شرکت {businessFacts.legalName} است. خدمت مستقل از نمایندگی رسمی خودروساز هماهنگ می‌شود؛ برای خودروی دارای گارانتی، شرایط تعمیر و مقصد پذیرنده را با ارائه‌دهنده ضمانت کنترل کنید. پیش از تأیید، درباره دامنه کار، مسئولیت حمل و شرایط ضمانت همان خدمت سؤال کنید و شرح توافق و رسید را نگه دارید. مشخصات حقوقی، نشانی و مسیر پیگیری در صفحات زیر آمده‌اند.</p>
       <LinkGrid links={[{ title: "هویت ثبتی و جواز فعالیت", href: "/licenses" }, { title: "تماس، نشانی و پیگیری خدمت", href: "/contact" }, { title: "تیم و معرفی مجموعه", href: "/about" }]} />
     </Section>
     <Section title="شبکه امدادی و زمان اعزام"><p>{businessFacts.networkSize} در {businessFacts.coverageSummary} فعال است. {businessFacts.dispatchTime}. برای تعیین دسترسی، نشانی دقیق، جهت حرکت و وضعیت خودرو را اعلام کنید؛ اعزام با رسیدن به محل یکسان نیست.</p><p>مجموعه با پشتوانه ۱۵ سال خدمات خودرویی و ۲۵ سال پیشینه واردات فعالیت می‌کند. خرید و فروش تضمینی ۲۴ ساعته، واردات و تأمین قطعات و استعلام‌ها نیز از مسیرهای مستقل سوپر اپلیکیشن در دسترس‌اند.</p><LinkGrid links={[{ title: "همه خدمات مجموعه", href: "/services" }, { title: "مجوزها و هویت مجموعه", href: "/licenses" }, { title: "استعلام و پرداخت خودرو", href: "/vehicle-inquiries" }]} /></Section>
     <Section id="online-help" title="راهنماهای تکمیلی امداد خودرو آنلاین">
-      <p>برای آشنایی بیشتر با استفاده از اپلیکیشن امداد خودرو، راهنماهای زیر را بخوانید. در صورت نبود اینترنت، پشتیبانی تلفنی جایگزین مسیر آنلاین است؛ در موقعیت خطرناک، ایمنی سرنشینان بر استفاده از برنامه اولویت دارد.</p>
+      <p>برای تکمیل اطلاعات درخواست و پیگیری خدمت در سایت، راهنماهای مرتبط زیر را بخوانید. در صورت نبود اینترنت، پشتیبانی تلفنی جایگزین مسیر آنلاین است؛ در موقعیت خطرناک، ایمنی سرنشینان بر تکمیل فرم اولویت دارد.</p>
       <LinkGrid links={[...onlineRequestGuides.map(guide => ({ title: guide.title, href: guide.path })), ...roadsideCoordinationCluster.map(guide => ({ title: guide.title, href: guide.path })), ...onlineServiceCluster.map(guide => ({ title: guide.title, href: guide.path })), { title: "بررسی هویت امدادگر و مشخصات خدمت", href: "/guides/verify-roadside-provider" }, { title: "فاکتور و تحویل خودرو به خودروبر", href: "/blog/roadside-service-invoice-handover" }, { title: "راهنمای امداد خودرو در محل و جاده", href: "/امداد-خودرو" }, { title: "نصب اپلیکیشن امداد خودرو", href: "/app" }, { title: "راهنمای استفاده و پیگیری خدمات آنلاین", href: "/blog/online-roadside-assistance-request-guide" }, { title: "آمادگی پیش از دریافت امداد", href: "/blog/online-roadside-assistance-tehran-karaj-complete-guide" }, { title: "دریافت کمک بدون اینترنت", href: "/blog/roadside-help-without-internet" }]} />
     </Section>
-    <Questions title="پرسش‌های ثبت و پیگیری امداد خودرو آنلاین" items={onlineHubFaqs} />
+    <Section id="online-app" title="دسترسی به خدمات امداد خودرو آنلاین از اپلیکیشن">
+      <p>برای استفاده از امداد خودرو آنلاین، می‌توانید نسخه اندروید خودرو چاره را از فروشگاه‌های معرفی‌شده در بالای صفحه دریافت کنید. کاربران آیفون از وب‌اپلیکیشن در مرورگر استفاده می‌کنند و در صورت تمایل میان‌بر آن را به صفحه اصلی اضافه می‌کنند؛ این نسخه فایل نصب iOS نیست. مسیر نصب و ورود مشتریان با اپلیکیشن عضویت سفیران تفاوت دارد.</p>
+      <p>اپلیکیشن امداد خودرو چاره، دسترسی به خدمات امدادی و حمل خودرو را در یک مسیر جمع می‌کند. از نسخه اندروید یا وب‌اپ وارد شوید و خدمت متناسب با نیاز خودرو را انتخاب کنید؛ هماهنگی تعمیر در محل یا حمل به تعمیرگاه بر اساس وضعیت خودرو انجام می‌شود.</p>
+      <Link href="/app" data-app-entry="customer" className="inline-flex min-h-11 items-center font-bold text-brand-orange underline">دانلود اپلیکیشن امداد خودرو و راهنمای نسخه وب</Link>
+    </Section>
+    <nav aria-label="فهرست راهنمای جامع" className="site-container py-6"><h2 className="text-xl font-black text-ink">در این راهنمای جامع بخوانید</h2><ul className="mt-4 grid gap-3 md:grid-cols-2">{onlineReferenceGuide.map(section => <li key={section.id}><a className="font-bold text-brand-orange underline" href={`#reference-${section.id}`}>{section.title}</a></li>)}</ul><p className="mt-4 leading-8">برای شروع خدمت از فرم بالای همین صفحه استفاده کنید؛ بخش‌های زیر راهنمای انتخاب و هماهنگی هستند.</p></nav>
+    <article aria-label="راهنمای تخصصی انتخاب و هماهنگی امداد آنلاین" data-online-reference>
+      {onlineReferenceGuide.map(section => <Section key={section.id} id={`reference-${section.id}`} title={section.title}>{section.paragraphs.map((text, index) => <p key={index}>{text}</p>)}{section.detail && <><h3 className="font-black text-ink">{section.detail.title}</h3><p>{section.detail.text}</p></>}<p><Link className="font-bold text-brand-orange underline" href={section.link.href}>{section.link.title}</Link></p></Section>)}
+    </article>
+
     <Section id="product-capabilities" title="قابلیت‌های معرفی‌شده خودرو چاره و منابع مطالعه">
       <h3 className="font-black text-ink">مسیر مشتری و شبکه همکاران</h3>
       <p><Link href="/guides/khodrochare-super-app-services" className="font-bold text-brand-orange underline">معرفی خدمات سوپر اپلیکیشن؛ قطعات دارای گارانتی، کارشناسی و طرح فروش تضمینی ۲۴ ساعته</Link></p>

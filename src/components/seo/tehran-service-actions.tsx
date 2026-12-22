@@ -19,6 +19,7 @@ export function TehranServiceActions({service}:{service?:string}){
  return <Section title={action?'پیش از تأیید این خدمت چه چیزی را روشن کنیم؟':'درخواست امداد خودرو تهران؛ از انتخاب خدمت تا ثبت اطلاعات'}><div data-tehran-actions={service||'hub'}>
  {action?<ul className="list-inside list-disc space-y-3">{action.checks.map(check=><li key={check}>{check}</li>)}</ul>:<p>برای خرابی نامشخص، درخواست بررسی در محل را انتخاب کنید؛ اگر حمل لازم است، وضعیت چرخ‌ها، مدل و گیربکس و مقصد را از ابتدا مشخص کنید. ثبت اطلاعات به معنی پذیرش قطعی یا اعزام نیست؛ ظرفیت، روش خدمت، هزینه و زمان باید برای همان درخواست تأیید شوند.</p>}
  <div className="mt-5 flex flex-wrap gap-3"><Link prefetch={false} className="landing-action-primary" href={action?.href||'/online/roadside-assistance'}>{action?.label||'ثبت درخواست امداد در تهران'}</Link>{!action&&<Link prefetch={false} className="landing-action-secondary" href="/online/flatbed-carrier">درخواست حمل با خودروبر</Link>}<Link prefetch={false} className="landing-action-secondary" href="/pricing">بررسی اجزای هزینه پیش از تأیید</Link></div>
+ <p>برای شناخت مراحل ثبت، تفاوت ثبت با اعزام و رفع ابهام ارسال، <Link href="/امداد-خودرو-آنلاین" className="font-bold underline">راهنمای امداد خودرو آنلاین و پیگیری در سایت</Link> را ببینید.</p>
  <p>برای پیگیری اختلاف در شرح کار یا مبلغ، شماره درخواست و رسید را نگه دارید و از <Link href="/support" className="font-bold underline">پشتیبانی و ثبت شکایت</Link> اقدام کنید؛ اطلاعات کارت، رمز یا کد تأیید را برای افراد ارسال نکنید.</p>
  </div></Section>;
 }

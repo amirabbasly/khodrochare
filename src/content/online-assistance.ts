@@ -1,7 +1,7 @@
 export const onlineContentRelease = { iso: "2026-10-17", label: "۲۵ مهر ۱۴۰۵" };
 export const onlinePath = "/امداد-خودرو-آنلاین";
-export const onlineTitle = "درخواست امداد خودرو آنلاین؛ یدک‌کش، مکانیک و باتری";
-export const onlineDescription = "درخواست امداد خودرو آنلاین در تهران، کرج و شمال؛ انتخاب یدک‌کش، مکانیک سیار و خدمات باتری، ثبت اطلاعات و پیگیری درخواست در سایت خودرو چاره؛ بررسی هزینه، دسترسی و ظرفیت پیش از اعزام.";
+export const onlineTitle = "امداد خودرو آنلاین؛ ثبت درخواست و پیگیری در سایت";
+export const onlineDescription = "امداد خودرو آنلاین در تهران، کرج و شمال؛ ثبت درخواست یدک‌کش، خودروبر و تعمیر در محل در سایت، بدون نصب اجباری برنامه. پیگیری درخواست و بررسی هزینه پیش از خدمت.";
 
 /** Shared by SSR service links and the local-only request brief builder. */
 export const onlineServices = [
