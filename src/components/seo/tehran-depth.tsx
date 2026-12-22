@@ -20,7 +20,10 @@ export function TehranRegionDepth({ slug }: { slug: string }) {
   return <><Section title={guide.title}><p>{guide.body}</p><LinkGrid links={[...guide.links,{title:"فهرست محله‌های تهران",href:"/تهران/neighborhoods"}]} /></Section><TehranServiceActions/></>;
 }
 export function TehranClusterLinks({ path }: { path: string }) {
+  const relatedDistricts = tehranDistricts.filter(d => d.links.some(link => link.href === path));
   const links = [
+    ...relatedDistricts.map(d => ({title: `راهنمای دسترسی منطقه ${d.number} و محدوده‌های پیرامون`, href: districtPath(d.id)})),
+    { title: "فهرست راهنمای ۲۲ منطقه تهران", href: "/تهران/districts" },
     { title: "فهرست راهنمای محله‌های تهران", href: "/تهران/neighborhoods" },
     { title: "همه خدمات و محدوده‌های تهران", href: "/تهران" },
     { title: "بررسی خرابی در محل", href: "/تهران/امداد-خودرو" },

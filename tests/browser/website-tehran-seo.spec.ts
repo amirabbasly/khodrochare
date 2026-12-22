@@ -37,3 +37,17 @@ test('all 22 numbered districts are discoverable, canonical and have access cont
  for(let i=1;i<=22;i++){const path='/تهران/districts/'+i;expect(hrefs).toContain(path);const response=await request.get(encodeURI(path));expect(response.status(),path).toBe(200);const html=await response.text();expect(html).toContain('نمودار آموزشی اطلاعات درخواست');expect(html).toContain('https://khodrochare.ir/'+encodeURIComponent('تهران')+'/districts/'+i);expect(html).toContain('/online/roadside-assistance');}
  await page.goto('/تهران/districts/17');await expect(page.locator('svg[role=img]')).toBeVisible();await expect(page.locator('h1')).toContainText('۱۷');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
 });
+test('all district decision guides and FAQs are SSR, accessible and retain phone and actions',async({page,request})=>{
+ const questions=new Set<string>();
+ for(let i=1;i<=22;i++){
+  const response=await request.get(encodeURI('/تهران/districts/'+i));const html=await response.text();
+  expect(html).toContain('data-district-decision="'+i+'"');expect(html).toContain('نه گزارش مأموریت');expect(html).toContain('FAQPage');expect(html).toContain('/pricing');expect(html).toContain('/support');
+ }
+ for(const id of ['1','12','22']){
+  await page.goto('/تهران/districts/'+id);const guide=page.locator('[data-district-decision]');await expect(guide).toHaveCount(1);await expect(guide.locator('table')).toHaveCount(1);await expect(guide.locator('thead th')).toHaveCount(3);expect(await guide.locator('table').evaluate(el=>el.scrollWidth<=el.parentElement!.clientWidth)).toBeTruthy();await expect(page.locator('h1')).toHaveCount(1);
+  const faq=page.locator('section').filter({has:page.getByRole('heading',{name:/^پرسش‌های درخواست امداد در منطقه /})});const question=faq.locator('details summary').first();questions.add(await question.innerText());await question.click();await expect(faq.locator('details[open] p').first()).toBeVisible();
+  await expect(page.locator('a[href="tel:02182801043"]').first()).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+ }
+ expect(questions.size).toBe(3);
+ await page.goto('/تهران/تجریش');await expect(page.locator('a[href="/تهران/districts/1"]').first()).toBeVisible();
+});
