@@ -5,11 +5,11 @@ import 'leaflet/dist/leaflet.css';
 import {ServiceFormIcon} from './service-form-icon';
 export type WebsiteMapPoint={latitude:string;longitude:string;label:string};
 type Kind='origin'|'destination';
-type Props={origin:WebsiteMapPoint;destination?:WebsiteMapPoint;disabled?:boolean;onPick:(kind:Kind,point:WebsiteMapPoint)=>void};
+type Props={label?:string;origin:WebsiteMapPoint;destination?:WebsiteMapPoint;disabled?:boolean;onPick:(kind:Kind,point:WebsiteMapPoint)=>void};
 const tileSources=['https://tile.openstreetmap.org/{z}/{x}/{y}.png','https://tile.openstreetmap.de/{z}/{x}/{y}.png','https://tile.openstreetmap.fr/hot/{z}/{x}/{y}.png'];
 const attribution='&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>';
 function coordinates(p:WebsiteMapPoint|undefined):[number,number]|null{if(!p?.latitude.trim()||!p.longitude.trim())return null;const lat=Number(p.latitude),lng=Number(p.longitude);return Number.isFinite(lat)&&Number.isFinite(lng)&&Math.abs(lat)<=90&&Math.abs(lng)<=180?[lat,lng]:null;}
-export function WebsiteLocationMap({origin,destination,disabled=false,onPick}:Props){
+export function WebsiteLocationMap({label,origin,destination,disabled=false,onPick}:Props){
  const container=useRef<HTMLDivElement>(null),map=useRef<LeafletMap|null>(null),markers=useRef<Partial<Record<Kind,Marker>>>({}),line=useRef<Polyline|null>(null),callbacks=useRef({onPick,disabled,origin,destination});
  const[active,setActive]=useState<Kind>('origin'),[ready,setReady]=useState(false),[error,setError]=useState(''),[tileError,setTileError]=useState(false),[attempt,setAttempt]=useState(0);
  const activeRef=useRef<Kind>('origin'),locationAttempt=useRef(0),alive=useRef(false);
@@ -55,7 +55,7 @@ export function WebsiteLocationMap({origin,destination,disabled=false,onPick}:Pr
   },cause=>{if(!alive.current||request!==locationAttempt.current)return;setLocating(false);setLocationError(cause.code===1?'دسترسی به موقعیت مکانی داده نشد. از تنظیمات مرورگر اجازه دهید یا روی نقشه بزنید.':cause.code===3?'دریافت موقعیت بیش از حد طول کشید؛ دوباره تلاش کنید یا روی نقشه بزنید.':'موقعیت دریافت نشد؛ دوباره تلاش کنید یا روی نقشه بزنید.');},{timeout:15000,maximumAge:0,enableHighAccuracy:true});
  }
  function pickCentre(){const centre=map.current?.getCenter();if(!centre||disabled)return;onPick(active,{latitude:centre.lat.toFixed(6),longitude:centre.lng.toFixed(6),label:active==='origin'?'مبدأ انتخاب‌شده روی نقشه':'مقصد انتخاب‌شده روی نقشه'});if(destination&&active==='origin'){activeRef.current='destination';setActive('destination');}}
- return <section className="website-location-map" aria-label={destination?'نقشه انتخاب مبدأ و مقصد حمل':'نقشه انتخاب موقعیت امداد'}>
+ return <section className="website-location-map" aria-label={label||(destination?'نقشه انتخاب مبدأ و مقصد حمل':'نقشه انتخاب موقعیت امداد')}>
   {destination&&<div className="website-map-tabs" role="group" aria-label="انتخاب نقطه حمل"><button type="button" aria-pressed={active==='origin'} disabled={disabled} onClick={()=>{activeRef.current='origin';setActive('origin');}}><span>۱</span>انتخاب مبدأ</button><button type="button" aria-pressed={active==='destination'} disabled={disabled} onClick={()=>{activeRef.current='destination';setActive('destination');}}><span>۲</span>انتخاب مقصد</button></div>}
   <div className="website-map-canvas" ref={container} role="region" aria-label="نقشه تعاملی؛ برای انتخاب موقعیت روی نقشه بزنید" aria-busy={!ready&&!error}/>
   {!ready&&!error&&<p role="status">در حال بارگذاری نقشه…</p>}
