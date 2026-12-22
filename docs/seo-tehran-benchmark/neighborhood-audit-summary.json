@@ -1,0 +1,19 @@
+{
+  "scope": "Local production build, sitemap-listed Tehran URLs only; not Google index, field performance or complete domain crawl",
+  "beforeUrls": 84,
+  "afterUrls": 85,
+  "errors": [],
+  "duplicateTitles": [],
+  "duplicateDescriptions": [],
+  "unlistedTehranTargets": [],
+  "readingWordCounts": {
+    "/تهران/اکباتان": 1299,
+    "/تهران/تجریش": 1322
+  },
+  "browserTestsPassed": 18,
+  "limitations": [
+    "Only sitemap-listed local production pages; not complete live crawl",
+    "Does not detect near-duplicate text, semantic repetition, all link errors, CrUX or Google index",
+    "Counts are whitespace tokens, excluding script/style/nav/action blocks; not keyword counts"
+  ]
+}

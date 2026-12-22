@@ -21,3 +21,14 @@ test('district pages have one canonical per district, unique access guidance and
  }
  await page.goto('/تهران');await expect(page.locator('a[href="/تهران/districts/1"]').first()).toBeVisible();
 });
+test('neighborhood directory exposes all 54 existing Tehran guides as server-rendered links',async({page,request})=>{
+ await page.goto('/تهران/neighborhoods');await expect(page.locator('h1')).toHaveCount(1);const links=page.locator('nav[aria-label^="محله‌های "] a');await expect(links).toHaveCount(54);const hrefs=await links.evaluateAll(nodes=>nodes.map(n=>n.getAttribute('href')!));expect(new Set(hrefs).size).toBe(54);
+ for(const href of hrefs){const response=await request.get(encodeURI(href));expect(response.status(),href).toBe(200);}
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+});
+test('Tajrish and Ekbatan contain substantial readable copy, explanatory images and service links',async({page})=>{
+ for(const slug of ['تجریش','اکباتان']){
+  await page.goto('/تهران/'+slug);const block=page.locator('[data-tehran-neighborhood-guide="'+slug+'"]');await expect(block).toHaveCount(1);const img=block.locator('img');await expect(img).toHaveAttribute('alt',/نمودار مفهومی/);await img.scrollIntoViewIfNeeded();await expect.poll(()=>img.evaluate(el=>(el as HTMLImageElement).complete&&(el as HTMLImageElement).naturalWidth>0)).toBeTruthy();
+  const words=await page.locator('main').evaluate(el=>{const copy=el.cloneNode(true) as HTMLElement;copy.querySelectorAll('script,style,nav,[data-tehran-actions]').forEach(n=>n.remove());return (copy.textContent||'').trim().split(/\s+/u).length;});expect(words).toBeGreaterThanOrEqual(1000);await expect(block.locator('a[href="/online/roadside-assistance"]')).toBeVisible();await expect(block.locator('figcaption')).toContainText('نقشه');await block.locator('figure').screenshot({path:'coverage/website-services/neighborhood-'+(slug==='تجریش'?'tajrish':'ekbatan')+'-'+test.info().project.name+'.png'});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+ }
+});

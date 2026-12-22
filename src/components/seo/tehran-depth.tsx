@@ -1,3 +1,4 @@
+import {TehranNeighborhoodGuide} from './tehran-neighborhood-guide';
 import {tehranDistricts,districtPath} from '@/content/tehran-districts';
 import {TehranServiceActions} from './tehran-service-actions';
 import { SourceList } from "./editorial-content";
@@ -16,10 +17,11 @@ export function TehranServiceDepth({ service }: { service: string }) {
 export function TehranRegionDepth({ slug }: { slug: string }) {
   const guide = tehranRegionDecisions[slug];
   if (!guide) return null;
-  return <><Section title={guide.title}><p>{guide.body}</p><LinkGrid links={guide.links} /></Section><TehranServiceActions/></>;
+  return <><Section title={guide.title}><p>{guide.body}</p><LinkGrid links={[...guide.links,{title:"فهرست محله‌های تهران",href:"/تهران/neighborhoods"}]} /></Section><TehranServiceActions/></>;
 }
 export function TehranClusterLinks({ path }: { path: string }) {
   const links = [
+    { title: "فهرست راهنمای محله‌های تهران", href: "/تهران/neighborhoods" },
     { title: "همه خدمات و محدوده‌های تهران", href: "/تهران" },
     { title: "بررسی خرابی در محل", href: "/تهران/امداد-خودرو" },
     { title: "انتخاب یدک‌کش شهری", href: "/تهران/یدک-کش" },
@@ -27,13 +29,13 @@ export function TehranClusterLinks({ path }: { path: string }) {
     { title: "نشانی در بزرگراه‌های تهران", href: "/roads/tehran-highways" },
     { title: "مرجع نرخ و محاسبه هزینه", href: "/pricing" },
   ].filter(link => link.href !== path);
-  return <Section title="مسیرهای تصمیم‌گیری در تهران"><LinkGrid label="خوشه خدمات تهران" links={links} /></Section>;
+  return <><TehranNeighborhoodGuide path={path}/><Section title="مسیرهای تصمیم‌گیری در تهران"><LinkGrid label="خوشه خدمات تهران" links={links} /></Section></>;
 }
 export function TehranLocalIdentity() {
   return <Section title="هویت ارائه‌دهنده و پیگیری خدمت تهران"><p>خودرو چاره برند شرکت {businessFacts.legalName} است. نشانی اعلام‌شده مجموعه: {businessFacts.address}. این نشانی دفتر معرفی‌شده است؛ صفحات محله‌ها نشانی شعبه یا محل استقرار زنده امدادگر نیستند. برای مراجعه حضوری، پیش از حرکت پذیرش و ساعت مراجعه را هماهنگ کنید.</p><p>تماس هماهنگی و پیگیری: <a href={`tel:${businessFacts.emergencyPhone}`} dir="ltr" className="font-bold underline">{businessFacts.emergencyPhone}</a>. شرح خدمت، اقلام مبلغ، شرایط ضمانت همان کار و رسید را نگه دارید؛ ضمانت قطعه با ضمانت اجرت یا مسئولیت حمل یکسان نیست.</p><LinkGrid links={[{ title: "هویت حقوقی و مجوز مجموعه", href: "/licenses" }, { title: "راه‌های تماس و پیگیری", href: "/contact" }, { title: "روش تدوین و اصلاح اطلاعات", href: "/editorial-policy" }]} /></Section>;
 }
 export function TehranHubDecision() {
-  return <><Section title="راهنمای مناطق شماره‌دار تهران"><p>راهنمای دسترسی منطقه را همراه با موقعیت دقیق خودرو استفاده کنید؛ شماره منطقه به‌تنهایی برای اعزام کافی نیست.</p><LinkGrid links={tehranDistricts.map(d=>({title:d.title,href:districtPath(d.id)}))}/></Section><TehranServiceActions/><Section title="از نشانه خرابی به خدمت مناسب در تهران"><p>این صفحه مرجع انتخاب خدمت و محدوده تهران است؛ لازم نیست پیش از تماس نام قطعه خراب را حدس بزنید. از نشانه شروع کنید و برای جزئیات وارد راهنمای همان خدمت شوید.</p><div className="overflow-x-auto"><table className="w-full min-w-[480px] text-right"><caption className="sr-only">انتخاب خدمت بر اساس وضعیت خودرو در تهران</caption><thead><tr><th scope="col" className="p-3">وضعیت</th><th scope="col" className="p-3">مسیر بررسی</th><th scope="col" className="p-3">نکته تعیین‌کننده</th></tr></thead><tbody>{[
+  return <><Section title="راهنمای مناطق شماره‌دار تهران"><p>راهنمای دسترسی منطقه را همراه با موقعیت دقیق خودرو استفاده کنید؛ شماره منطقه به‌تنهایی برای اعزام کافی نیست.</p><LinkGrid links={[{title:"فهرست محله‌های تهران و راهنمای دسترسی",href:"/تهران/neighborhoods"},...tehranDistricts.map(d=>({title:d.title,href:districtPath(d.id)}))]}/></Section><TehranServiceActions/><Section title="از نشانه خرابی به خدمت مناسب در تهران"><p>این صفحه مرجع انتخاب خدمت و محدوده تهران است؛ لازم نیست پیش از تماس نام قطعه خراب را حدس بزنید. از نشانه شروع کنید و برای جزئیات وارد راهنمای همان خدمت شوید.</p><div className="overflow-x-auto"><table className="w-full min-w-[480px] text-right"><caption className="sr-only">انتخاب خدمت بر اساس وضعیت خودرو در تهران</caption><thead><tr><th scope="col" className="p-3">وضعیت</th><th scope="col" className="p-3">مسیر بررسی</th><th scope="col" className="p-3">نکته تعیین‌کننده</th></tr></thead><tbody>{[
     ["خرابی نامشخص یا خاموشی", "/تهران/امداد-خودرو", "بررسی اولیه در محل", "زمان شروع، هشدار و رفتار استارت"],
     ["استارت کند یا تخلیه تکراری", "/تهران/باتری-خودرو", "تست باتری و شارژ", "تست پیش از تصمیم تعویض"],
     ["چراغ چک و اختلال عملکرد", "/تهران/دیاگ-سیار", "دیاگ و گزارش خطا", "کد خطا حکم تعویض قطعه نیست"],
