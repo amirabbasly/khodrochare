@@ -1,3 +1,4 @@
+import {tehranDistricts,districtPath} from '@/content/tehran-districts';
 import { batteryJourneys } from "@/content/battery-journeys";
 import { inquiryServices, inquiryPath, inquiryRelease } from "@/content/inquiry-services";
 import { roadsideDecisionGuides } from "@/content/roadside-decision-guides";
@@ -33,6 +34,7 @@ import { partsStoreCategories } from "@/content/parts-store";
 export default function sitemap(): MetadataRoute.Sitemap {
   const articleDates = new Map(blogPosts.map(post => [absoluteUrl(`/blog/${post.slug}`), new Date(articleModifiedAt(post))]));
   const pages: MetadataRoute.Sitemap = [
+    ...tehranDistricts.map(d => ({url:absoluteUrl(districtPath(d.id))})),
     ...batteryJourneys.map(page => ({url:absoluteUrl(page.path)})),
     ...inquiryServices.map(service => ({ url: absoluteUrl(inquiryPath(service)), lastModified: new Date(inquiryRelease) })),
     { url: absoluteUrl("/image-rights"), lastModified: new Date(companyRelease.iso) },

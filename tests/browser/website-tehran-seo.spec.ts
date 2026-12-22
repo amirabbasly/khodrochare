@@ -13,3 +13,11 @@ test('regional action block is limited to Tehran and does not leak into home or 
  await page.goto('/تهران/غرب-تهران');await expect(page.locator('[data-tehran-actions]')).toHaveCount(1);
  for(const path of ['/','/کرج','/services/mobile-mechanic']){await page.goto(path);await expect(page.locator('[data-tehran-actions]')).toHaveCount(0);}
 });
+test('district pages have one canonical per district, unique access guidance and sitemap discovery',async({page,request})=>{
+ const sitemap=await (await request.get('/sitemap.xml')).text();
+ for(const [id,word,landmark] of [['1','یک','در تجریش، محل ملاقات'],['2','دو','شهرک غرب؛ ورودی خدماتی']]){
+  const path='/تهران/districts/'+id;const result=await request.get('/'+encodeURIComponent('تهران')+'/districts/'+id);expect(result.status()).toBe(200);const html=await result.text();expect(html).toContain('منطقه '+word);expect(sitemap).toContain('/districts/'+id);
+  await page.goto(path);await expect(page.locator('h1')).toHaveCount(1);await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href','https://khodrochare.ir/'+encodeURIComponent('تهران')+'/districts/'+id);await expect(page.getByRole('heading',{name:new RegExp(landmark)})).toBeVisible();await expect(page.locator('a[href="/online/roadside-assistance"]').first()).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+ }
+ await page.goto('/تهران');await expect(page.locator('a[href="/تهران/districts/1"]').first()).toBeVisible();
+});
