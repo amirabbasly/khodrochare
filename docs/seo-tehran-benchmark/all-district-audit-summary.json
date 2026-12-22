@@ -1,0 +1,143 @@
+{
+  "scope": "Local production build, sitemap-listed Tehran URLs only; not Google index, field performance or complete domain crawl",
+  "total": 106,
+  "errors": [],
+  "duplicateTitles": [],
+  "duplicateDescriptions": [],
+  "unlistedTehranTargets": [],
+  "districtPages": [
+    {
+      "path": "/تهران/districts/1",
+      "status": 200,
+      "title": "امداد خودرو منطقه ۱ تهران؛ تجریش و نیاوران | خودرو چاره",
+      "wordsExcludingNavAndActionBlocks": 461
+    },
+    {
+      "path": "/تهران/districts/2",
+      "status": 200,
+      "title": "امداد خودرو منطقه ۲ تهران؛ سعادت‌آباد و شهرک غرب | خودرو چاره",
+      "wordsExcludingNavAndActionBlocks": 442
+    },
+    {
+      "path": "/تهران/districts/3",
+      "status": 200,
+      "title": "امداد خودرو منطقه ۳ تهران؛ ونک و میرداماد | خودرو چاره",
+      "wordsExcludingNavAndActionBlocks": 415
+    },
+    {
+      "path": "/تهران/districts/4",
+      "status": 200,
+      "title": "امداد خودرو منطقه ۴ تهران؛ حکیمیه و لویزان | خودرو چاره",
+      "wordsExcludingNavAndActionBlocks": 408
+    },
+    {
+      "path": "/تهران/districts/5",
+      "status": 200,
+      "title": "امداد خودرو منطقه ۵ تهران؛ جنت‌آباد و اکباتان | خودرو چاره",
+      "wordsExcludingNavAndActionBlocks": 414
+    },
+    {
+      "path": "/تهران/districts/6",
+      "status": 200,
+      "title": "امداد خودرو منطقه ۶ تهران؛ یوسف‌آباد و امیرآباد | خودرو چاره",
+      "wordsExcludingNavAndActionBlocks": 417
+    },
+    {
+      "path": "/تهران/districts/7",
+      "status": 200,
+      "title": "امداد خودرو منطقه ۷ تهران؛ سهروردی و هفت‌تیر | خودرو چاره",
+      "wordsExcludingNavAndActionBlocks": 414
+    },
+    {
+      "path": "/تهران/districts/8",
+      "status": 200,
+      "title": "امداد خودرو منطقه ۸ تهران؛ نارمک و دردشت | خودرو چاره",
+      "wordsExcludingNavAndActionBlocks": 413
+    },
+    {
+      "path": "/تهران/districts/9",
+      "status": 200,
+      "title": "امداد خودرو منطقه ۹ تهران؛ مهرآباد و استاد معین | خودرو چاره",
+      "wordsExcludingNavAndActionBlocks": 416
+    },
+    {
+      "path": "/تهران/districts/10",
+      "status": 200,
+      "title": "امداد خودرو منطقه ۱۰ تهران؛ سلسبیل و بریانک | خودرو چاره",
+      "wordsExcludingNavAndActionBlocks": 419
+    },
+    {
+      "path": "/تهران/districts/11",
+      "status": 200,
+      "title": "امداد خودرو منطقه ۱۱ تهران؛ منیریه و امیریه | خودرو چاره",
+      "wordsExcludingNavAndActionBlocks": 423
+    },
+    {
+      "path": "/تهران/districts/12",
+      "status": 200,
+      "title": "امداد خودرو منطقه ۱۲ تهران؛ بازار و بهارستان | خودرو چاره",
+      "wordsExcludingNavAndActionBlocks": 426
+    },
+    {
+      "path": "/تهران/districts/13",
+      "status": 200,
+      "title": "امداد خودرو منطقه ۱۳ تهران؛ پیروزی و تهران‌نو | خودرو چاره",
+      "wordsExcludingNavAndActionBlocks": 424
+    },
+    {
+      "path": "/تهران/districts/14",
+      "status": 200,
+      "title": "امداد خودرو منطقه ۱۴ تهران؛ دولاب و نبرد | خودرو چاره",
+      "wordsExcludingNavAndActionBlocks": 425
+    },
+    {
+      "path": "/تهران/districts/15",
+      "status": 200,
+      "title": "امداد خودرو منطقه ۱۵ تهران؛ مشیریه و مسعودیه | خودرو چاره",
+      "wordsExcludingNavAndActionBlocks": 426
+    },
+    {
+      "path": "/تهران/districts/16",
+      "status": 200,
+      "title": "امداد خودرو منطقه ۱۶ تهران؛ نازی‌آباد و جوادیه | خودرو چاره",
+      "wordsExcludingNavAndActionBlocks": 425
+    },
+    {
+      "path": "/تهران/districts/17",
+      "status": 200,
+      "title": "امداد خودرو منطقه ۱۷ تهران؛ فلاح و امامزاده حسن | خودرو چاره",
+      "wordsExcludingNavAndActionBlocks": 431
+    },
+    {
+      "path": "/تهران/districts/18",
+      "status": 200,
+      "title": "امداد خودرو منطقه ۱۸ تهران؛ یافت‌آباد و شادآباد | خودرو چاره",
+      "wordsExcludingNavAndActionBlocks": 423
+    },
+    {
+      "path": "/تهران/districts/19",
+      "status": 200,
+      "title": "امداد خودرو منطقه ۱۹ تهران؛ خانی‌آباد نو و عبدل‌آباد | خودرو چاره",
+      "wordsExcludingNavAndActionBlocks": 426
+    },
+    {
+      "path": "/تهران/districts/20",
+      "status": 200,
+      "title": "امداد خودرو منطقه ۲۰ تهران؛ شهرری و جوانمرد قصاب | خودرو چاره",
+      "wordsExcludingNavAndActionBlocks": 427
+    },
+    {
+      "path": "/تهران/districts/21",
+      "status": 200,
+      "title": "امداد خودرو منطقه ۲۱ تهران؛ تهرانسر و وردآورد | خودرو چاره",
+      "wordsExcludingNavAndActionBlocks": 423
+    },
+    {
+      "path": "/تهران/districts/22",
+      "status": 200,
+      "title": "امداد خودرو منطقه ۲۲ تهران؛ چیتگر و شهرک راه‌آهن | خودرو چاره",
+      "wordsExcludingNavAndActionBlocks": 428
+    }
+  ],
+  "browserTestsPassed": 21
+}

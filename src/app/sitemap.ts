@@ -35,6 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const articleDates = new Map(blogPosts.map(post => [absoluteUrl(`/blog/${post.slug}`), new Date(articleModifiedAt(post))]));
   const pages: MetadataRoute.Sitemap = [
     {url:absoluteUrl("/تهران/neighborhoods")},
+    {url:absoluteUrl("/تهران/districts")},
     ...tehranDistricts.map(d => ({url:absoluteUrl(districtPath(d.id))})),
     ...batteryJourneys.map(page => ({url:absoluteUrl(page.path)})),
     ...inquiryServices.map(service => ({ url: absoluteUrl(inquiryPath(service)), lastModified: new Date(inquiryRelease) })),
