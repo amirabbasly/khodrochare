@@ -31,6 +31,7 @@ async function handle(req:NextRequest,{params}:{params:Promise<{path:string[]}>}
  else if(p==='store/orders'){upstream=p;needsSession=true;}
  else if(path[0]==='store'&&path[1]==='orders'&&uuid.test(path[2]||'')&&((!write&&path.length===3)||(write&&path.length===4&&['checkout','cancel'].includes(path[3])))){upstream=p;needsSession=true;}
  else if(!write&&['hall/listings','hall/catalog'].includes(p)){upstream=p;}
+ else if(!write&&path[0]==='hall'&&path[1]==='listings'&&path.length===3&&uuid.test(path[2])){upstream=p;}
  else if(p==='hall/mine'){upstream=p;needsSession=true;}
  else if(path[0]==='hall'&&path[1]==='mine'&&uuid.test(path[2]||'')&&((!write&&path.length===3)||(write&&path.length===4&&['captcha','publish'].includes(path[3]))||(write&&path.length===5&&path[3]==='captcha'&&path[4]==='solve'))){upstream=p;needsSession=true;}
  else if(p==='support/tickets'){upstream=p;needsSession=true;}

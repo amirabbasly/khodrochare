@@ -150,3 +150,18 @@ html[data-theme] .website-services .website-map-pin b,html .website-services .we
 .website-services .website-map-selection{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;padding:8px 12px;background:#f6f8fb;color:#354f60;font-size:11px}
 .website-services .website-map-location-error{margin:0;padding:10px 12px;color:#922620;background:#fff1f0;font-size:12px}
 @media(max-width:700px){.website-services .website-map-actions{width:100%}.website-services .website-map-actions button{flex:1;white-space:normal}}
+.website-services.web-listing-detail{display:block;max-width:1120px}
+.web-listing-detail h1{margin:20px 0;line-height:1.8}
+.web-listing-detail h2{margin:18px 0 10px}
+.web-listing-detail nav{font-size:12px;line-height:2}
+.web-listing-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+.web-listing-main-photo{aspect-ratio:4/3;display:grid;place-items:center;background:#f6f6f6;border:1px solid #111;border-radius:18px;overflow:hidden}
+.web-listing-main-photo img{width:100%;height:100%;object-fit:contain;display:block}
+.web-listing-photo-choices{display:flex;gap:8px;flex-wrap:wrap;margin-block:10px}
+.web-listing-photo-choices button[aria-pressed=true]{outline:2px solid #ff7a00;outline-offset:2px}
+.web-listing-specs{margin:12px 0;display:grid;gap:0}
+.web-listing-specs>div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #ddd;font-size:13px}
+.web-listing-specs dd{margin:0;font-weight:700}
+.web-listing-description{white-space:pre-wrap;overflow-wrap:anywhere}
+.web-listing-detail section,.web-listing-detail aside{padding-block:16px}
+@media(max-width:700px){.web-listing-layout{grid-template-columns:1fr;gap:12px}.website-services.web-listing-detail{padding:12px}.web-listing-detail .website-service-card{padding:16px}}
