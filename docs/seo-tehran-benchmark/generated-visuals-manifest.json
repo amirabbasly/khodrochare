@@ -1,0 +1,36 @@
+{
+  "origin": "AI-generated editorial illustrations created for this release; no source photographs supplied",
+  "disclosure": "Visible Persian figcaptions state AI origin and distinguish illustration from real places, staff and missions",
+  "dimensions": {
+    "width": 1376,
+    "height": 768
+  },
+  "format": "webp",
+  "assets": [
+    {
+      "path": "/images/tehran-guides/tajrish-parking.webp",
+      "bytes": 225620,
+      "sha256": "706ed94215967bdaa7ff4e02102b220f56cc1339e35756b23ce18bd617973af6"
+    },
+    {
+      "path": "/images/tehran-guides/ekbatan-entry.webp",
+      "bytes": 187540,
+      "sha256": "37fe117d128a0d7d57b5ae3af32cfd958e236e227ae0d23ed6b848a70af65567"
+    },
+    {
+      "path": "/images/tehran-guides/chitgar-tower-access.webp",
+      "bytes": 190556,
+      "sha256": "247cfe2807a990da9afc3b04c62cc61f02d0f08d12a2f101989b29088e500860"
+    },
+    {
+      "path": "/images/tehran-guides/tehran-roadside-location.webp",
+      "bytes": 152932,
+      "sha256": "a8f397e1336d07a8d80717badcfaabe404c7228d2e7f2f47339860e94de2f76d"
+    },
+    {
+      "path": "/images/tehran-guides/mobile-inspection.webp",
+      "bytes": 127262,
+      "sha256": "5cad708743c11dd2b9cc2debdbd4e101f78d611b50f09358ec837172ac189875"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "scope": "Existing isolated QA production overlay, not the historically dirty root tree or live deployment",
+  "auditedURLs": 108,
+  "errors": [],
+  "duplicateTitles": [],
+  "duplicateDescriptions": [],
+  "unlistedTehranTargets": [],
+  "newIllustrations": 5,
+  "originalWebpBytes": 883910,
+  "illustratedPages": [
+    "/امداد-خودرو",
+    "/تهران",
+    "/تهران/اکباتان",
+    "/تهران/تجریش",
+    "/تهران/چیتگر",
+    "/تهران/دریاچه-چیتگر",
+    "/تهران/شهرک-راه-آهن",
+    "/تهران/districts/1",
+    "/تهران/districts/10",
+    "/تهران/districts/11",
+    "/تهران/districts/12",
+    "/تهران/districts/13",
+    "/تهران/districts/14",
+    "/تهران/districts/15",
+    "/تهران/districts/16",
+    "/تهران/districts/17",
+    "/تهران/districts/18",
+    "/تهران/districts/19",
+    "/تهران/districts/2",
+    "/تهران/districts/20",
+    "/تهران/districts/21",
+    "/تهران/districts/22",
+    "/تهران/districts/3",
+    "/تهران/districts/4",
+    "/تهران/districts/5",
+    "/تهران/districts/6",
+    "/تهران/districts/7",
+    "/تهران/districts/8",
+    "/تهران/districts/9"
+  ],
+  "build": "passed",
+  "typecheck": "passed",
+  "targetedLint": "passed",
+  "targetedUnitTests": {
+    "passed": 8,
+    "failed": 0
+  },
+  "browserTests": {
+    "passed": 66,
+    "failed": 0,
+    "viewports": [
+      "390x900",
+      "768x1000",
+      "1440x1000"
+    ]
+  },
+  "additionalLegacyOnlineHubTest": {
+    "passed": 2,
+    "failed": 1,
+    "reason": "Existing article lastModified assertion mismatches historical QA data; unrelated dates and historical test left untouched"
+  },
+  "liveDeploymentVerified": false
+}

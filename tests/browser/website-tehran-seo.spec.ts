@@ -28,8 +28,8 @@ test('neighborhood directory exposes all 54 existing Tehran guides as server-ren
 });
 test('Tajrish and Ekbatan contain substantial readable copy, explanatory images and service links',async({page})=>{
  for(const slug of ['تجریش','اکباتان']){
-  await page.goto('/تهران/'+slug);const block=page.locator('[data-tehran-neighborhood-guide="'+slug+'"]');await expect(block).toHaveCount(1);const img=block.locator('img');await expect(img).toHaveAttribute('alt',/نمودار مفهومی/);await img.scrollIntoViewIfNeeded();await expect.poll(()=>img.evaluate(el=>(el as HTMLImageElement).complete&&(el as HTMLImageElement).naturalWidth>0)).toBeTruthy();
-  const words=await page.locator('main').evaluate(el=>{const copy=el.cloneNode(true) as HTMLElement;copy.querySelectorAll('script,style,nav,[data-tehran-actions]').forEach(n=>n.remove());return (copy.textContent||'').trim().split(/\s+/u).length;});expect(words).toBeGreaterThanOrEqual(1000);await expect(block.locator('a[href="/online/roadside-assistance"]')).toBeVisible();await expect(block.locator('figcaption')).toContainText('نقشه');await block.locator('figure').screenshot({path:'coverage/website-services/neighborhood-'+(slug==='تجریش'?'tajrish':'ekbatan')+'-'+test.info().project.name+'.png'});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+  await page.goto('/تهران/'+slug);const block=page.locator('[data-tehran-neighborhood-guide="'+slug+'"]');await expect(block).toHaveCount(1);const img=block.locator('img[alt^="نمودار مفهومی"]');await expect(img).toHaveAttribute('alt',/نمودار مفهومی/);await img.scrollIntoViewIfNeeded();await expect.poll(()=>img.evaluate(el=>(el as HTMLImageElement).complete&&(el as HTMLImageElement).naturalWidth>0)).toBeTruthy();
+  const words=await page.locator('main').evaluate(el=>{const copy=el.cloneNode(true) as HTMLElement;copy.querySelectorAll('script,style,nav,[data-tehran-actions]').forEach(n=>n.remove());return (copy.textContent||'').trim().split(/\s+/u).length;});expect(words).toBeGreaterThanOrEqual(1000);await expect(block.locator('a[href="/online/roadside-assistance"]')).toBeVisible();await expect(block.locator('figcaption').first()).toContainText('نقشه');await block.locator('figure').first().screenshot({path:'coverage/website-services/neighborhood-'+(slug==='تجریش'?'tajrish':'ekbatan')+'-'+test.info().project.name+'.png'});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
  }
 });
 test('all 22 numbered districts are discoverable, canonical and have access content and an educational illustration',async({page,request})=>{
@@ -50,4 +50,25 @@ test('all district decision guides and FAQs are SSR, accessible and retain phone
  }
  expect(questions.size).toBe(3);
  await page.goto('/تهران/تجریش');await expect(page.locator('a[href="/تهران/districts/1"]').first()).toBeVisible();
+});
+test('editorial art adds multiple relevant, lazy images without changing home or landing heroes',async({page,request})=>{
+ const sitemap=await(await request.get('/sitemap.xml')).text();for(const name of ['tajrish-parking','ekbatan-entry','chitgar-tower-access','tehran-roadside-location','mobile-inspection']){expect(sitemap).toContain('/images/tehran-guides/'+name+'.webp');expect((await request.get('/images/tehran-guides/'+name+'.webp')).status()).toBe(200);}
+ for(const [path,key] of [['/تهران','location'],['/امداد-خودرو','inspection'],['/تهران/تجریش','tajrish'],['/تهران/اکباتان','ekbatan'],['/تهران/چیتگر','chitgar'],['/تهران/districts/22','chitgar']]){
+  await page.goto(path);const figures=page.locator('figure[data-tehran-visual]');await expect(figures).toHaveCount(2);await expect(page.locator('figure[data-tehran-visual="'+key+'"]')).toHaveCount(1);await expect(page.locator('h1')).toHaveCount(1);
+  for(const figure of await figures.all()){
+   const img=figure.locator('img');await expect(img).toHaveAttribute('loading','lazy');await expect(img).toHaveAttribute('width','1376');await expect(img).toHaveAttribute('height','768');await expect(img).toHaveAttribute('alt',/^تصویرسازی/);await expect(figure.locator('figcaption')).toContainText('هوش مصنوعی');await img.scrollIntoViewIfNeeded();await expect.poll(()=>img.evaluate(el=>(el as HTMLImageElement).complete&&(el as HTMLImageElement).naturalWidth>0)).toBeTruthy();
+  }
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+ }
+ for(let i=1;i<=22;i++){const html=await(await request.get(encodeURI('/تهران/districts/'+i))).text();expect((html.match(/data-tehran-visual=/g)||[]).length).toBe(2);}
+ await page.goto('/');await expect(page.locator('[data-tehran-visual]')).toHaveCount(0);
+});
+test('public roadside text and FAQ match real website registration and conditional safety',async({page})=>{
+ await page.addLocatorHandler(page.locator('.web-service-notice[open]'),async()=>page.locator('.web-service-notice[open]').getByRole('button',{name:'فهمیدم',exact:true}).click());
+ for(const path of ['/امداد-خودرو','/امداد-خودرو-آنلاین']){
+  await page.goto(path);const main=page.locator('main');await expect(main).toContainText('دریافت‌نکردن پاسخ به معنی ثبت‌نشدن سفارش نیست');await expect(main).not.toContainText('وقتی اتصال پذیرش فعال نیست');await expect(main).not.toContainText('از دکمه شروع درخواست وارد app.khodrochare.ir شوید');
+  const faq=page.locator('details').filter({has:page.getByText('از کجا بفهمم درخواست آنلاین ثبت شده است؟',{exact:true})});await expect(faq).toHaveCount(1);await faq.locator('summary').click();await expect(faq.locator('p')).toContainText('پاسخ معتبر سرور');
+  const schemas=await page.locator('script[type="application/ld+json"]').allTextContents();expect(schemas.join(' ')).toContain('از کجا بفهمم درخواست آنلاین ثبت شده است؟');
+ }
+ await page.goto('/امداد-خودرو');await expect(page.locator('main')).not.toContainText('استاندارد خودروهای اتوماتیک، تصادفی و چهارچرخ محرک');const safety=page.locator('details').filter({has:page.getByText('اگر وسط بزرگراه خراب شدیم چه کنیم؟',{exact:true})});await safety.locator('summary').click();await expect(safety.locator('p')).toContainText('وارد مسیر عبور نشوید');await expect(page.locator('a[href="/online/roadside-assistance"]').first()).toBeAttached();
 });

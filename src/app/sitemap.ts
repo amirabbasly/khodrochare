@@ -1,3 +1,4 @@
+import {tehranEditorialVisuals,tehranVisualsForPath} from '@/content/tehran-editorial-visuals';
 import {tehranDistricts,districtPath} from '@/content/tehran-districts';
 import { batteryJourneys } from "@/content/battery-journeys";
 import { inquiryServices, inquiryPath, inquiryRelease } from "@/content/inquiry-services";
@@ -129,10 +130,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     if (intentUpdatedPaths.has(path)) return { ...page, lastModified: new Date(intentRelease.iso) };
     if (growthUpdatedPaths.has(path)) return { ...page, lastModified: new Date(growthUpdatedAt) };
     return page;
-  }).map(page => {
+  }).map((page: MetadataRoute.Sitemap[number]) => {
     const path = decodeURIComponent(new URL(page.url).pathname);
     if (companyUpdatedPaths.has(path)) return { ...page, lastModified: new Date(searchOpportunityGuides[path]?.lastModified ?? companyRelease.iso) };
     if (articleDates.has(page.url)) return { ...page, lastModified: articleDates.get(page.url)! };
     return page;
+  }).map((page: MetadataRoute.Sitemap[number]) => {
+    const path = decodeURIComponent(new URL(page.url).pathname);
+    const visuals = tehranVisualsForPath(path).map(name => absoluteUrl('/images/tehran-guides/'+tehranEditorialVisuals[name].file+'.webp'));
+    return visuals.length ? {...page, images: [...new Set([...(page.images ?? []), ...visuals])]} : page;
   });
 }
