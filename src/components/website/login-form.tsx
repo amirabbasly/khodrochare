@@ -1,0 +1,28 @@
+'use client';
+import Image from 'next/image';
+import Link from 'next/link';
+import {useEffect,useRef,useState,type FormEvent} from 'react';
+import {websiteApi} from './api';
+import {digits,safeWebsiteReturn} from '@/lib/website/validation';
+import {ServiceFormIcon} from './service-form-icon';
+import './website-services.css';
+type Challenge={challengeId:string;expiresInSeconds:number;retryAfterSeconds:number};
+function normalizePhone(value:string){const n=digits(value).replace(/\D/g,'');return n.startsWith('0098')?'0'+n.slice(4):n.startsWith('98')?'0'+n.slice(2):n.length===10&&n.startsWith('9')?'0'+n:n;}
+export function WebsiteLogin(){
+ const[phone,setPhone]=useState(''),[code,setCode]=useState(''),[challenge,setChallenge]=useState<Challenge|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[retryAt,setRetryAt]=useState(0),[expiresAt,setExpiresAt]=useState(0),[now,setNow]=useState(0);
+ const lock=useRef(false),input=useRef<HTMLInputElement>(null),alive=useRef(false);
+ useEffect(()=>{alive.current=true;return()=>{alive.current=false;};},[]);
+ useEffect(()=>{if(!challenge)return;input.current?.focus();const timer=setInterval(()=>setNow(Date.now()),1000);return()=>clearInterval(timer);},[challenge]);
+ const seconds=Math.max(0,Math.ceil((retryAt-now)/1000)),expired=!!challenge&&now>=expiresAt;
+ async function send(){if(lock.current||challenge&&seconds>0)return;const normalized=normalizePhone(phone);if(!/^09\d{9}$/.test(normalized)){setError('شماره همراه معتبر وارد کنید.');input.current?.focus();return;}lock.current=true;setBusy(true);setError('');try{
+  // The app deliberately uses REGISTER for unified sign-in/sign-up. The server
+  // verifies ownership first, then reuses the customer or creates a new one.
+  const value=await websiteApi<Challenge>('auth/request',{phone:normalized,purpose:'REGISTER'});
+  if(!value.challengeId||!Number.isFinite(value.expiresInSeconds)||value.expiresInSeconds<=0||!Number.isFinite(value.retryAfterSeconds)||value.retryAfterSeconds<0)throw Error('پاسخ ارسال کد معتبر نیست؛ دوباره تلاش کنید.');
+  if(!alive.current)return;const time=Date.now();setPhone(normalized);setCode('');setChallenge(value);setNow(time);setRetryAt(time+value.retryAfterSeconds*1000);setExpiresAt(time+value.expiresInSeconds*1000);
+ }catch(e){if(alive.current)setError(e instanceof Error?e.message:'کد ارسال نشد.');}finally{lock.current=false;if(alive.current)setBusy(false);}}
+ async function submit(event:FormEvent){event.preventDefault();if(!challenge){await send();return;}if(lock.current)return;if(expired){setError('اعتبار کد تمام شده است؛ کد تازه دریافت کنید.');return;}if(!/^\d{6}$/.test(code)){setError('کد تأیید ۶ رقمی را وارد کنید.');input.current?.focus();return;}lock.current=true;setBusy(true);setError('');try{await websiteApi('auth/verify',{challengeId:challenge.challengeId,code,remember:true});if(alive.current)window.location.assign(safeWebsiteReturn(new URLSearchParams(location.search).get('next')));}catch(e){if(alive.current)setError(e instanceof Error?e.message:'کد تأیید نشد.');}finally{lock.current=false;if(alive.current)setBusy(false);}}
+ return <section className="website-services web-login" aria-labelledby="website-login-title"><div className="website-service-card web-login-card"><Link href="/" className="web-login-logo" aria-label="خانه خودرو چاره"><Image src="/images/khodrochare-brand-wordmark-dark.webp" alt="خودرو چاره" width={210} height={82} priority/></Link><div className="web-login-progress" aria-label={challenge?'مرحله دوم: تأیید شماره':'مرحله اول: شماره همراه'}><span data-active="true"/><span data-active={!!challenge}/></div><div className="web-login-icon"><ServiceFormIcon name={challenge?'shield':'phone'} size={28}/></div><p className="web-login-kicker">ورود امن به خودرو چاره</p><h1 id="website-login-title">{challenge?'کد تأیید را وارد کن':'ورود / ثبت‌نام با کد تأیید'}</h1><p className="web-login-description">{challenge?'کد پیامک‌شده به شماره همراهت را وارد کن.':'شماره همراهت را وارد کن؛ پس از تأیید کد وارد حسابت می‌شوی یا حسابت ساخته می‌شود.'}</p><form onSubmit={submit} noValidate><fieldset disabled={busy}>
+ {!challenge?<label htmlFor="web-login-phone">شماره همراه<input ref={input} id="web-login-phone" type="tel" dir="ltr" inputMode="tel" autoComplete="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" maxLength={18} value={phone} onChange={e=>{setPhone(digits(e.target.value));setError('');}} required/></label>:<><div className="web-login-phone-summary"><bdi>{phone}</bdi><button className="website-secondary" type="button" onClick={()=>{setChallenge(null);setCode('');setError('');setTimeout(()=>input.current?.focus(),0);}}>ویرایش شماره</button></div><label htmlFor="web-login-code">کد تأیید<input ref={input} id="web-login-code" dir="ltr" inputMode="numeric" autoComplete="one-time-code" placeholder="کد ۶ رقمی" value={code} onChange={e=>{setCode(digits(e.target.value).replace(/\D/g,'').slice(0,6));setError('');}} maxLength={6} pattern="[0-9]{6}" required/></label><p className="web-login-help">{expired?'اعتبار کد تمام شده است.':'کد تأیید را در اختیار دیگران نگذارید.'}</p><button className="website-secondary web-login-resend" type="button" disabled={seconds>0||busy} onClick={()=>void send()}>{seconds>0?`ارسال دوباره کد (${seconds.toLocaleString('fa-IR')} ثانیه)`:'ارسال دوباره کد'}</button></>}
+ {error&&<p className="website-error" role="alert">{error}</p>}<button className="web-login-submit" type="submit" disabled={busy||expired} aria-busy={busy}><span>{busy?'در حال بررسی…':challenge?'تأیید و ورود':'دریافت کد تأیید'}</span><ServiceFormIcon name="arrow" size={20}/></button></fieldset></form><p className="web-login-security"><ServiceFormIcon name="shield" size={16}/>ورود فقط با تأیید شماره همراه شما</p></div></section>;
+}

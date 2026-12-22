@@ -39,3 +39,31 @@ html body .web-support{grid-template-columns:minmax(0,1fr);max-width:900px}
 html[data-theme] body :is(.landing-surface,.home-landing) :is([class*="bg-"],button,.web-action-link,.landing-action-primary,.landing-action-secondary,.chareh-header-request){background-image:none!important}
 html[data-theme] body .website-services button{border:1px solid #111!important}
 html[data-theme] body :is(.landing-surface,.home-landing) :focus-visible{outline-color:#111}
+/* Orange is the app's action colour; light-only refers to the page surfaces. */
+html[data-theme] body :is(.landing-surface,.home-landing) :is(.website-services button:not(.website-secondary),.landing-action-primary,.chareh-header-request,a.bg-brand-orange,.web-action-link){background-color:#ff7a00!important;background-image:none!important;color:#111!important;border-color:#111!important}
+html[data-theme] body .website-services .website-map-tabs button{background:#fff!important}
+html[data-theme] body .website-services .website-map-tabs button[aria-pressed=true]{background:#ff7a00!important}
+/* A full-size image shade must never become an opaque white surface. */
+html[data-theme] body :is(.landing-surface,.home-landing) .service-image-overlay{background-color:transparent!important;background-image:linear-gradient(to top,rgba(0,0,0,.12),transparent 55%)!important;pointer-events:none}
+html body .website-services.web-login{display:block;max-width:540px;margin:36px auto;padding:20px;background:transparent!important}
+html body .web-login .web-login-card{padding:32px;border-radius:26px;border:1px solid #dedede!important;box-shadow:0 18px 60px #0000000a}
+.web-login-logo{display:flex;justify-content:center;margin:0 auto 24px;width:fit-content}
+.web-login-logo img{width:180px;height:auto}
+.web-login-progress{display:flex;gap:7px;max-width:92px;margin:0 auto 26px}
+.web-login-progress span{flex:1;height:4px;border-radius:4px;background:#e6e6e6}
+.web-login-progress span[data-active=true]{background:#ff7a00}
+.web-login-icon{display:grid;place-items:center;width:62px;height:62px;border-radius:20px;margin:0 auto 18px;background:#fff2e5;border:1px solid #ffcf9b}
+.web-login :is(h1,.web-login-description,.web-login-kicker,.web-login-security){text-align:center}
+.website-services.web-login h1{font-size:23px;line-height:1.8;margin:8px 0}
+.website-services.web-login .web-login-description{font-size:13px;line-height:2.1;margin-bottom:24px}
+.website-services.web-login .web-login-kicker{font-size:11px;margin:0;font-weight:700}
+.web-login fieldset{border:0;margin:0;padding:0;min-width:0}
+.website-services.web-login label{font-weight:700;font-size:13px;gap:12px}
+.website-services.web-login input{min-height:58px;border-radius:14px;border:1px solid #aaa;font-size:20px;letter-spacing:2px;text-align:center}
+.website-services.web-login input::placeholder{font-size:16px;letter-spacing:1px}
+.website-services.web-login .web-login-submit{display:flex;width:100%;min-height:54px;align-items:center;justify-content:space-between;border-radius:14px;margin-top:20px}
+.web-login-phone-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #ddd;border-radius:14px;padding:10px 14px;margin-bottom:20px}
+.website-services.web-login .web-login-phone-summary button{margin:0;min-height:40px;padding:8px;font-size:11px}
+.website-services.web-login .web-login-resend{width:100%;margin:0;font-size:12px}
+.web-login-security{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:24px!important;font-size:11px!important}
+@media(max-width:600px){html body .website-services.web-login{margin:18px auto;padding:16px}html body .web-login .web-login-card{padding:24px 20px}.website-services.web-login h1{font-size:21px}}

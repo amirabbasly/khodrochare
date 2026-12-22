@@ -576,5 +576,14 @@
     "browserTestsPassed": 93,
     "unitTestsPassed": 26,
     "productionTicketCreationVerified": false
+  },
+  "latestLoginUxFix": {
+    "unifiedOtpPurpose": "REGISTER",
+    "separateLoginRegisterSelector": false,
+    "serviceImageOverlayFixed": true,
+    "primaryActionColor": "#FF7A00",
+    "browserTestsPassed": 105,
+    "unitTestsPassed": 26,
+    "liveSmsOrAccountCreationVerified": false
   }
 }
