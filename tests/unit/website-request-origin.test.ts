@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {NextRequest} from 'next/server';
+import {isAllowedWebsiteOrigin} from '../../src/lib/website/request-origin';
+import {POST} from '../../src/app/api/website/[...path]/route';
+import {POST as upload} from '../../src/app/api/website-hall-photo/[id]/route';
+const context={params:Promise.resolve({path:['auth','request']})};
+function request(origin?:string){return new NextRequest('http://localhost:3000/api/website/auth/request',{method:'POST',headers:{'content-type':'application/json',...(origin?{origin}:{})},body:JSON.stringify({phone:'09123456789',purpose:'REGISTER'})});}
+test('public HTTPS origins reach OTP upstream behind an internal HTTP reverse proxy',async()=>{const old=globalThis.fetch;let calls=0;globalThis.fetch=async(url,options)=>{calls++;assert.equal(String(url),'https://api.khodrochare.ir/api/v1/auth/customers/otp/request');assert.deepEqual(JSON.parse(String(options?.body)),{phone:'09123456789',purpose:'REGISTER'});return Response.json({challengeId:'challenge',expiresInSeconds:300,retryAfterSeconds:60});};try{for(const origin of ['https://khodrochare.ir','https://www.khodrochare.ir'])assert.equal((await POST(request(origin),context)).status,200);assert.equal(calls,2);}finally{globalThis.fetch=old;}});
+test('missing, opaque, lookalike and forged forwarded origins stay blocked for OTP and uploads',async()=>{for(const origin of [undefined,'null','https://evil.invalid','https://khodrochare.ir.evil.invalid','http://khodrochare.ir']){const req=request(origin);req.headers.set('x-forwarded-host','evil.invalid');req.headers.set('x-forwarded-proto','https');assert.equal(isAllowedWebsiteOrigin(req),false);assert.equal((await POST(req,context)).status,403);assert.equal((await upload(request(origin),{params:Promise.resolve({id:'e067fb22-bfc2-459f-9327-a7d453a08c8a'})})).status,403);}assert.equal((await upload(request('https://khodrochare.ir'),{params:Promise.resolve({id:'e067fb22-bfc2-459f-9327-a7d453a08c8a'})})).status,401);});

@@ -61,9 +61,14 @@ html body .web-login .web-login-card{padding:32px;border-radius:26px;border:1px 
 .website-services.web-login label{font-weight:700;font-size:13px;gap:12px}
 .website-services.web-login input{min-height:58px;border-radius:14px;border:1px solid #aaa;font-size:20px;letter-spacing:2px;text-align:center}
 .website-services.web-login input::placeholder{font-size:16px;letter-spacing:1px}
-.website-services.web-login .web-login-submit{display:flex;width:100%;min-height:54px;align-items:center;justify-content:space-between;border-radius:14px;margin-top:20px}
+.website-services.web-login .web-login-submit{display:flex;width:100%;min-height:54px;align-items:center;justify-content:center;border-radius:14px;margin-top:20px}
 .web-login-phone-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #ddd;border-radius:14px;padding:10px 14px;margin-bottom:20px}
 .website-services.web-login .web-login-phone-summary button{margin:0;min-height:40px;padding:8px;font-size:11px}
 .website-services.web-login .web-login-resend{width:100%;margin:0;font-size:12px}
 .web-login-security{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:24px!important;font-size:11px!important}
 @media(max-width:600px){html body .website-services.web-login{margin:18px auto;padding:16px}html body .web-login .web-login-card{padding:24px 20px}.website-services.web-login h1{font-size:21px}}
+
+/* Keep action text at the exact button center, independent of the trailing icon. */
+.website-services .web-request-submit,.website-services.web-login .web-login-submit{position:relative;justify-content:center;align-items:center;text-align:center;padding-inline:48px}
+.website-services .web-request-submit>.web-service-icon,.website-services.web-login .web-login-submit>.web-service-icon{position:absolute;inset-inline-end:18px}
+.website-services .web-action-link{justify-content:center;align-items:center;text-align:center}

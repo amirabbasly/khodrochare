@@ -1,3 +1,4 @@
+import {isAllowedWebsiteOrigin} from '@/lib/website/request-origin';
 import {NextRequest,NextResponse} from 'next/server';
 import {randomBytes} from 'node:crypto';
 import {validServiceRequest,type RequestKind} from '@/lib/website/service-catalog';
@@ -9,11 +10,7 @@ const noStore={'Cache-Control':'private, no-store','Referrer-Policy':'no-referre
 const failure=(message:string,status:number)=>NextResponse.json({error:message},{status,headers:noStore});
 async function handle(req:NextRequest,{params}:{params:Promise<{path:string[]}>}){
  const {path}=await params,p=path.join('/'),write=req.method==='POST';
- const allowed=new Set((process.env.WEBSITE_ALLOWED_ORIGINS||'').split(',').map(x=>x.trim()).filter(Boolean));
- allowed.add(new URL(req.url).origin);
- // Host is compared, not forwarded to the backend. Cross-origin cookie mutations fail closed.
- const origin=req.headers.get('origin');
- if(write&&(!origin||!allowed.has(origin)))return failure('مبدأ درخواست مجاز نیست.',403);
+ if(write&&!isAllowedWebsiteOrigin(req))return failure('مبدأ درخواست مجاز نیست.',403);
  if(write&&!req.headers.get('content-type')?.startsWith('application/json'))return failure('نوع درخواست معتبر نیست.',415);
  let upstreamMethod=req.method;
  let upstream='',needsSession=false,guestId:string|undefined;

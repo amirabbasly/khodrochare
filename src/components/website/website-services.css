@@ -54,7 +54,7 @@
 .website-services .web-service-options .web-check>.web-service-icon{margin-inline-start:auto;order:3;color:#d98b55}
 .website-services .web-inline-notice{padding:13px 15px;border-radius:13px;background:#f5f8fa;color:#546f80;font-size:12px;line-height:2}
 .web-inline-notice>.web-service-icon{color:#e6813b;margin-inline-end:7px}
-.website-services .web-request-submit{width:100%;justify-content:space-between;margin-top:12px;padding:14px 20px;min-height:54px;font-weight:800}
+.website-services .web-request-submit{width:100%;justify-content:center;margin-top:12px;padding:14px 20px;min-height:54px;font-weight:800}
 .web-service-workflow .web-request-support{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;padding:18px 4px 0;color:#738895;font-size:11px;line-height:1.9}
 .web-request-support>span,.web-request-support>a{display:inline-flex;gap:7px;align-items:center;color:inherit;text-decoration:none!important}
 .web-request-support .web-service-icon{color:#e58b4d;width:17px;height:17px}

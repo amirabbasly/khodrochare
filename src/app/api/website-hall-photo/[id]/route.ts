@@ -1,11 +1,11 @@
+import {isAllowedWebsiteOrigin} from '@/lib/website/request-origin';
 import {NextRequest,NextResponse} from 'next/server';
 import {uuidPattern} from '@/lib/website/service-catalog';
 export const runtime='nodejs';
 const headers={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'};
 const fail=(error:string,status:number)=>NextResponse.json({error},{status,headers});
 export async function POST(req:NextRequest,{params}:{params:Promise<{id:string}>}){
- const allowed=new Set((process.env.WEBSITE_ALLOWED_ORIGINS||'').split(',').map(x=>x.trim()).filter(Boolean));allowed.add(req.nextUrl.origin);
- if(!req.headers.get('origin')||!allowed.has(req.headers.get('origin')!))return fail('مبدأ درخواست مجاز نیست.',403);
+ if(!isAllowedWebsiteOrigin(req))return fail('مبدأ درخواست مجاز نیست.',403);
  const token=req.cookies.get('kc_web_session')?.value;if(!token)return fail('برای بارگذاری وارد حساب شوید.',401);
  const{id}=await params;if(!uuidPattern.test(id))return fail('شناسه آگهی معتبر نیست.',400);
  const size=Number(req.headers.get('content-length'));if(!size||size>6*1024*1024)return fail('تصویر باید کمتر از ۵ مگابایت باشد.',413);

@@ -18,3 +18,10 @@ test('wrong OTP stays on code stage and resend uses a fresh server challenge',as
 test('service photo is loaded and never covered by an opaque light-theme overlay',async({page})=>{
  await page.addLocatorHandler(page.locator('.web-service-notice[open]'),async()=>page.getByRole('button',{name:'فهمیدم',exact:true}).click());await page.goto('/services/roadside-assistance');const shade=page.locator('.service-image-overlay');await expect(shade).toHaveCSS('background-color','rgba(0, 0, 0, 0)');const image=shade.locator('..').locator('img').first();await expect(image).toBeVisible();await expect.poll(()=>image.evaluate(e=>(e as HTMLImageElement).complete&&(e as HTMLImageElement).naturalWidth>0)).toBeTruthy();await expect(page.locator('.web-request-submit')).toHaveCSS('background-color','rgb(255, 122, 0)');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
 });
+
+test('primary action text is centered and homepage shortcuts open forms directly',async({page})=>{
+ for(const path of ['/login','/online/roadside-assistance']){
+  await page.goto(path);const button=page.locator('.web-login-submit,.web-request-submit').first();await expect(button).toBeVisible();const delta=await button.evaluate(el=>{const b=el.getBoundingClientRect(),t=el.querySelector('span')!.getBoundingClientRect();return Math.abs((b.left+b.right-t.left-t.right)/2);});expect(delta).toBeLessThan(2);
+ }
+ await page.goto('/');await expect(page.locator('.chareh-market-tabs').getByRole('link',{name:'ثبت آگهی رایگان',exact:true})).toHaveAttribute('href','/online/create-listing');await page.locator('.chareh-market-tabs').getByRole('link',{name:'ثبت آگهی رایگان',exact:true}).click();await expect(page).toHaveURL('/online/create-listing');await expect(page.getByLabel('برند',{exact:true})).toBeVisible();
+});
