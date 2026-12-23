@@ -1,4 +1,4 @@
-import { webServicePath, webLoginPath } from "@/lib/web-services";
+import {publicServiceRequestPath} from '@/content/business-answer-profile';
 import { siteUrl } from "./metadata";
 import { businessFacts } from "@/content/business";
 
@@ -52,6 +52,7 @@ export const organizationSchema = {
   areaServed: servedCities,
   serviceArea: servedCities,
   knowsAbout: [...businessFacts.services, "امداد خودرو آنلاین"],
+  subjectOf: { "@type": "WebPage", "@id": `${siteUrl}/facts#webpage`, url: `${siteUrl}/facts` },
   slogan: "یک حساب؛ خدمات کامل خودرو",
   hasOfferCatalog: {
     "@type": "OfferCatalog",
@@ -108,7 +109,7 @@ export function serviceSchema({ name, description, path, area, image, category =
     areaServed,
     availableChannel: {
       "@type": "ServiceChannel",
-      serviceUrl: `${siteUrl}${webLoginPath(webServicePath(path) ?? "/panel/home")}`,
+      serviceUrl: `${siteUrl}${encodeURI(publicServiceRequestPath(path))}`,
       servicePhone: { "@type": "ContactPoint", telephone: `+98${businessFacts.emergencyPhone.slice(1)}`, contactType: "emergency", availableLanguage: ["fa"] },
       availableLanguage: ["fa"],
     },

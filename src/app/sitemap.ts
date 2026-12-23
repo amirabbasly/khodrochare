@@ -35,6 +35,7 @@ import { partsStoreCategories } from "@/content/parts-store";
 export default function sitemap(): MetadataRoute.Sitemap {
   const articleDates = new Map(blogPosts.map(post => [absoluteUrl(`/blog/${post.slug}`), new Date(articleModifiedAt(post))]));
   const pages: MetadataRoute.Sitemap = [
+    {url:absoluteUrl("/facts")},
     {url:absoluteUrl("/تهران/neighborhoods")},
     {url:absoluteUrl("/تهران/districts")},
     ...tehranDistricts.map(d => ({url:absoluteUrl(districtPath(d.id))})),
