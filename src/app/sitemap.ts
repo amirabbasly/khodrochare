@@ -1,3 +1,5 @@
+import {serviceDetailGuides} from '@/content/service-detail-guides';
+import {marketIntents,marketIntentPath} from '@/content/market-growth';
 import {tehranEditorialVisuals,tehranVisualsForPath} from '@/content/tehran-editorial-visuals';
 import {tehranDistricts,districtPath} from '@/content/tehran-districts';
 import { batteryJourneys } from "@/content/battery-journeys";
@@ -35,6 +37,8 @@ import { partsStoreCategories } from "@/content/parts-store";
 export default function sitemap(): MetadataRoute.Sitemap {
   const articleDates = new Map(blogPosts.map(post => [absoluteUrl(`/blog/${post.slug}`), new Date(articleModifiedAt(post))]));
   const pages: MetadataRoute.Sitemap = [
+    ...serviceDetailGuides.map(item=>({url:absoluteUrl(item.path)})),
+    ...marketIntents.map(item=>({url:absoluteUrl(marketIntentPath(item.slug)),images:[absoluteUrl("/images/market-guides/"+item.image+".webp")]})),
     {url:absoluteUrl("/facts")},
     {url:absoluteUrl("/تهران/neighborhoods")},
     {url:absoluteUrl("/تهران/districts")},

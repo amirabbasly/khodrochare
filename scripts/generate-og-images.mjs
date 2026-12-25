@@ -19,6 +19,9 @@ const sources = [
   "src/content/editorial-images.ts",
 ];
 const extraImages = [
+  "/images/market-guides/used-car-review.webp",
+  "/images/market-guides/listing-photos.webp",
+  "/images/market-guides/fines-receipt.webp",
   "/images/hero-roadside.webp",
   "/images/support-technician-night.webp",
   "/images/app-premium-mockup.webp",

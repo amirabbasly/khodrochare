@@ -35,7 +35,7 @@ export const menuServices: MenuService[] = [
   {id:"battery",title:"باتری و برق خودرو",category:"maintenance",description:"راهنمای باتری و خدمت تست و تعویض.",guide:"/services/battery-replacement",destination:"/services/battery-replacement"},
   {id:"service-reminders",title:"یادآور سرویس خودرو",category:"maintenance",description:"مدیریت سوابق و یادآورهای سرویس از حساب کاربری.",destination:"/account"},
   {id:"car-market",title:"خرید و فروش خودرو",category:"trade",description:"تالار آگهی‌ها و اطلاعات ثبت و مدیریت خودرو.",guide:"/car-market",destination:"/car-market"},
-  {id:"create-listing",title:"ثبت آگهی خودرو",category:"trade",description:"شروع ثبت آگهی خودرو در تالار خودرو چاره.",guide:"/car-market#publish",destination:"/car-market#publish"},
+  {id:"create-listing",title:"ثبت آگهی خودرو",category:"trade",description:"شروع ثبت آگهی خودرو در تالار خودرو چاره.",guide:"/car-market/post-ad",destination:"/car-market/post-ad"},
   {id:"vehicle-inspection",title:"کارشناسی خودرو",category:"trade",description:"ثبت درخواست کارشناسی خودرو در حساب خدمات خودرو چاره."},
   {id:"showrooms",title:"نمایشگاه‌های خودرو",category:"trade",description:"مشاهده نمایشگاه‌های خودرو.",guide:"/car-market#showrooms",destination:"/car-market#showrooms"},
   {id:"car-imports",title:"واردات خودرو",category:"trade",description:"ثبت مشخصات خودروی موردنظر برای بررسی درخواست واردات.",guide:"/imports",destination:"/imports"},
@@ -62,6 +62,6 @@ export const importantPages = [
   {title:"مجله خودرو",href:"/blog"},{title:"درباره ما",href:"/about"},{title:"تیم ما",href:"/team"},{title:"تماس با ما",href:"/contact"},
   {title:"اپلیکیشن",href:"/app"},{title:"عضویت سفیران",href:"/safir"},
 ];
-export function servicePreviewPath(service: MenuService) { return service.guide ?? `/services/catalog?service=${service.id}`; }
+export function servicePreviewPath(service: MenuService) { return service.guide ?? `/services/guide/${service.id}`; }
 export function serviceUsePath(service: MenuService) { return `/online/${service.id}`; }
 export function findMenuService(id: string) { return menuServices.find(service=>service.id===id); }
