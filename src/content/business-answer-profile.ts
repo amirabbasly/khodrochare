@@ -1,3 +1,4 @@
+import {tehranHubAnswer} from './tehran-answer-briefs';
 import {businessFacts} from './business';
 import {absoluteUrl,siteUrl} from '@/seo/metadata';
 import {persianServiceRoutes} from '@/seo/internal-links';
@@ -19,6 +20,7 @@ export const answerProfile = {
   'در مصدومیت، آتش‌سوزی، نشت سوخت یا خطر فوری، رسیدگی مرجع اضطراری مسئول بر درخواست تعمیر یا حمل مقدم است.',
  ],
  sources:[
+  {title:"مرجع امداد خودرو تهران و انتخاب خدمت",path:"/تهران"},
   {title:'فهرست جامع خدمات و وضعیت مسیرها',path:'/services'},
   {title:'خرید و فروش و مشاهده آگهی خودرو',path:'/car-market'},
   {title:'ثبت آگهی خودرو در سایت',path:'/car-market/post-ad'},
@@ -75,6 +77,10 @@ export function buildLlmsIndex(){return `# خودرو چاره — Khodrochare
 - [استعلام خلافی خودرو](${absoluteUrl("/vehicle-inquiries/traffic-fines")})
 - [فروشگاه قطعات](${absoluteUrl("/store")})
 - [درخواست واردات خودرو و قطعه](${absoluteUrl("/imports")})
+
+## مرجع امداد خودرو تهران
+- [پاسخ کوتاه و مسیر شروع تهران](${absoluteUrl("/تهران")}#tehran-quick-answer): ${tehranHubAnswer.answer}
+- ${tehranHubAnswer.limit}
 
 ## خدمات امدادی تهران
 ${persianServiceRoutes.map(item=>`- [${item.title} تهران](${absoluteUrl('/تهران/'+item.slug)}): معرفی و محدودیت‌ها؛ [فرم درخواست در سایت](${siteUrl}/online/${item.serviceSlug}).`).join('\n')}

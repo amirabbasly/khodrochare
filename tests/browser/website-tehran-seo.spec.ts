@@ -1,3 +1,4 @@
+import {answerProfileQuestions} from '../../src/content/business-answer-profile';
 import {test,expect} from '@playwright/test';
 test.beforeEach(async({page})=>{
  await page.addLocatorHandler(page.locator('.web-service-notice[open]'),async()=>page.locator('.web-service-notice[open]').getByRole('button',{name:'فهمیدم',exact:true}).click());
@@ -111,7 +112,7 @@ test('Tehran optional preparation tool routes to real forms but never calls orde
 });
 test('AI reference is readable without scripts and agrees with optional llms index and schema',async({browser,baseURL,request})=>{
  const context=await browser.newContext({javaScriptEnabled:false});const page=await context.newPage();await page.goto(baseURL!+'/facts');await expect(page.locator('h1')).toHaveCount(1);await expect(page.locator('h1')).toBeVisible();await expect(page.locator('#identity')).toBeVisible();await expect(page.locator('#answers')).toBeVisible();await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href','https://khodrochare.ir/facts');await expect(page.locator('main')).toContainText('سیما رایگان ایرانیان');await expect(page.locator('main')).toContainText('نمایندگی رسمی خودروساز');
- const schemas=(await page.locator('script[type="application/ld+json"]').allTextContents()).map(text=>JSON.parse(text));const faq=schemas.find(item=>item['@type']==='FAQPage');expect(faq.mainEntity).toHaveLength(5);for(const item of faq.mainEntity){await expect(page.getByText(item.name,{exact:true})).toHaveCount(1);await expect(page.getByText(item.acceptedAnswer.text,{exact:true})).toHaveCount(1);}
+ const schemas=(await page.locator('script[type="application/ld+json"]').allTextContents()).map(text=>JSON.parse(text));const faq=schemas.find(item=>item['@type']==='FAQPage');expect(faq.mainEntity.map((item:{name:string})=>item.name)).toEqual(answerProfileQuestions.map(item=>item.question));for(const item of faq.mainEntity){await expect(page.getByText(item.name,{exact:true})).toHaveCount(1);await expect(page.getByText(item.acceptedAnswer.text,{exact:true})).toHaveCount(1);}
  const llms=await request.get('/llms.txt');expect(llms.status()).toBe(200);expect(llms.headers()['content-type']).toContain('text/plain');const text=await llms.text();for(const item of faq.mainEntity){expect(text).toContain(item.name);expect(text).toContain(item.acceptedAnswer.text);}expect(text).toContain('https://khodrochare.ir/facts');
  const urls=[...new Set([...text.matchAll(/https:\/\/khodrochare\.ir[^\s)]+/g)].map(match=>match[0]))];for(const url of urls){const local=new URL(url);expect((await request.get(local.pathname+local.search)).status(),url).toBe(200);}
  expect(await(await request.get('/sitemap.xml')).text()).toContain('https://khodrochare.ir/facts');await context.close();
