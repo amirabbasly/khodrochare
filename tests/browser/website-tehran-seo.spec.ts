@@ -120,3 +120,11 @@ test('AI reference is readable without scripts and agrees with optional llms ind
 test('Tehran service schema advertises the same website form as its visible action',async({page})=>{
  await page.goto('/تهران/یدک-کش');const schemas=(await page.locator('script[type="application/ld+json"]').allTextContents()).map(text=>JSON.parse(text));const service=schemas.find(item=>item['@type']==='Service'&&item.url?.includes(encodeURIComponent('یدک-کش')));expect(service.availableChannel.serviceUrl).toBe('https://khodrochare.ir/online/tow-truck');await expect(page.locator('[data-tehran-actions="tow-truck"] a[href="/online/tow-truck"]')).toHaveCount(1);await expect(page.locator('footer a[href="/facts"]')).toHaveCount(1);
 });
+test('public service answers and contact remain visibly readable without JavaScript',async({browser,baseURL})=>{
+ const context=await browser.newContext({javaScriptEnabled:false});const page=await context.newPage();
+ for(const path of ['/تهران','/امداد-خودرو-آنلاین','/تهران/یدک-کش','/تهران/باتری-خودرو','/تهران/مکانیک-سیار','/facts']){await page.goto(baseURL!+encodeURI(path));await expect(page.locator('main')).toBeVisible();await expect(page.locator('main h1')).toBeVisible();expect(await page.locator('main').evaluate(el=>!!el.closest('[hidden]'))).toBeFalsy();await expect(page.locator('main a[href="tel:02182801043"]').first()).toBeVisible();}
+ await context.close();
+});
+test('published Tehran landing entities resolve to each other and the visible source page',async({page})=>{
+ for(const slug of ['یدک-کش','کارواش-سیار','سوخت-رسانی-اضطراری']){await page.goto('/تهران/'+slug);const schemas=(await page.locator('script[type="application/ld+json"]').allTextContents()).map(text=>JSON.parse(text));const service=schemas.find(item=>item['@type']==='Service');const webpage=schemas.find(item=>item['@type']==='WebPage');expect(webpage.mainEntity['@id']).toBe(service['@id']);expect(service.mainEntityOfPage['@id']).toBe(webpage['@id']);expect(service.provider['@id']).toBe('https://khodrochare.ir/#organization');if(slug==='کارواش-سیار')expect(service.category).toBe('کارواش خودرو');}
+});

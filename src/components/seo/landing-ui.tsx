@@ -1,10 +1,11 @@
+import {landingEntities} from '@/seo/landing-entities';
 import { editorialImageFor } from "@/content/editorial-images";
 import { customerAppUrl } from "@/content/app-links";
 import { BrandedImage as Image } from "@/components/site/branded-image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { businessFacts } from "@/content/business";
-import { breadcrumbSchema, faqSchema, serviceSchema, webPageSchema } from "@/seo/schemas";
+import { breadcrumbSchema, faqSchema } from "@/seo/schemas";
 import { StructuredData } from "./structured-data";
 import { SeoBreadcrumbs } from "./seo-breadcrumbs";
 
@@ -14,7 +15,8 @@ export function LandingHeader({ title, intro, eyebrow = "خودرو چاره · 
   return <section className="relative overflow-hidden bg-ink text-white"><div className="site-container grid items-center gap-8 py-12 lg:grid-cols-[1.15fr_.85fr] lg:py-16" dir="rtl"><div><SeoBreadcrumbs items={[{ label: "صفحه اصلی", href: "/" }, ...crumbs]} /><p className="mt-6 text-xs font-bold text-orange-300">{eyebrow}</p><h1 className="mt-4 text-3xl font-black leading-[1.65] md:text-4xl">{title}</h1><p className="mt-5 max-w-3xl text-base leading-9 text-slate-200">{intro}</p><div className="mt-6 flex flex-wrap gap-3"><a href={(/^https:\/\/(?:app|safir)\.khodrochare\.ir(?:\/|$)/.test(primaryAction?.href ?? "") ? "/services/catalog" : primaryAction?.href) ?? `tel:${businessFacts.emergencyPhone}`} className="landing-action-primary">{primaryAction ? primaryAction.label : <>تماس برای امداد: <bdi className="mr-2">{businessFacts.emergencyPhone}</bdi></>}</a><a href={primaryAction?.href === customerAppUrl ? `tel:${businessFacts.emergencyPhone}` : "/services/catalog"} className="landing-action-secondary">{primaryAction?.href === customerAppUrl ? "تماس برای هماهنگی فوری" : "انتخاب خدمت در سایت"}</a></div></div><div className="relative min-h-64 overflow-hidden rounded-2xl border border-white/15 lg:min-h-96"><Image src={image} alt={`تصویر معرفی ${title}`} fill priority fetchPriority="high" sizes="(min-width:1024px) 40vw,100vw" className="object-cover" /><span className="absolute bottom-3 right-3 rounded-md bg-black/60 px-2 py-1 text-[10px] text-white">خودرو چاره؛ همراه شما در خدمات خودرو</span></div></div></section>;
 }
 export function LandingSchemas({ path, title, description, area, areaType, crumbs = [], collection = false, image }: { path: string; title: string; description: string; area?: string; areaType?: "City" | "AdministrativeArea" | "Place"; crumbs?: { name: string; path?: string }[]; collection?: boolean; image?: string }) {
-  return <><StructuredData data={breadcrumbSchema([{ name: "صفحه اصلی", path: "/" }, ...crumbs, { name: title }], path)} /><StructuredData data={webPageSchema({ type: collection ? "CollectionPage" : "WebPage", path, name: title, description, breadcrumb: true, image })} />{area && <StructuredData data={serviceSchema({ name: title, description, path, area, areaType })} />}</>;
+  const entities=landingEntities({path,title,description,area,areaType,collection,image});
+  return <><StructuredData data={breadcrumbSchema([{ name: "صفحه اصلی", path: "/" }, ...crumbs, { name: title }], path)} /><StructuredData data={entities.page} />{entities.service && <StructuredData data={entities.service} />}</>;
 }
 export function Section({ id, title, children }: { id?: string; title: string; children: ReactNode }) {
   return <section id={id} className="landing-glass site-container mt-8 scroll-mt-24 rounded-2xl p-6 md:p-8" dir="rtl"><h2 className="text-xl font-black leading-9 text-ink md:text-2xl">{title}</h2><div className="mt-4 space-y-4 text-sm leading-8 text-slate-600">{children}</div></section>;
