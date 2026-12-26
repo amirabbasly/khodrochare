@@ -1,3 +1,5 @@
+import {onlineSecuritySummary,onlineSecurityServiceEntity} from '@/seo/online-security-entities';
+import {StructuredData} from '@/components/seo/structured-data';
 import {OnlineAssistanceJourney,OnlineRequestChoices,OnlineRequestRecovery} from '@/components/seo/online-assistance-journey';
 import {onlineSearchTitle,onlineJourneyFaqs} from '@/content/online-assistance-journey';
 import {WebsiteServiceRequest} from "@/components/website/service-request";
@@ -91,6 +93,7 @@ export default function Page() {
       <h3 className="font-black text-ink">مرجع فنی و آمادگی عمومی</h3>
       <p>برای مشخصات فنی و روش حمل، دفترچه رسمی همان مدل خودرو مرجع اصلی است. برای مطالعه عمومی درباره آماده‌سازی خودرو و لوازم همراه، <a href="https://www.ready.gov/car" className="font-bold text-brand-orange underline" rel="external">راهنمای Car Safety در Ready.gov</a> موضوعاتی مانند بررسی دوره‌ای باتری، ترمز، چراغ‌ها و کیت همراه را توضیح می‌دهد. این منبع آمریکایی است؛ مقررات، خدمات اضطراری و دستورهای مسئول مسیر در ایران را از مراجع محلی دنبال کنید. این راهنمای عمومی جای دستور سازنده و بررسی متخصص را نمی‌گیرد.</p>
     </Section>
+    <StructuredData data={onlineSecurityServiceEntity()}/><Section id="online-request-security" title="راهنمای حفاظت از اطلاعات پیش از درخواست"><p>{onlineSecuritySummary}</p><Link className="font-bold underline" href="/blog/online-roadside-assistance-safe-request">امداد خودرو آنلاین امن؛ مسیر معتبر، اطلاعات شخصی و تأیید هزینه</Link></Section>
     <SafetyNote /><FinalContact title="برای شروع درخواست آماده‌اید؟" />
   </SubpageShell>;
 }

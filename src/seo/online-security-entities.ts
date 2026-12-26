@@ -1,0 +1,5 @@
+import {onlineSecurityArticle,onlineSecurityTarget} from '@/content/blog-online-security';
+import {absoluteUrl} from './metadata';
+export const onlineSecuritySummary='درخواست امداد خودرو آنلاین را از مسیر رسمی ادامه دهید، فقط اطلاعات لازم را در فرم وارد کنید و هزینه، ثبت درخواست و اعزام را مرحله‌های جدا بدانید. رمز بانکی و کد ورود حساب را به اشخاص ندهید.';
+export function onlineSecurityArticleEntity(){return {'@context':'https://schema.org','@type':'Article','@id':absoluteUrl('/blog/'+onlineSecurityArticle.slug)+'#article',about:{'@id':absoluteUrl(onlineSecurityTarget)+'#service'},mentions:{'@type':'WebPage','@id':absoluteUrl(onlineSecurityTarget)+'#webpage',url:absoluteUrl(onlineSecurityTarget),name:'امداد خودرو آنلاین؛ انتخاب خدمت و شروع درخواست'}};}
+export function onlineSecurityServiceEntity(){const url=absoluteUrl(onlineSecurityTarget);return {'@context':'https://schema.org','@type':'WebPage','@id':url+'#webpage',relatedLink:absoluteUrl('/blog/'+onlineSecurityArticle.slug),hasPart:{'@type':'WebPageElement','@id':url+'#online-request-security',name:'حفاظت از اطلاعات در امداد خودرو آنلاین',text:onlineSecuritySummary,isPartOf:{'@id':url+'#webpage'}}};}

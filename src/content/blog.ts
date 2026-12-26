@@ -1,3 +1,4 @@
+import {onlineSecurityArticle} from './blog-online-security';
 import {marketGrowthArticles} from './blog-market-growth';
 import generatedArticles from "./generated/articles.json";
 import { regionalGrowthGuides } from "./blog-regional-growth";
@@ -721,6 +722,7 @@ export const blogPosts: BlogPost[] = [
   ...regionalGrowthGuides,
   ...(generatedArticles as BlogPost[]),
   ...marketGrowthArticles,
+  onlineSecurityArticle,
 ].map((post) => {
   const text = [...post.sections, ...(supplementalArticleSections[post.slug] ?? [])].map(sectionText).join(" ");
   const minutes = Math.max(1, Math.ceil(text.trim().split(/\s+/u).length / 160));
