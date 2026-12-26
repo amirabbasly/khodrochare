@@ -1,0 +1,64 @@
+/* Deliberately scoped to the customer install banner, including forced-dark pages.
+   Opaque surfaces keep contrast predictable; fleet, screenshots and links are untouched. */
+html .app-showcase.app-reference.app-install-palette { color-scheme:light; }
+html .app-showcase.app-reference.app-install-palette .app-showcase-panel {
+  background:linear-gradient(120deg,#ffffff,#f1f5f9)!important;
+  border:1px solid #cbd5e1!important;
+  color:#14263e!important;
+  box-shadow:0 12px 32px #0f172a12;
+}
+html .app-showcase.app-reference.app-install-palette .app-showcase-panel::before { border-color:#cbd5e180; pointer-events:none; }
+html .app-showcase.app-reference.app-install-palette .app-showcase-copy h2 { color:#14263e!important; }
+html .app-showcase.app-reference.app-install-palette .showcase-eyebrow { color:#9a3e00!important; }
+html .app-showcase.app-reference.app-install-palette .app-showcase-description { color:#475569!important; }
+html .app-showcase.app-reference.app-install-palette .showcase-button {
+  background:#fff!important;
+  color:#14263e!important;
+  border:1px solid #64748b!important;
+  box-shadow:0 3px 9px #0f172a0d;
+  backdrop-filter:none;
+  opacity:1;
+  font-size:13px;
+  line-height:1.7;
+  min-height:68px;
+  transition:background-color .15s,border-color .15s,box-shadow .15s;
+}
+html .app-showcase.app-reference.app-install-palette .showcase-button small { color:#475569!important; font-size:11px; }
+html .app-showcase.app-reference.app-install-palette .showcase-button-primary {
+  background:#ff7a00!important;
+  color:#14263e!important;
+  border-color:#9a3e00!important;
+  box-shadow:0 4px 12px #9a3e0026;
+  font-size:14px;
+}
+html .app-showcase.app-reference.app-install-palette .showcase-button-primary small { color:#14263e!important; }
+html .app-showcase.app-reference.app-install-palette .download-button-art { background:#fff; border-radius:7px; padding:3px; }
+html .app-showcase.app-reference.app-install-palette .showcase-button-primary .download-button-art { background:#14263e; }
+@media(hover:hover) {
+  html .app-showcase.app-reference.app-install-palette a.showcase-button:hover { background:#eaf1f8!important; border-color:#334155!important; }
+  html .app-showcase.app-reference.app-install-palette a.showcase-button-primary:hover { background:#ff9633!important; border-color:#9a3e00!important; }
+}
+html .app-showcase.app-reference.app-install-palette .showcase-button:focus-visible,
+html .app-showcase.app-reference.app-install-palette .app-showcase-note :is(summary,a):focus-visible { outline:3px solid #075985; outline-offset:4px; }
+html .app-showcase.app-reference.app-install-palette .showcase-button:disabled {
+  background:#e2e8f0!important;
+  color:#475569!important;
+  border:1px dashed #64748b!important;
+  box-shadow:none;
+  opacity:1;
+  cursor:not-allowed;
+}
+html .app-showcase.app-reference.app-install-palette .app-showcase-note { color:#475569!important; background:transparent!important; font-size:12px; }
+html .app-showcase.app-reference.app-install-palette .app-showcase-note summary { color:#14263e!important; min-height:44px; padding-block:10px; cursor:pointer; }
+html .app-showcase.app-reference.app-install-palette .app-showcase-note p { color:#475569!important; }
+html .app-showcase.app-reference.app-install-palette .app-showcase-note a { color:#075985!important; text-decoration:underline; text-underline-offset:3px; }
+@media(max-width:767px) {
+  html .app-showcase.app-reference.app-install-palette .app-showcase-actions { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  html .app-showcase.app-reference.app-install-palette .showcase-button { min-height:92px; padding:36px 6px 8px; font-size:12px; }
+  html .app-showcase.app-reference.app-install-palette .showcase-button:nth-child(3) { grid-column:1/-1; }
+  html .app-showcase.app-reference.app-install-palette .showcase-button-primary { min-height:80px; padding:12px 12px 12px 56px; font-size:14px; }
+  html .app-showcase.app-reference.app-install-palette .showcase-button-primary .download-button-art { left:14px; top:50%; width:36px; height:36px; transform:translateY(-50%); }
+}
+@media(prefers-reduced-motion:reduce) {
+  html .app-showcase.app-reference.app-install-palette .showcase-button { transition:none; }
+}

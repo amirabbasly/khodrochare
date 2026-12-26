@@ -1,3 +1,4 @@
+import "./app-install-palette.css";
 import { BrandedImage as Image } from "@/components/site/branded-image";
 import Link from "next/link";
 import { customerMyketUrl, customerBazaarUrl, fleetAppUrl } from "@/content/app-links";
@@ -6,7 +7,7 @@ import { trustItems } from "./home-content";
 
 export function AppShowcaseBanner({ fleet = false }: { fleet?: boolean } = {}) {
   const release = fleet ? getAppDownload("fleet") : getAppDownload("customer");
-  return <section id="app" className={`section-shell app-showcase app-reference${fleet ? " fleet-app-reference" : ""}`} aria-labelledby="app-showcase-title" dir="rtl" data-aos="fade-up">
+  return <section id="app" className={`section-shell app-showcase app-reference${fleet ? " fleet-app-reference" : " app-install-palette"}`} aria-labelledby="app-showcase-title" dir="rtl" data-aos="fade-up">
     {fleet && <><span id="benefits" className="absolute" aria-hidden="true" /><span id="install" className="absolute" aria-hidden="true" /></>}
     <span id="downloads" className="absolute" aria-hidden="true" /><span id="features" className="absolute" aria-hidden="true" />
     <div className="app-showcase-panel">
