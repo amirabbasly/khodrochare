@@ -1,0 +1,10 @@
+import Link from 'next/link';
+import {tehranRegionBriefs} from '@/content/tehran-region-briefs';
+import {absoluteUrl,siteUrl} from '@/seo/metadata';
+import {Section,LinkGrid} from './landing-ui';
+import {StructuredData} from './structured-data';
+export function TehranRegionBrief({slug}:{slug:string}){
+ const brief=tehranRegionBriefs[slug];if(!brief)return null;const path='/تهران/'+slug,url=absoluteUrl(path),text=[brief.answer,...brief.checks,brief.boundary].join('\n');
+ return <><StructuredData data={{'@context':'https://schema.org','@type':'WebPage','@id':url+'#webpage',about:{'@id':siteUrl+'/#organization'},mainEntity:{'@id':url+'#service'},hasPart:{'@type':'WebPageElement','@id':url+'#regional-answer',name:'پاسخ کاربردی امداد خودرو '+brief.name,text,isPartOf:{'@id':url+'#webpage'}},citation:[{ '@type':'WebPage',url:absoluteUrl('/coverage'),name:'محدوده اعلام‌شده و شرایط دسترسی'},{'@type':'WebPage',url:absoluteUrl('/contact'),name:'هویت و تماس ارائه‌دهنده'}]}}/>
+ <Section id="regional-answer" title={'امداد خودرو '+brief.name+'؛ پاسخ کوتاه و اطلاعات محل'}><div data-regional-answer={slug}><p className="font-bold text-ink">{brief.answer}</p><ul className="mt-4 list-disc space-y-2 pr-5">{brief.checks.map(check=><li key={check}>{check}</li>)}</ul><p className="mt-4">{brief.boundary}</p><p>هزینه حضور بدون تعمیر، اجرت، قطعه و حمل احتمالی را جدا روشن کنید. ثبت اطلاعات، پذیرش و اعزام مراحل متفاوت‌اند؛ زمان و مبلغ پس از بررسی همان درخواست اعلام می‌شوند.</p><div className="my-5 flex flex-wrap gap-3"><Link className="landing-action-primary" href="/online/roadside-assistance">ثبت درخواست بررسی خرابی در سایت</Link><Link className="landing-action-secondary" href="/امداد-خودرو-آنلاین">امداد خودرو آنلاین؛ مراحل و پیگیری</Link></div><LinkGrid label={'خدمات متناسب با دسترسی '+brief.name} links={brief.links}/><p className="mt-4 text-xs">این پاسخ، راهنمای دسترسی است؛ نه وضعیت زنده امدادگر، تشخیص فنی یا تأیید مستقل کیفیت. <Link href="/contact" className="underline">هویت و تماس</Link> و <Link href="/coverage" className="underline">شرایط پوشش</Link> را ببینید. در خطر فوری یا مصدومیت، رسیدگی مرجع اضطراری مسئول مقدم است.</p></div></Section></>;
+}

@@ -12,6 +12,7 @@ import sharp from "sharp";
 
 const root = process.cwd();
 const sources = [
+  "src/content/blog-image-refresh.ts",
   "src/content/services.ts",
   "src/content/blog.ts",
   "src/seo/locations.ts",

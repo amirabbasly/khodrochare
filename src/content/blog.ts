@@ -1,3 +1,4 @@
+import {refreshedBlogMedia} from './blog-image-refresh';
 import {onlineSecurityArticle} from './blog-online-security';
 import {marketGrowthArticles} from './blog-market-growth';
 import generatedArticles from "./generated/articles.json";
@@ -730,6 +731,7 @@ export const blogPosts: BlogPost[] = [
   return {
     ...post,
     ...(missionArticleMedia[post.slug] ? { ...missionArticleMedia[post.slug] } : {}),
+    ...(refreshedBlogMedia[post.slug] ?? {}),
     ...(missionArticleSources[post.slug] ? { sources: missionArticleSources[post.slug] } : {}),
     readTime: `${minutes.toLocaleString("fa-IR")} دقیقه`,
     ...(extraFaqs.length ? { faqs: [...(post.faqs ?? []), ...extraFaqs] } : {}),
